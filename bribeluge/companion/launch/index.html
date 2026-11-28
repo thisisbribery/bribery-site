@@ -1063,11 +1063,18 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #ringsp .bhint{color:#6fb8ae}
 
 /* ---- 303: brushed silver, black knobs, red ---- */
-#tbp{border-color:#8e9298;color:#1b1c1f;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px),linear-gradient(180deg,#dcdfe2,#b9bdc2);
+#tbp{border-color:#7d8187;color:#1b1c1f;--kw:80px;--ks:72px;--bh:90px;
+  /* Brushed metal: grain, fine horizontal streaks, a sheen across it, over a cool silver */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.22'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 2px,rgba(0,0,0,.035) 2px 3px,transparent 3px 5px),
+    linear-gradient(104deg,transparent 18%,rgba(255,255,255,.38) 42%,rgba(255,255,255,.1) 52%,transparent 66%),
+    linear-gradient(180deg,#e6e9ec,#c7cbd0 55%,#aeb2b8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.25),inset 0 0 40px rgba(0,0,0,.12),0 10px 26px rgba(0,0,0,.55);
   --sec:rgba(255,255,255,.12);--secb:#8e9298;--tbar:transparent;--ink2:#1b1c1f;--lab:#26282c;--val:#5a5e64;--acc1:#d8342c;--acc2:#d8342c;
   --hot:#b01f18;--glow:rgba(216,52,44,.45);--tick:#6e7278;--pointer:#f4f4f2;
-  --knob:radial-gradient(circle at 50% 38%,#4a4c50 0 20%,#1c1d20 24% 70%,#0d0d0f 73%);
+  --knob:radial-gradient(circle at 50% 50%,#4a4c50 0 20%,#1c1d20 24% 70%,#0d0d0f 73%);
   --btn:linear-gradient(#2a2b2e,#141517);--btnink:#e9e7e2}
 #tbp .bsec{border:0;border-top:2px solid #1b1c1f;border-radius:0;box-shadow:none;background:none}
 #tbp .bsec > .bt{background:none;border:0;text-align:left;padding-left:2px;letter-spacing:.26em;color:#1b1c1f}
@@ -1086,6 +1093,27 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #tbp .tbkeys span{width:18px;height:26px;border-radius:3px;background:linear-gradient(#f4f4f2,#d8d9da);box-shadow:0 2px 0 #7d8187}
 #tbp .tbkeys span.k{background:linear-gradient(#3a3c40,#1b1c1f);height:18px}
 #tbp .bhint{color:#4d5157}
+/* Bigger knobs, lit like real ones */
+#tbp .bctl.big{--kw:124px;--ks:112px;--bh:130px}
+#tbp .bctl.big .bk .dial i{height:26px;width:6px;margin-left:-3px}
+#tbp .bk .dial{box-shadow:0 5px 8px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.22)}
+#tbp .bk .dial i{height:17px;width:4px;margin-left:-2px}
+#tbp .bl,#tbp .bv{font-size:11.5px}
+/* Corner screws */
+#tbp .tbscrew{position:absolute;width:13px;height:13px;border-radius:50%;z-index:1;
+  background:radial-gradient(circle at 40% 35%,#f4f5f6,#9a9ea4 60%,#6d7177);box-shadow:inset 0 -1px 1px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.7)}
+#tbp .tbscrew::after{content:"";position:absolute;left:2px;right:2px;top:5.5px;height:2px;background:#55595f;transform:rotate(var(--r,30deg))}
+#tbp .tbscrew.s1{left:7px;top:7px} #tbp .tbscrew.s2{right:7px;top:7px;--r:-20deg} #tbp .tbscrew.s3{left:7px;bottom:7px;--r:70deg} #tbp .tbscrew.s4{right:7px;bottom:7px;--r:10deg}
+/* LEVEL up in the top right, beside the keys */
+#tbp .bsec.tblvl{position:absolute;top:12px;right:22px;border:0;padding:0;z-index:2}
+#tbp .bsec.tblvl > .bt{display:none}
+#tbp .tbkeys{margin-right:calc(var(--kw) + 30px)}
+#tbp .thead2{min-height:calc(var(--bh) + 36px);margin-bottom:6px}
+/* The acid smiley, sprayed on beside SAW>SQR */
+#tbp .bsec.tbwave{position:relative}
+#tbp .bsec.tbwave .bitems{justify-content:flex-start;padding-left:10px}
+#tbp .acid{position:absolute;left:calc(var(--kw) + 34px);right:4px;top:4px;height:calc(100% + 6px);width:auto;pointer-events:none;mix-blend-mode:multiply;opacity:.95}
+@media (max-width:1180px){#tbp{--kw:70px;--ks:62px;--bh:80px} #tbp .bctl.big{--kw:108px;--ks:98px;--bh:114px}}
 
 /* ---- DX7: dark brown body, a green LCD, coloured operator strips, faders ---- */
 #dxp{border-color:#1a1614;color:#e9e2d8;background:linear-gradient(#3a322e 0 86px,#2b2522 86px);
@@ -1457,7 +1485,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Companion v34 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Companion v35 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -2578,6 +2606,10 @@ function panelReadout(kind, p, P) {
   case "cdepth": return Math.round(Math.round(f * 127) / 64 * 100) + "%";
   case "bip": k = Math.round((p - 8192) / 8191 * 100); return (k > 0 ? "+" : "") + k + "%";
   case "wpos": return Math.round(f * 100) + "%";
+  // The 303's Shikaka Piranha knobs, as the firmware maps them
+  case "tbacc": k = Math.pow(2, 6 * (f - 0.5)); return k < 1 ? "1/" + (1 / k).toFixed(k < 0.25 ? 0 : 1) : "x" + k.toFixed(k < 2 ? 2 : 1);
+  case "tbatk": return p === 0 ? "OFF" : (0.3 * Math.pow(2, 6.6438562 * f)).toFixed(f < 0.5 ? 1 : 0) + "ms";
+  case "tbtrk": k = 2 * f - 1; k = Math.round((k > 0 ? 150 : 100) * k); return (k > 0 ? "+" : "") + k + "%";
   }
   return "";
 }
@@ -3613,19 +3645,69 @@ pRings.voice = function () { pRings.root.querySelector(".rsub b").textContent = 
 
 /* 303: brushed silver, black knobs, red */
 var pTb = new DrumPanel({
-  root: $("tbp"), kind: 11, n: 14,
+  root: $("tbp"), kind: 11, n: 25,
+  deco: '<span class="tbscrew s1"></span><span class="tbscrew s2"></span><span class="tbscrew s3"></span><span class="tbscrew s4"></span>',
   head: '<div class="thead2"><div class="tbword">303</div><div class="tbsub">Bass line</div><span class="tbled"></span>' +
     '<div class="tbkeys"><span></span><span class="k"></span><span></span><span class="k"></span><span></span><span></span><span class="k"></span><span></span><span class="k"></span><span></span><span class="k"></span><span></span></div></div>',
-  hint: "Slide and accent come from the sequencer's slide steps and velocity, as on the original.",
+  hint: "Slide and accent come from the sequencer's slide steps and velocity, as on the original. SHIKAKA PIRANHA: each control's centre or OFF is the stock 303.",
   sections: [
     { t: "Synthesizer", row: 1, c: [pK(0, "Tuning", "tune"), pK(1, "Cutoff", "std", { big: true }), pK(2, "Resonance", "std"), pK(3, "Env mod", "std"), pK(4, "Decay", "std"), pK(5, "Accent", "std")] },
-    { t: "Wave", red: true, row: 1, c: [pK(6, "Saw>Sqr", "std")] },
+    { t: "Wave", red: true, cls: "tbwave", row: 1, c: [pK(6, "Saw>Sqr", "std")] },
+    { t: "Level", cls: "tblvl", row: 1, c: [pK(11, "Level", "std")] },
     { t: "Slide", row: 2, c: [pK(7, "Time", "std")] },
     { t: "Filter", red: true, row: 2, c: [pB(10, "Type", ["303", "LP18", "DIRT"]), pK(8, "Drive", "std")] },
     { t: "Amp", row: 2, c: [pK(9, "Decay", "std")] },
-    { t: "Out", row: 2, c: [pK(11, "Level", "std"), pK(12, "Delay", "std"), pK(13, "Reverb", "std")] }
+    { t: "FX", row: 2, c: [pK(12, "Delay amt", "std"), pK(23, "Delay time", "std"), pK(24, "Feedback", "std"), pK(13, "Reverb", "std")] },
+    { t: "Shikaka Piranha", red: true, cls: "shik", row: 3, c: [pK(14, "Acc decay", "tbacc"), pK(15, "Soft atk", "tbatk"), pK(16, "Tracking", "tbtrk"), pK(17, "Filter FM", "bip"),
+      pB(18, "Clipper", ["OFF", "SOFT", "HARD"]), pB(19, "Sweep", ["FAST", "NORM", "SLOW"]), pB(22, "Range", ["303", "SHIK"]), { n: "Switches", b: [{ id: 20, l: "ACC SWP" }, { id: 21, l: "HI RES" }], mode: "toggle" }] }
   ]
 });
+// The acid smiley, sprayed on in Bribery pink: rough edges, a fine overspray and a few drips
+var TB_ACID = '<svg class="acid" viewBox="-6 -16 172 180" aria-hidden="true"><defs>' +
+  '<filter id="tbSpray" x="-25%" y="-25%" width="150%" height="160%">' +
+  '<feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="11" result="n"/>' +
+  '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+  '<feGaussianBlur in="d" stdDeviation="3.2" result="b"/>' +
+  '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3 -1.25" result="spk"/>' +
+  '<feComposite in="b" in2="spk" operator="in" result="over"/>' +
+  '<feMerge><feMergeNode in="over"/><feMergeNode in="d"/></feMerge></filter>' +
+  // A lighter spray for the lettering, so it stays readable
+  '<filter id="tbSprayText" x="-10%" y="-10%" width="120%" height="120%">' +
+  '<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/>' +
+  '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+  '<feGaussianBlur in="d" stdDeviation="1.4" result="b"/>' +
+  '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3 -1.4" result="spk"/>' +
+  '<feComposite in="b" in2="spk" operator="in" result="over"/>' +
+  '<feMerge><feMergeNode in="over"/><feMergeNode in="d"/></feMerge></filter>' +
+  // The halo's arc: round the top from bottom left to bottom right, leaving the bottom to the drips
+  '<path id="tbHaloArc" d="M41.2 115.6 A63 63 0 1 1 118.8 115.6"/>' +
+  '<mask id="tbFace"><rect width="160" height="160" fill="#fff"/>' +
+  '<ellipse cx="62" cy="54" rx="6.5" ry="12" fill="#000"/><ellipse cx="98" cy="54" rx="6.5" ry="12" fill="#000"/>' +
+  '<path d="M43 76 Q80 118 117 76" fill="none" stroke="#000" stroke-width="8.5" stroke-linecap="round"/>' +
+  '<path d="M38 72 q3 7 9 6 M113 78 q6 1 9 -6" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>' +
+  // Angry eyebrows, slanting down to the middle
+  '<path d="M47 29 L73 39.5 M113 29 L87 39.5" fill="none" stroke="#000" stroke-width="6.5" stroke-linecap="round"/></mask></defs>' +
+  // The halo: MADE BY BRIBERY between two rings
+  '<g filter="url(#tbSprayText)" fill="#ff1fd6">' +
+  '<path d="M35.1 123.5 A73 73 0 1 1 124.9 123.5 M45.5 110.1 A56 56 0 1 1 114.5 110.1" fill="none" stroke="#ff1fd6" stroke-width="2.4" stroke-linecap="round"/>' +
+  '<text font-family="Arial Black, Impact, Helvetica, sans-serif" font-weight="900" font-size="11.5" letter-spacing=".5">' +
+  '<textPath href="#tbHaloArc" startOffset="50%" text-anchor="middle">MADE BY BRIBERY \u2605 MADE BY BRIBERY</textPath></text></g>' +
+  '<g filter="url(#tbSpray)" fill="#ff1fd6">' +
+  '<circle cx="80" cy="66" r="52" mask="url(#tbFace)"/>' +
+  // Stray spatters of the spray
+  '<circle cx="24" cy="38" r="1.6"/><circle cx="139" cy="30" r="1.2"/><circle cx="146" cy="88" r="2"/><circle cx="19" cy="96" r="1.3"/><circle cx="131" cy="122" r="1.1"/>' +
+  // Drips run down from the bottom of the face, each a stem with a bead on the end
+  [[57, 111, 30, 3.6], [74, 117, 13, 2.8], [97, 115, 40, 4.2], [113, 104, 9, 2.6]].map(function (d) {
+    var x = d[0], y = d[1], len = d[2], w = d[3];
+    return '<path d="M' + (x - w) + ' ' + (y - 6) + ' L' + (x - w * 0.6) + ' ' + (y + len) + ' Q' + x + ' ' + (y + len + w * 1.2) + ' ' + (x + w * 0.6) + ' ' + (y + len) + ' L' + (x + w) + ' ' + (y - 6) + ' Z"/>' +
+      '<circle cx="' + x + '" cy="' + (y + len + 0.5) + '" r="' + (w * 1.05).toFixed(2) + '"/>';
+  }).join("") +
+  '</g></svg>';
+pTb.afterDraw = function () {
+  if (!pTb.built) return;
+  var wave = pTb.root.querySelector(".bsec.tbwave");
+  if (wave && !wave.querySelector(".acid")) wave.insertAdjacentHTML("beforeend", TB_ACID);
+};
 pTb.voice = function () {};
 
 /* DX7: brown body, a green screen, six operator strips */
