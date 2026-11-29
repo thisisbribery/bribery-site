@@ -25,6 +25,16 @@
 .cx-dots button:hover{border-color:var(--bx-pink)}
 .cx-dots button:focus-visible{outline:2px solid var(--bx-pink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.cx-slides img{transition:none}}
+/* THE VISION: a section-size head over the vision copy */
+.bx-vision-head{margin-top:clamp(40px,6vw,88px)}
+.bx-vision-head h2{font-size:clamp(64px,14vw,220px);color:var(--bx-pink);text-shadow:0 0 40px var(--bx-pink-glow)}
+.bx-vision-head + .bx-split{margin-top:clamp(20px,3vw,40px)}
+/* MADE BY BRIBERY, stamped on the H1 at an angle */
+.bx-h1-wrap{position:relative}
+.bx-stamp{position:absolute;right:2%;top:58%;width:clamp(96px,14vw,215px);height:auto;transform:rotate(-16deg);pointer-events:none;
+  filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000) drop-shadow(0 0 6px rgba(0,0,0,.85));z-index:2}
+@media (max-width:900px){.bx-stamp{top:58%;right:1%;width:clamp(72px,16vw,130px)}}
+@media (max-width:600px){.bx-stamp{top:-6%;right:-1%;width:76px}}
 </style>
 <script src="/assets/site.js"></script>
 </head>
@@ -33,7 +43,10 @@
 <main>
   <section class="bx-hero">
     <p class="bx-kicker">Synthstrom Deluge firmware <span>/</span> v1.55 <span>/</span> Experimental</p>
-    <h1 class="bx-mega bx-glitch" data-text="BRIBELUGE" data-fit><span class="bx-fit">BRIBELUGE</span></h1>
+    <div class="bx-h1-wrap">
+      <h1 class="bx-mega bx-glitch" data-text="BRIBELUGE" data-fit><span class="bx-fit">BRIBELUGE</span></h1>
+      <img class="bx-stamp" src="/assets/stamp-made-by-bribery.svg" width="172" height="180" alt="Made by Bribery">
+    </div>
     <div class="bx-hero-grid">
       <div>
         <p class="bx-lede">Bribeluge is an unofficial modified firmware for the Synthstrom Deluge, rebased on the latest official community firmware release (CFW v1.3.0) from <a href="https://delugecommunity.com/" target="_blank" rel="noopener">delugecommunity.com</a>, with thanks to <a href="https://github.com/SynthstromAudible/DelugeFirmware/graphs/contributors" target="_blank" rel="noopener">everyone who has contributed to it</a>.</p>
@@ -49,15 +62,21 @@
       <figure class="bx-shot cx-shots">
         <div class="cx-slides">
           <img class="on" src="/assets/companion/hero-tribe-sm.webp" srcset="/assets/companion/hero-tribe-sm.webp 900w, /assets/companion/hero-tribe.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1604" height="1150" alt="The Companion on a tablet, showing a TRIBE kit: the 808 / 909 panel and the kit rows">
+          <img src="/assets/companion/hero-tb303-sm.webp" srcset="/assets/companion/hero-tb303-sm.webp 900w, /assets/companion/hero-tb303.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1604" height="1150" alt="The Companion on a tablet, showing the 303 panel with its Shikaka Piranha controls and the MADE BY BRIBERY smiley" loading="lazy" aria-hidden="true">
           <img src="/assets/companion/hero-lxr-sm.webp" srcset="/assets/companion/hero-lxr-sm.webp 900w, /assets/companion/hero-lxr.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1604" height="1150" alt="The Companion on a tablet, showing an LXR kit on its snare row" loading="lazy" aria-hidden="true">
+          <img src="/assets/companion/hero-bruno-sm.webp" srcset="/assets/companion/hero-bruno-sm.webp 900w, /assets/companion/hero-bruno.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1604" height="1150" alt="The Companion on a tablet, showing the BRUNO106 panel with Juno-style sliders" loading="lazy" aria-hidden="true">
           <img src="/assets/companion/hero-dx7-sm.webp" srcset="/assets/companion/hero-dx7-sm.webp 900w, /assets/companion/hero-dx7.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1604" height="1150" alt="The Companion on a tablet, showing a DX7 synth with its six operators" loading="lazy" aria-hidden="true">
+          <img src="/assets/companion/hero-brophet-sm.webp" srcset="/assets/companion/hero-brophet-sm.webp 900w, /assets/companion/hero-brophet.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1604" height="1150" alt="The Companion on a tablet, showing the BROPHET panel with Prophet-style knobs" loading="lazy" aria-hidden="true">
           <img src="/assets/companion/hero-wave-sm.webp" srcset="/assets/companion/hero-wave-sm.webp 900w, /assets/companion/hero-wave.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1604" height="1150" alt="The Companion on a tablet, showing a wavetable synth drawn in 3D" loading="lazy" aria-hidden="true">
         </div>
         <div class="cx-dots" role="tablist" aria-label="Companion screens">
           <button type="button" role="tab" aria-selected="true" data-i="0">TRIBE</button>
-          <button type="button" role="tab" aria-selected="false" data-i="1">LXR</button>
-          <button type="button" role="tab" aria-selected="false" data-i="2">DX7</button>
-          <button type="button" role="tab" aria-selected="false" data-i="3">WAVE</button>
+          <button type="button" role="tab" aria-selected="false" data-i="1">303</button>
+          <button type="button" role="tab" aria-selected="false" data-i="2">LXR</button>
+          <button type="button" role="tab" aria-selected="false" data-i="3">BRUNO106</button>
+          <button type="button" role="tab" aria-selected="false" data-i="4">DX7</button>
+          <button type="button" role="tab" aria-selected="false" data-i="5">BROPHET</button>
+          <button type="button" role="tab" aria-selected="false" data-i="6">WAVE</button>
         </div>
       </figure>
     </div>
@@ -65,9 +84,11 @@
       <span class="bx-outnow-track" aria-hidden="true"><span>Out now <b>/</b> What's new <b>/</b> Check it out <b>/</b> New features <b>/</b> Fresh firmware <b>/</b> Just landed <b>/</b> Go get it <b>/</b> </span><span>Out now <b>/</b> What's new <b>/</b> Check it out <b>/</b> New features <b>/</b> Fresh firmware <b>/</b> Just landed <b>/</b> Go get it <b>/</b> </span></span>
       <span class="bx-outnow-btn">Out now <span data-bx-bin-version>v1.55</span> <i aria-hidden="true">&#8595;</i></span>
     </a>
+    <div class="bx-sec-head bx-vision-head" id="vision">
+      <h2>The vision</h2>
+    </div>
     <div class="bx-split">
       <div>
-        <h3>A studio in a box</h3>
         <p class="bx-prose">I built Bribeluge for myself, to chase the features and dream ideas I always wanted on the Deluge. The vision: the Deluge as a kind-of small studio of my favourite drum machines, synths and effects, all in one box. But it isn't trying to be a DAW replacement (I mean, why bother?). A box that does everything is just a low-powered DAW, with all the option paralysis that comes with one.</p>
         <p class="bx-prose" style="margin-top:.75em">So the options stay a bit limited, rather than infinite. Added FX, like the clippers, get one knob instead of dozens of parameters. New synths come with vibey presets that already sound pretty good and can be tweaked further, so there's less leaning on INIT and building from scratch. The drum machines have a handful of controls, not a folder of a thousand snares to dig through. Each engine is a <b>personality box</b>: pick it and it already has character.</p>
         <p class="bx-prose" style="margin-top:.75em">That cuts against the open canvas idea of hundreds of tracks and endless notes that the Deluge is sometimes thought of as. So Bribeluge goes the other way: <b>fewer tracks and fewer notes, but with more quality and character in each one.</b> Pick a handful of instruments, build the song around them, and treat it like a limited collection rather than an infinite canvas.</p>

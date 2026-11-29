@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent}
+.stage{position:relative;width:1600px;height:1148px}
+.dev{position:absolute;left:51px;top:33px;width:1498px;height:1020px;border-radius:54px;
+  background:#16181a;box-shadow:0 0 0 1px #36383a inset,0 2px 0 0 #3a3c3e inset,0 30px 70px rgba(0,0,0,.62),0 10px 24px rgba(0,0,0,.35)}
+.cam{position:absolute;left:795px;top:12px;width:9px;height:9px;border-radius:50%;background:#2e3034;box-shadow:0 0 0 1px #24272b}
+.scr{position:absolute;left:31px;top:31px;width:1436px;height:958px;border-radius:14px;overflow:hidden;background:#04060a;box-shadow:0 0 0 1px #04060a}
+.scr img{display:block;width:1436px;height:958px}
+</style></head><body>
+<div class="stage"><div class="dev"><span class="cam"></span><div class="scr"><img id="s"></div></div></div>
+<script>document.getElementById("s").src = location.hash.slice(1);</script>
+</body></html>
