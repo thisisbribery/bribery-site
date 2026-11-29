@@ -1689,7 +1689,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Companion v39 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Companion v40 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -2811,12 +2811,11 @@ function panelReadout(kind, p, P) {
   case "cdepth": return Math.round(Math.round(f * 127) / 64 * 100) + "%";
   case "bip": k = Math.round((p - 8192) / 8191 * 100); return (k > 0 ? "+" : "") + k + "%";
   case "wpos": return Math.round(f * 100) + "%";
-  // v39: the massive reverbs (TIME: 2 s at the top, 1 s on the 16-line models; MOD RATE 0.01 to 10 Hz)
-  case "rvtime": {
-    k = Math.round(f * 50) / 50; k = 2000 * k * k;
-    if (P && P.v[105] >= 4 && P.v[105] <= 7) k = Math.min(k, 1000);
-    return k >= 1000 ? (k / 1000).toFixed(2) + "s" : Math.round(k) + "ms";
-  }
+  // v40: VOID's ROOM SIZE is its time (1 s * size^2), MOD RATE 0.01 to 10 Hz; the stutter MIX
+  case "room":
+    if (P && P.v[105] === 3) { k = Math.round(f * 50) / 50; k = 1000 * k * k; return k >= 1000 ? "1.00s" : Math.round(k) + "ms"; }
+    return String(Math.round(f * 50));
+  case "smix": k = Math.round(f * 50); return k === 0 ? "DRY" : k === 50 ? "WET" : k === 25 ? "BOTH" : String(k);
   case "rvrate": k = 0.01 * Math.pow(1000, Math.round(f * 50) / 50); return (k < 1 ? k.toFixed(2) : k.toFixed(1)) + "Hz";
   // The 303's Shikaka Piranha knobs, as the firmware maps them
   case "tbacc": k = Math.pow(2, 6 * (f - 0.5)); return k < 1 ? "1/" + (1 / k).toFixed(k < 0.25 ? 0 : 1) : "x" + k.toFixed(k < 2 ? 2 : 1);
@@ -4250,8 +4249,9 @@ var SND_OSC = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW
 var SND_LPF = ["12 dB", "24 dB", "DRIVE", "BROPHET", "BRUNO106", "BROOG", "SVF BAND", "SVF NOTCH", "OFF"];
 var SND_HPF = ["SVF BAND", "SVF NOTCH", "LADDER", "OFF"];
 var SND_LFO = ["SINE", "TRIANGLE", "SQUARE", "SAW", "S&H", "RANDOM", "WARBLER"];
-var SND_REVERB = ["FREEVERB", "MUTABLE", "DIGITAL", "HALO", "SWARM", "CHAIN", "SPIRAL", "VOID", "DUSK"];
-var SND_STUTTER = ["CLASSIC", "BUFFER", "OCTAVES", "SHUFFLE", "DRONE"];
+var SND_REVERB = ["FREEVERB", "MUTABLE", "DIGITAL", "VOID"];
+var SND_STUTTER = ["CLASSIC", "OCTAVES", "SHUFFLE", "DRONE"];
+var SND_STUTDIR = ["USE SONG", "FORWARD", "REVERSED", "PING PONG", "REV PING PONG"];
 var SND_MODFX = ["OFF", "FLANGER", "CHORUS", "PHASER", "STEREO CHORUS", "WARBLE", "DIMENSION", "GRAIN", "BRUNO CHORUS", "SHIFT"];
 var SND_ROUTE = ["HPF > LPF", "LPF > HPF", "PARALLEL"];
 var SND_POLY = ["AUTO", "POLY", "MONO", "LEGATO", "CHOKE"];
@@ -4552,9 +4552,9 @@ SoundPanel.prototype.show = function (m) {
   P.texts = m.texts; P.mask = m.mask; P.kit = m.kit;
   var model = P.v[105];
   Panel.prototype.show.call(P, m);
-  // The massive reverbs call ROOM SIZE feedback, and cap TIME on their 16-line models
-  if (P.els[83]) P.els[83].col.querySelector(".bl").textContent = P.v[105] >= 3 ? "Fdbk" : "Room";
-  if (P.v[105] !== model && P.els[108]) P.draw(108);
+  // ROOM SIZE is TIME on VOID (and the Digital and Mutable models), as the Deluge names it
+  if (P.els[83]) P.els[83].col.querySelector(".bl").textContent = P.v[105] >= 1 ? "Time" : "Room";
+  if (P.v[105] !== model && P.els[83]) P.draw(83);
   for (var t in m.texts) if (P.els[t] && performance.now() >= P.hold[t]) P.draw(+t); // A sync's name can change on its own
   // Only what this sound has: a setting it lacks goes, then a section with none left, then a block
   Object.keys(P.els).forEach(function (k) { var e = P.els[k]; if (e.col) e.col.style.display = P.mask[k] === false ? "none" : ""; });
@@ -4584,7 +4584,7 @@ function sSync(id) { return pK(id, "Sync", "sync", { steps: 27 }); }
 function sEnv(t, a, row) { return { t: t, row: row, c: [sK(a, "Attack"), sK(a + 1, "Decay"), sK(a + 2, "Sustain"), sK(a + 3, "Release")] }; }
 function sLfo(t, a, row) { return { t: t, row: row, c: [sD(a, "Shape", SND_LFO), sK(a + 1, "Rate"), sSync(a + 2)] }; }
 var soundP = new SoundPanel({
-  root: $("sound"), n: 115,
+  root: $("sound"), n: 118,
   hint: "Every setting of this sound. Drag a knob, tap a box to pick. The Deluge follows, and turning a knob there moves it here.",
   blocks: [
     { key: "osc", t: "OSCILLATORS" }, { key: "filter", t: "FILTERS" }, { key: "env", t: "ENVELOPES" }, { key: "lfo", t: "LFOS" },
@@ -4609,14 +4609,15 @@ var soundP = new SoundPanel({
     sEnv("Env 3", 38, 6), sEnv("Env 4", 42, 6), sLfo("LFO 3", 52, 6), sLfo("LFO 4", 55, 6),
     { t: "Mod FX", row: 7, c: [sD(70, "Type", SND_MODFX), sK(71, "Rate"), sK(72, "Depth"), sK(73, "Fdbk"), sK(74, "Offset")] },
     { t: "Delay", row: 7, c: [sK(75, "Amount"), sK(76, "Rate"), sK(77, "Fdbk"), sK(78, "Tone", "bip"), sSync(79), pT(80, "PING"), pB(81, "Type", ["DIGI", "ANLG"])] },
-    { t: "Reverb", row: 7, c: [sD(105, "Model", SND_REVERB), sK(82, "Amount"), sK(83, "Room"), sK(84, "Damp"), sK(85, "Width"), sK(106, "HPF"), sK(107, "LPF")] },
-    { t: "Massive", row: 7, c: [sK(108, "Time", "rvtime"), sK(109, "Warp"), sK(110, "Density"), sK(111, "Mod rate", "rvrate"), sK(112, "Mod depth")] },
+    { t: "Reverb", row: 7, c: [sD(105, "Model", SND_REVERB), sK(82, "Amount"), sK(83, "Room", "room"), sK(84, "Damp"), sK(85, "Width"), sK(106, "HPF"), sK(107, "LPF")] },
+    { t: "Void", row: 7, c: [sK(108, "Fdbk"), sK(109, "Warp"), sK(110, "Density"), sK(111, "Mod rate", "rvrate"), sK(112, "Mod depth")] },
     { t: "EQ", row: 8, c: [sK(86, "Bass"), sK(87, "Treble"), sK(88, "Bass f"), sK(89, "Treb f")] },
     { t: "Saturation", row: 8, red: true, c: [sD(90, "Type", FX_TYPES.sat.names, { picker: "sat" }), sK(91, "Drive")] },
     { t: "Crush", row: 8, red: true, c: [sD(92, "Type", FX_TYPES.crush.names, { picker: "crush" }), sK(93, "Bits"), sK(94, "Decim")] },
     { t: "Sidechain", row: 9, c: [sK(95, "Send"), sK(96, "Duck"), sK(97, "Shape"), sK(98, "Comp")] },
     { t: "Arp", row: 9, c: [sK(99, "Rate"), sK(100, "Gate")] },
-    { t: "Stutter", row: 9, c: [sD(113, "Mode", SND_STUTTER), sK(101, "Rate"), sD(114, "Variation", ["A", "B", "C", "D"])] },
+    { t: "Stutter", row: 9, c: [sD(113, "Mode", SND_STUTTER), sK(101, "Rate"), sK(115, "Mix", "smix"), sD(114, "Variation", ["A", "B", "C", "D"]),
+      sD(116, "Direction", SND_STUTDIR), pT(117, "QUANT")] },
     { t: "Master clip", row: 10, red: true, c: [sD(102, "Type", FX_TYPES.clip.names, { picker: "clip" }), pK(103, "Drive", "db", { steps: 24 }), pK(104, "Ceiling", "ceil", { steps: 12 })] }
   ]
 });
