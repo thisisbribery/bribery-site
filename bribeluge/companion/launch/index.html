@@ -1166,6 +1166,176 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #fmp{--acc1:#19ffe0;--acc2:#19ffe0;--arc:#19ffe0;--glow:rgba(25,255,224,.5)}
 #rmodp{--acc1:#ffb020;--acc2:#ffb020;--arc:#ffb020;--glow:rgba(255,176,32,.5)}
 
+/* ---- BROOG ---- */
+#broogp{--ks:40px;--line:#d9d2c2;--txt:#f6f1e6;--sub:#bdb5a4;
+  --sec:transparent;--secb:var(--line);--tbar:transparent;--ink2:var(--txt);--lab:var(--txt);--val:#c9c0ad;--acc1:#ff8a2a;--acc2:#ff8a2a;
+  --hot:#ffc07a;--glow:rgba(255,138,42,.5);--pointer:#ffffff;
+  color:var(--txt);padding:12px 16px 10px;border-radius:0;
+  /* The walnut case: grain along the cheeks and the front */
+  border:26px solid #5b3519;border-bottom-width:38px;
+  border-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cdefs%3E%3Cfilter id=%22h%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.004 .22%22 numOctaves=%225%22 seed=%224%22/%3E%3CfeColorMatrix values=%220 0 0 0 .14 0 0 0 0 .05 0 0 0 0 .01 0 0 0 2.6 -.85%22/%3E%3C/filter%3E%3Cfilter id=%22v%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.22 .004%22 numOctaves=%225%22 seed=%229%22/%3E%3CfeColorMatrix values=%220 0 0 0 .14 0 0 0 0 .05 0 0 0 0 .01 0 0 0 2.6 -.85%22/%3E%3C/filter%3E%3ClinearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.22%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23fff%22 stop-opacity=%220%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%22.25%22/%3E%3C/linearGradient%3E%3CclipPath id=%22t%22%3E%3Cpolygon points=%220,0 160,0 116,44 44,44%22/%3E%3C/clipPath%3E%3CclipPath id=%22b%22%3E%3Cpolygon points=%220,160 160,160 116,116 44,116%22/%3E%3C/clipPath%3E%3CclipPath id=%22l%22%3E%3Cpolygon points=%220,0 44,44 44,116 0,160%22/%3E%3C/clipPath%3E%3CclipPath id=%22r%22%3E%3Cpolygon points=%22160,0 116,44 116,116 160,160%22/%3E%3C/clipPath%3E%3C/defs%3E%3Crect width=%22160%22 height=%22160%22 rx=%227%22 fill=%22%239a6535%22/%3E%3Cg clip-path=%22url(%23t)%22%3E%3Crect width=%22160%22 height=%22160%22 fill=%22%239a6535%22/%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23h)%22/%3E%3C/g%3E%3Cg clip-path=%22url(%23b)%22%3E%3Crect width=%22160%22 height=%22160%22 fill=%22%238d5a2e%22/%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23h)%22/%3E%3C/g%3E%3Cg clip-path=%22url(%23l)%22%3E%3Crect width=%22160%22 height=%22160%22 fill=%22%2393602f%22/%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23v)%22/%3E%3C/g%3E%3Cg clip-path=%22url(%23r)%22%3E%3Crect width=%22160%22 height=%22160%22 fill=%22%238a5729%22/%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23v)%22/%3E%3C/g%3E%3Crect width=%22160%22 height=%22160%22 rx=%227%22 fill=%22url(%23s)%22/%3E%3Crect x=%221.5%22 y=%221.5%22 width=%22157%22 height=%22157%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffd9a8%22 stroke-opacity=%22.35%22 stroke-width=%222%22/%3E%3Crect x=%2241.5%22 y=%2241.5%22 width=%2277%22 height=%2277%22 fill=%22none%22 stroke=%22%23000%22 stroke-opacity=%22.55%22 stroke-width=%225%22/%3E%3Crect x=%2239%22 y=%2239%22 width=%2282%22 height=%2282%22 fill=%22none%22 stroke=%22%23ffe0b8%22 stroke-opacity=%22.18%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 44 stretch;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0%22/%3E%3C/filter%3E%3Crect width=%22240%22 height=%22240%22 filter=%22url(%23n)%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22%3E%3Cfilter id=%22b%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.004 .7%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.28%22/%3E%3C/filter%3E%3Crect width=%22400%22 height=%22240%22 filter=%22url(%23b)%22 opacity=%22.35%22/%3E%3C/svg%3E"),
+    radial-gradient(120% 100% at 25% 0,rgba(255,255,255,.09),rgba(255,255,255,0) 55%),
+    radial-gradient(140% 120% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35)),
+    linear-gradient(180deg,#45423e,#383532 50%,#2d2b28);
+  box-shadow:inset 0 12px 18px -8px rgba(0,0,0,.8),inset 0 -4px 10px -4px rgba(0,0,0,.6),
+    0 22px 40px rgba(0,0,0,.65),0 6px 12px rgba(0,0,0,.5)}
+/* The cream rule round the panel's edge */
+#broogp:not(.night)::before{content:"";position:absolute;inset:6px;border:1.5px solid var(--line);pointer-events:none;z-index:0}
+#broogp .bctl{--kw:calc(var(--ks) * 1.6);--bh:calc(var(--ks) * 1.72 + 6px);--kt:calc(var(--ks) * .36 + 3px)}
+#broogp .bctl.big{--ks:66px}
+#broogp .bctl.mid{--ks:44px}
+#broogp .msp{width:var(--kw)} #broogp .msp.rk{width:40px;min-width:40px}
+/* One wide band of six columns over four rows; headings along the bottom in D, the top in V */
+#broogp .mgrid{display:grid;grid-template-columns:auto auto auto 1fr auto auto;grid-template-rows:auto repeat(4,auto) auto}
+#broogp .gc{display:flex;align-items:stretch;min-width:0}
+#broogp .gc > .bsec{flex:1 1 auto;border-left:0;padding:2px 6px 0}
+#broogp .gc .bitems{justify-content:flex-start;align-items:center;gap:2px}
+#broogp .g-f .bitems,#broogp .g-fc .bitems,#broogp .g-lc .bitems{justify-content:space-evenly}
+#broogp [class*="g-c"] .bitems,#broogp [class*="g-v"] .bitems,#broogp [class*="g-b"] .bitems{justify-content:center}
+#broogp .bsec > .bt:empty{display:none}
+#broogp .g-c1{grid-area:2/1} #broogp .g-c2{grid-area:3/1} #broogp .g-c3{grid-area:4/1} #broogp .g-c4{grid-area:5/1}
+#broogp .g-o1{grid-area:2/2} #broogp .g-o2{grid-area:3/2} #broogp .g-o3{grid-area:4/2} #broogp .g-osw{grid-area:5/2}
+#broogp .g-m1{grid-area:2/3} #broogp .g-m2{grid-area:3/3} #broogp .g-m3{grid-area:4/3} #broogp .g-m4{grid-area:5/3}
+#broogp .g-f{grid-area:2/4/4/5} #broogp .g-fc{grid-area:4/4} #broogp .g-lc{grid-area:5/4}
+#broogp .g-v1{grid-area:2/5} #broogp .g-v2{grid-area:3/5} #broogp .g-v3{grid-area:4/5} #broogp .g-v4{grid-area:5/5}
+#broogp .g-b1{grid-area:2/6} #broogp .g-b2{grid-area:3/6} #broogp .g-b3{grid-area:4/6} #broogp .g-b4{grid-area:5/6}
+#broogp .mh-ctl{grid-area:6/1} #broogp .mh-osc{grid-area:6/2} #broogp .mh-mix{grid-area:6/3} #broogp .mh-out{grid-area:6/5} #broogp .mh-bm{grid-area:6/6}
+#broogp [class*="g-o"],#broogp [class*="g-m"],#broogp .g-f,#broogp .g-fc,#broogp .g-lc,#broogp [class*="g-v"],#broogp [class*="g-b"],
+#broogp .mh-osc,#broogp .mh-mix,#broogp .mh-out,#broogp .mh-bm{border-left:1.5px solid var(--line)}
+#broogp .g-fc,#broogp .g-lc,#broogp .g-osw{border-top:1.5px solid var(--line)}
+#broogp .mh{color:#ffffff;font:800 12.5px var(--sans);letter-spacing:.07em;text-align:center;text-transform:uppercase;padding:4px 6px 2px;white-space:nowrap}
+/* The oscillators' numbers, in boxes as on the later panel */
+#broogp .mbadge{flex:0 0 auto;width:18px;height:18px;margin:0 4px 0 0;border:1.5px solid var(--line);border-radius:2px;
+  font:800 11px/15px var(--sans);text-align:center;color:#ffffff;align-self:flex-start;margin-top:4px}
+#broogp .mbadge.blank{visibility:hidden}
+/* The filter, the centrepiece: a big CUTOFF, EMPHASIS and the contour's amount, its rockers under them */
+#broogp .mbr{flex-basis:100%;height:0}
+#broogp .mfilt .rk{margin:0 2px}
+#broogp .mfilt .bitems{display:grid;grid-template-columns:auto repeat(6,1fr);align-items:center;justify-items:center;column-gap:0}
+#broogp .mfilt .bitems > :nth-child(1){grid-area:1/1/3/2} #broogp .mfilt .bitems > :nth-child(2){grid-area:1/2/2/5}
+#broogp .mfilt .bitems > :nth-child(3){grid-area:1/5/2/8} #broogp .mfilt .bitems > :nth-child(4){grid-area:2/2/3/4}
+#broogp .mfilt .bitems > :nth-child(5){grid-area:2/4/3/6} #broogp .mfilt .bitems > :nth-child(6){grid-area:2/6/3/8}
+#broogp .mfilt .rk .rwrap{height:auto;padding:2px 0}
+
+#broogp .mhead{display:flex;align-items:center;gap:14px;margin:2px 4px 8px}
+#broogp .mword{font:600 26px/.9 Georgia,"Times New Roman",serif;font-style:italic;color:#ffffff}
+#broogp .msub{font:700 9.5px var(--mono);letter-spacing:.24em;color:var(--sub);text-transform:uppercase;line-height:1.5}
+#broogp .msub b{display:block;color:var(--txt);font-size:11px;letter-spacing:.3em}
+#broogp .mlcd,#broogp .mlip{display:none}
+#broogp .mskin{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+#broogp .mskin button{font:800 10px var(--mono);letter-spacing:.08em;padding:4px 10px;border-radius:0;background:none;color:var(--sub)}
+#broogp .mskin button.on{background:var(--txt);color:#1c1b19}
+/* Ruled boxes: a cream line between sections and between rows, each section's name along its bottom */
+#broogp .bsecs{gap:0;align-items:stretch}
+#broogp .bsecs + .bsecs{border-top:1.5px solid var(--line)}
+#broogp .bsec{border:0;border-left:1.5px solid var(--line);border-radius:0;box-shadow:none;background:none;padding:6px 8px 4px;
+  display:flex;flex-direction:column}
+#broogp .bsecs > .bsec:first-child{border-left:0}
+#broogp .bsec > .bitems{flex:1 1 auto}
+#broogp .bsec > .bt{order:2;margin:4px 0 0;background:none;border:0;color:#ffffff;font:800 13px var(--sans);letter-spacing:.07em;text-align:center}
+#broogp .bsec.red > .bt{color:#ffffff}
+#broogp .bl{font:800 10.5px var(--sans);letter-spacing:.04em;color:var(--lab)}
+#broogp .bl,#broogp .mh,#broogp .bsec > .bt,#broogp .mword,#broogp .msub{text-shadow:0 1px 1px rgba(0,0,0,.85),0 -1px 0 rgba(255,255,255,.06)}
+#broogp .scl{filter:drop-shadow(0 1px 0.5px rgba(0,0,0,.8))}
+#broogp .bv{font:700 9.5px var(--mono);color:var(--val);opacity:.85}
+#broogp .bhint{color:var(--sub)}
+/* Knobs: a black fluted skirt with a white line, a chrome cap that keeps the light where it is, the scale printed round */
+#broogp .bk{width:var(--kw);height:var(--bh)}
+#broogp .bk .leds{display:none}
+#broogp .bk .ring{display:block;left:calc((var(--kw) - var(--ks)) / 2);top:var(--kt);width:var(--ks);height:var(--ks);border-radius:50%;
+  background:none;-webkit-mask:none;mask:none;opacity:1;
+  box-shadow:calc(var(--ks) * .1) calc(var(--ks) * .16) calc(var(--ks) * .2) rgba(0,0,0,.72),2px 3px 4px rgba(0,0,0,.6)}
+#broogp .bk .dial{left:calc((var(--kw) - var(--ks)) / 2);top:var(--kt);width:var(--ks);height:var(--ks);
+  background:repeating-conic-gradient(#323236 0 4deg,#0e0e10 4deg 8deg);
+  box-shadow:0 0 0 1.5px #050505,inset 0 0 0 2px rgba(255,255,255,.08)}
+/* The skirt's light: from the top left, so it stays put while the skirt turns */
+#broogp .bk::before{content:"";position:absolute;pointer-events:none;border-radius:50%;z-index:2;mix-blend-mode:soft-light;
+  left:calc((var(--kw) - var(--ks)) / 2);top:var(--kt);width:var(--ks);height:var(--ks);
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),radial-gradient(circle at 70% 80%,rgba(0,0,0,0) 40%,rgba(0,0,0,.45) 75%)}
+#broogp .bk .dial i{top:1px;width:3px;height:calc(var(--ks) * .2);margin-left:-1.5px;border-radius:1.5px;background:#ffffff;box-shadow:0 0 1px #000}
+#broogp .bk::after{content:"";position:absolute;pointer-events:none;border-radius:50%;
+  left:calc((var(--kw) - var(--ks)) / 2 + var(--ks) * .21);top:calc(var(--kt) + var(--ks) * .21);width:calc(var(--ks) * .58);height:calc(var(--ks) * .58);
+  z-index:2;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 32%),
+    radial-gradient(circle,rgba(255,255,255,0) 58%,rgba(0,0,0,.4) 100%),
+    conic-gradient(from 200deg,#ffffff,#a2a7ae 16%,#eceef1 34%,#7c8188 52%,#f4f5f7 70%,#969ba2 86%,#ffffff);
+  box-shadow:1px 3px 4px rgba(0,0,0,.75),inset 0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.8)}
+
+#broogp .bctl.drag .bk::after{filter:brightness(1.12)}
+#broogp .scl{position:absolute;pointer-events:none;overflow:visible;width:calc(var(--ks) * 1.7);height:calc(var(--ks) * 1.7);
+  left:calc(var(--kw) / 2 - var(--ks) * .85);top:calc(var(--kt) - var(--ks) * .35)}
+#broogp .scl .tk{stroke:#ece6d8;stroke-width:1.8;stroke-linecap:round}
+#broogp .scl text{fill:#ece6d8;font:700 12.5px var(--sans);text-anchor:middle;dominant-baseline:central}
+#broogp .scl .tg{fill:none;stroke:#ece6d8;stroke-width:1.3;stroke-linejoin:round}
+/* Rockers: a recessed well, a coloured paddle tipped to the side it's on (that half pressed in, shaded), ON over OFF */
+#broogp .bctl.rk{width:auto;min-width:40px}
+#broogp .rk .rwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--bh)}
+#broogp .rk .rt,#broogp .rk .rb{font:800 9px var(--mono);letter-spacing:.06em;color:var(--lab);opacity:.4;line-height:1}
+#broogp .rk.on .rt{opacity:1} #broogp .rk:not(.on) .rb{opacity:1}
+#broogp .rk .well{width:28px;height:44px;padding:3px;border:0;border-radius:3px;cursor:pointer;background:#070707;perspective:90px;
+  box-shadow:inset 0 4px 6px #000,inset 0 -1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.22),2px 4px 6px rgba(0,0,0,.55)}
+#broogp .rk .pad{display:block;width:100%;height:100%;border-radius:2px;transform:rotateX(24deg);transition:transform .07s,background .07s;
+  background:linear-gradient(180deg,var(--rk1) 0,var(--rk2) 42%,rgba(0,0,0,.6) 48% 52%,var(--rk3) 58%,var(--rk4) 100%);
+  box-shadow:0 -3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.45)}
+#broogp .rk.on .pad{transform:rotateX(-24deg);
+  background:linear-gradient(180deg,var(--rk4) 0,var(--rk3) 42%,rgba(0,0,0,.6) 48% 52%,var(--rk2) 58%,var(--rk1) 100%);
+  box-shadow:0 3px 4px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.45)}
+#broogp .rk .well:active .pad{filter:brightness(1.15)}
+#broogp .rk.or{--rk1:#ffb37a;--rk2:#f2701f;--rk3:#8a3606;--rk4:#4a1c02}
+#broogp .rk.bl{--rk1:#a9d0ff;--rk2:#3d86d8;--rk3:#143c6e;--rk4:#081d3a}
+#broogp .rk.wh{--rk1:#ffffff;--rk2:#ece7dc;--rk3:#8b867c;--rk4:#4a4741}
+
+/* ---- V: rack ears, a panel ruled in white with headings along the top, blue backlit scales, red and blue rockers ---- */
+#broogp.night{--line:#e9ecf0;--txt:#ffffff;--sub:#a9b4c0;--val:#8fd3ff;--acc1:#3fb6ff;--acc2:#3fb6ff;--glow:rgba(63,182,255,.55);
+  border:0;border-image:none;padding:12px 38px 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0%22/%3E%3C/filter%3E%3Crect width=%22240%22 height=%22240%22 filter=%22url(%23n)%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22%3E%3Cfilter id=%22b%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.003 .8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 -.3%22/%3E%3C/filter%3E%3Crect width=%22400%22 height=%22240%22 filter=%22url(%23b)%22 opacity=%22.22%22/%3E%3C/svg%3E"),
+    radial-gradient(120% 100% at 25% 0,rgba(255,255,255,.08),rgba(255,255,255,0) 55%),
+    radial-gradient(140% 120% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.4)),
+    linear-gradient(180deg,#34373c,#2a2c30 55%,#212327);
+  box-shadow:0 22px 40px rgba(0,0,0,.65),0 6px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+/* The rack ears, two screws each */
+#broogp.night::before,#broogp.night::after{content:"";position:absolute;top:0;bottom:0;width:30px;z-index:0;
+  background:
+    radial-gradient(circle at 50% 46px,rgba(255,255,255,.55) 0 1px,#c6cad0 1.5px,#6f747b 4px,#2a2c30 5.5px,#050506 6.5px,transparent 7.5px),
+    radial-gradient(circle at 50% calc(100% - 46px),rgba(255,255,255,.55) 0 1px,#c6cad0 1.5px,#6f747b 4px,#2a2c30 5.5px,#050506 6.5px,transparent 7.5px),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22%3E%3Cfilter id=%22b%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.003 .8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 -.3%22/%3E%3C/filter%3E%3Crect width=%22400%22 height=%22240%22 filter=%22url(%23b)%22 opacity=%22.22%22/%3E%3C/svg%3E"),
+    linear-gradient(90deg,#0d0d0f,#26282c 30%,#1a1b1e 70%,#0b0b0d);box-shadow:inset 0 0 0 1px #000,inset -2px 0 3px rgba(0,0,0,.6)}
+#broogp.night::before{left:0} #broogp.night::after{right:0}
+#broogp.night > *{position:relative;z-index:1}
+#broogp.night .mhead{border-bottom:1.5px solid var(--line);margin:0 0 0;padding:0 4px 8px}
+#broogp.night .mword{font:300 30px/.9 var(--sans);font-style:normal;letter-spacing:.14em;color:#ffffff;text-transform:lowercase}
+#broogp.night .mlcd{display:block;margin-left:auto;min-width:230px;padding:6px 10px;border-radius:3px;white-space:pre;
+  font:700 11px/1.35 var(--mono);letter-spacing:.06em;color:#d4efff;background:linear-gradient(#11487a,#0c375f);
+  box-shadow:inset 0 0 0 2px #000,inset 0 0 14px rgba(0,0,0,.5),0 0 14px rgba(63,182,255,.25);text-shadow:0 0 6px rgba(140,210,255,.7)}
+#broogp.night .mlcd + .mskin{margin-left:12px}
+#broogp.night .mskin button.on{background:#3fb6ff;color:#03111d}
+#broogp.night .bsecs + .bsecs{border-top:1.5px solid var(--line)}
+#broogp.night .mh-ctl{grid-area:1/1} #broogp.night .mh-osc{grid-area:1/2} #broogp.night .mh-mix{grid-area:1/3}
+#broogp.night .mh-out{grid-area:1/5} #broogp.night .mh-bm{grid-area:1/6}
+#broogp.night .mh{border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.09em;padding:4px 0 3px}
+#broogp.night .bsec{padding:0 8px 4px}
+#broogp.night .gc > .bsec{padding:0 6px 2px}
+#broogp.night .bsec > .bt{order:0;margin:0 -8px 4px;padding:4px 0 3px;border-bottom:1px solid var(--line);font:800 12px var(--sans);letter-spacing:.09em}
+#broogp.night .scl .tk{stroke:#123a5c;stroke-width:2.6;transition:stroke .08s}
+#broogp.night .scl .tk.lit{stroke:#56c4ff;filter:drop-shadow(0 0 2px #2aa8ff)}
+#broogp.night .scl text{fill:#ffffff}
+#broogp.night .scl .tg{stroke:#ffffff}
+#broogp.night .rk.or,#broogp.night .rk.wh{--rk1:#ff8a7e;--rk2:#e0281f;--rk3:#7a0e09;--rk4:#3e0604}
+#broogp.night .rk.bl{--rk1:#a9d0ff;--rk2:#2f7fe8;--rk3:#123b70;--rk4:#081d3a}
+/* A walnut strip along the bottom, as on the rack */
+#broogp.night .mlip{display:block;height:18px;margin:8px -38px 0;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%,rgba(255,220,170,.12) 85%,rgba(0,0,0,.3)),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%2218%22%3E%3Cfilter id=%22w%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.004 .4%22 numOctaves=%224%22 seed=%225%22/%3E%3CfeColorMatrix values=%220 0 0 0 .14 0 0 0 0 .05 0 0 0 0 .01 0 0 0 2.6 -.85%22/%3E%3C/filter%3E%3Crect width=%22600%22 height=%2218%22 fill=%22%2393602f%22/%3E%3Crect width=%22600%22 height=%2218%22 filter=%22url(%23w)%22/%3E%3C/svg%3E");background-size:100% 100%;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.7)}
+#broogp.night .bfoot{margin-top:6px}
+@media (max-width:1060px){#broogp{--ks:29px;padding:10px 10px 8px;border-width:16px;border-bottom-width:26px}#broogp .bctl.big{--ks:42px}#broogp .bctl.mid{--ks:30px}#broogp .mfilt .bctl.rk{min-width:30px}#broogp .mfilt .bl{font-size:8.5px;letter-spacing:0}#broogp .bctl{--kw:calc(var(--ks) * 1.55)}#broogp .mh{font-size:11px}
+  #broogp.night{padding:10px 21px 0}#broogp.night::before,#broogp.night::after{width:17px}#broogp.night .mlip{margin:6px -21px 0}#broogp .gc > .bsec,#broogp.night .gc > .bsec{padding:2px 3px 0}
+  #broogp .bsec{padding:5px 4px 3px}#broogp .bsec > .bt{font-size:11px}#broogp .bl{font-size:9.5px}#broogp .bv{font-size:8.5px}
+  #broogp .bctl.rk{min-width:34px}#broogp .rk .well{width:24px;height:38px}#broogp .scl text{font-size:13px}}
+
 /* Narrower pages (the NAV rail): a touch smaller again so every table built panel keeps its rows */
 @media (max-width:1060px){.cpanel.dk{--kw:40px;--ks:35px}.cpanel.dk .bl,.cpanel.dk .bv{font-size:9.5px}.cpanel.dk .bctl.big{--kw:64px;--ks:54px;--bh:68px}
   .cpanel.dk .bb{width:33px;font-size:9px}.cpanel.dk .bsec > .bt{font-size:10px;letter-spacing:.16em}}
@@ -1441,6 +1611,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
       <div id="subtp" class="cpanel dk dl arc"></div>
       <div id="fmp" class="cpanel dk dl arc"></div>
       <div id="rmodp" class="cpanel dk dl arc"></div>
+      <div id="broogp" class="cpanel dk"></div>
       <div id="gold" class="frame" style="display:none"><div class="label">Gold knobs</div><div class="goldgrid"></div></div>
       <div id="sound" class="cpanel dk snd"></div>
       <div id="special" class="frame" style="display:none"><div class="label"></div><div class="sbody"></div></div>
@@ -1485,7 +1656,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Companion v35 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Companion v36 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -1755,7 +1926,7 @@ function optionArt(name) {
   var n = String(name).toLowerCase().trim();
   if (OPTION_ART[n]) return OPTION_ART[n];
   var starts = [["303", "tb303"], ["ultr", "ultrakik"], ["ukik", "ultrakik"], ["xia", "xia"], ["subt", "subt"], ["wave", "wave"], ["ring", "ring"], ["brin", "rings"], ["brop", "brophet"],
-    ["brun", "bruno"], ["dx", "dx7"], ["init", "init"], ["kit", "mpc"], ["samp", "mpc"], ["lxr", "lxr"], ["cyc", "cyc"],
+    ["brun", "bruno"], ["broo", "broog"], ["dx", "dx7"], ["init", "init"], ["kit", "mpc"], ["samp", "mpc"], ["lxr", "lxr"], ["cyc", "cyc"],
     ["gin", "gin"]];
   for (var i = 0; i < starts.length; i++) if (n.indexOf(starts[i][0]) === 0) return starts[i][1];
   return null;
@@ -3451,6 +3622,18 @@ ENGINES.push(["TRIBE KICK", "tribe"], ["TRIBE SNARE", "tribe"], ["TRIBE CLAP", "
   ["TRIBE RIM", "tribe"], ["TRIBE HAT", "tribe"], ["TRIBE CYMBAL", "tribe"], ["TRIBE COWBELL", "tribe"]);
 FAMILY_NAME.tribe = "808 / 909 machine";
 OPTION_ART.tribe = "tribe"; OPTION_ART.trib = "tribe";
+
+// BROOG in the picker: engine 26, a walnut cased monosynth
+ENGINES.push(["BROOG", "broog"]);
+FAMILY_NAME.broog = "Three oscillator monosynth";
+OPTION_ART.broog = "broog"; OPTION_ART.broo = "broog";
+ART.broog = function () {
+  var s = R(4, 14, 152, 72, "#6e4123", 6) + R(12, 14, 136, 72, "#111112", 2) + R(12, 14, 136, 2, "#3a332b");
+  for (var i = 0; i < 9; i++) s += knob(24 + i * 14, 30, 4.6, "#1b1b1d", "#efe6d2");
+  for (var j = 0; j < 7; j++) s += knob(24 + j * 14, 47, 4.2, "#1b1b1d", "#efe6d2");
+  s += R(122, 42, 7, 10, "#f08a3c", 1) + R(132, 42, 7, 10, "#f08a3c", 1);
+  return s + R(12, 58, 136, 1, "#3a332b") + keys(14, 61, 132, 22, 17, "#f1efe9", "#1b1c20");
+};
 // A value arc around a knob: f of the way from the bottom left, clockwise
 function arcPath(cx, cy, r, f) {
   var a0 = (-150 - 90) * Math.PI / 180, a1 = a0 + Math.max(0.02, f) * 300 * Math.PI / 180;
@@ -3820,6 +4003,200 @@ var pRmod = new DrumPanel({
 var DRUM_PANEL_LIST = [tribe, cyc, lxr, gin, pUk, pXia, pRings, pTb, pDx, pSubt, pFm, pRmod];
 function allPanels() { return [bruno, brophet, wavet].concat(DRUM_PANEL_LIST); }
 [pUk, pXia, pRings, pTb, pDx, pSubt, pFm, pRmod].forEach(function (P) { wirePanelTouch(P, P.kind); });
+
+/* BROOG: the three oscillator monosynth (CA-72's light voice) laid out as the Model D: the controllers and the
+   oscillator bank, the mixer (its on / off rockers, FEEDBACK where EXTERNAL INPUT was) and the output, the modifiers,
+   then the Bribe mods. Two looks after the hardware and its emulations: D and V */
+var BROOG_RANGES = ["LO", "32'", "16'", "8'", "4'", "2'"];
+var BROOG_WAVES = ["TRI", "SHARK", "SAW", "SQR", "WIDE", "NARR"];
+var BROOG_WAVES3 = ["TRI", "R.SAW", "SAW", "SQR", "WIDE", "NARR"];
+var BROOG_SKIN_KEY = "bribeluge-broog-skin";
+function broogSkin() { try { return localStorage.getItem(BROOG_SKIN_KEY) === "night" ? "night" : "wood"; } catch (e) { return "wood"; } }
+// The FREQUENCY dials as the engine's laws (CA-72's cubics), semitones from the key
+function broogCubic(c, x) { return c[0] + x * (c[1] + x * (c[2] + x * c[3])); }
+var BROOG_O2 = [-855.506, 1753.088, -94.505, 19.578], BROOG_O3 = [-862.370, 1806.991, -206.463, 83.185];
+var BROOG_FREE = [-3797.431, 9228.8, -4699.331, 3541.6, -1559.71, 402.07];
+var BROOG_RANGE_SEMIS = [-6.74 * 12, -24, -12, 0, 12, 24];
+var basePanelReadout2 = panelReadout;
+panelReadout = function (kind, p, P) {
+  var f = p / PANEL_MAX, x = Math.round(f * 127) / 127, k;
+  switch (kind) {
+  case "bfrq2": k = (broogCubic(BROOG_O2, x) - broogCubic(BROOG_O2, 0.5)) / 100; return (k > 0.05 ? "+" : "") + k.toFixed(1) + "st";
+  case "bfrq3": {
+    if (P && P.v[12] === 0) {
+      // Off the keys: its own pitch, in Hz at its range
+      var q = 0; for (var i = BROOG_FREE.length - 1; i >= 0; i--) q = q * x + BROOG_FREE[i];
+      var q0 = 0; for (var j = BROOG_FREE.length - 1; j >= 0; j--) q0 = q0 * 0.5 + BROOG_FREE[j];
+      var hz = 440 * Math.pow(2, (55.479 - 69 + (q - q0) / 100 + (BROOG_RANGE_SEMIS[Math.max(0, P.v[8])] || 0)) / 12);
+      return hz < 10 ? hz.toFixed(2) + "Hz" : hz < 1000 ? hz.toFixed(hz < 100 ? 1 : 0) + "Hz" : (hz / 1000).toFixed(1) + "k";
+    }
+    k = (broogCubic(BROOG_O3, x) - broogCubic(BROOG_O3, 0.5)) / 100; return (k > 0.05 ? "+" : "") + k.toFixed(1) + "st";
+  }
+  case "bmix": k = Math.round(f * 100); return k <= 1 ? "OSC 3" : k >= 99 ? "NOISE" : k + "%";
+  case "bten": return (f * 10).toFixed(1); // The instrument's 0 to 10
+  }
+  return basePanelReadout2(kind, p, P);
+};
+// The printed scales: 0 to 10 on most knobs, -7 to +7 on the FREQUENCY dials, the range switch's footages and the
+// waveforms as the panel draws them (in a box 8 wide, 5 high)
+var BROOG_GLYPH = {
+  TRI: "M-4 2.5L-2 -2.5L0 2.5L2 -2.5L4 2.5", SHARK: "M-4 2.5Q-3.2 -2.5 -0.6 -2.5L0 2.5Q0.8 -2.5 3.4 -2.5L4 2.5",
+  SAW: "M-4 2.5L-4 -2.5L0 2.5L0 -2.5L4 2.5", "R.SAW": "M-4 2.5L0 -2.5L0 2.5L4 -2.5L4 2.5",
+  SQR: "M-4 2.5L-4 -2.5L0 -2.5L0 2.5L4 2.5L4 -2.5", WIDE: "M-4 2.5L-4 -2.5L-1.6 -2.5L-1.6 2.5L4 2.5L4 -2.5",
+  NARR: "M-4 2.5L-4 -2.5L-2.5 -2.5L-2.5 2.5L4 2.5L4 -2.5"
+};
+function broogScale(c) {
+  var steps = c.steps || 10, s = '<svg class="scl" viewBox="-50 -50 100 100" aria-hidden="true">';
+  var labels = c.names ? c.names.map(function (n) { return n.replace("'", ""); })
+    : (c.k === "bfrq2" || c.k === "bfrq3") ? ["-7", "", "-4", "", "-2", "0", "+2", "", "+4", "", "+7"]
+    : ["0", "", "2", "", "4", "", "6", "", "8", "", "10"];
+  for (var i = 0; i <= steps; i++) {
+    var a = (-150 + 300 * i / steps) * Math.PI / 180, sn = Math.sin(a), cs = -Math.cos(a);
+    s += '<line class="tk" data-f="' + (i / steps) + '" x1="' + (31.5 * sn).toFixed(2) + '" y1="' + (31.5 * cs).toFixed(2) +
+      '" x2="' + (36 * sn).toFixed(2) + '" y2="' + (36 * cs).toFixed(2) + '"/>';
+    var l = labels[i]; if (!l) continue;
+    var x = (44 * sn).toFixed(2), y = (44 * cs).toFixed(2);
+    if (c.names && BROOG_GLYPH[c.names[i]]) s += '<path class="tg" transform="translate(' + x + " " + y + ') scale(1.25)" d="' + BROOG_GLYPH[c.names[i]] + '"/>';
+    else s += '<text x="' + x + '" y="' + y + '">' + l + "</text>";
+  }
+  return s + "</svg>";
+}
+// A rocker switch: on / off as its value, one bit of it, or get / put for any mapping
+function rk(id, n, colour, o) { var c = { id: id, n: n, rk: true, colour: colour, top: "ON", bot: "OFF" }; for (var x in o || {}) c[x] = o[x]; return c; }
+// The mixer's on / off rockers: one bit each of control 39, set for off
+function mixRk(bit) {
+  return rk(39, "", "bl", { get: function (v) { return ((v >> bit) & 1) === 0; }, put: function (on, v) { return on ? v & ~(1 << bit) : v | (1 << bit); } });
+}
+var pBroog = new DrumPanel({
+  root: $("broogp"), kind: 16, n: 40,
+  head: '<div class="mhead"><div class="mword">Broog</div><div class="msub"><b>MODEL B</b>Three oscillator monosynth</div>' +
+    '<div class="mlcd"></div><span class="mskin" role="group" aria-label="Panel look"><button type="button" data-s="wood">D</button><button type="button" data-s="night">V</button></span></div>',
+  hint: "Oscillator 3 is the modulator: OSC MOD and FILTER MOD send it (and the noise, by MOD MIX) through the mod wheel. DECAY on: the contours fall at their decay's rate when you let go. Mono by default: VOICE to POLY plays chords.",
+  // The Model D's arrangement, one wide band: the controllers down the left, the oscillator bank (its rows numbered,
+  // its switches under them), the mixer beside it row for row (each volume with its rocker), the filter in the middle
+  // over its contour and the loudness contour, then the output and the Bribe mods
+  layout: '<div class="mgrid">' +
+    '<div class="mh mh-ctl">Controllers</div><div class="mh mh-osc">Oscillator bank</div><div class="mh mh-mix">Mixer</div>' +
+    '<div class="mh mh-out">Output</div><div class="mh mh-bm">Bribe mods</div>' +
+    '<div class="gc g-c1" data-row="c1"></div><div class="gc g-c2" data-row="c2"></div><div class="gc g-c3" data-row="c3"></div>' +
+    '<div class="gc g-c4" data-row="c4"></div>' +
+    '<div class="gc g-o1" data-row="o1"></div><div class="gc g-o2" data-row="o2"></div><div class="gc g-o3" data-row="o3"></div>' +
+    '<div class="gc g-osw" data-row="osw"></div>' +
+    '<div class="gc g-m1" data-row="m1"></div><div class="gc g-m2" data-row="m2"></div><div class="gc g-m3" data-row="m3"></div>' +
+    '<div class="gc g-m4" data-row="m4"></div>' +
+    '<div class="gc g-f" data-row="f"></div><div class="gc g-fc" data-row="fc"></div><div class="gc g-lc" data-row="lc"></div>' +
+    '<div class="gc g-v1" data-row="v1"></div><div class="gc g-v2" data-row="v2"></div><div class="gc g-v3" data-row="v3"></div>' +
+    '<div class="gc g-v4" data-row="v4"></div>' +
+    '<div class="gc g-b1" data-row="b1"></div><div class="gc g-b2" data-row="b2"></div><div class="gc g-b3" data-row="b3"></div>' +
+    '<div class="gc g-b4" data-row="b4"></div></div>',
+  sections: [
+    { t: "", row: "c1", c: [pK(0, "Glide", "std")] },
+    { t: "", row: "c2", c: [pK(1, "Mod mix", "bmix")] },
+    { t: "", row: "c3", c: [pK(2, "Wheel", "bten")] },
+    { t: "", row: "c4", c: [rk(11, "Osc mod", "or")] },
+    { t: "", row: "o1", c: [{ badge: "1" }, pS(3, "Range", BROOG_RANGES), { sp: true }, pS(4, "Wave", BROOG_WAVES)] },
+    { t: "", row: "o2", c: [{ badge: "2" }, pS(5, "Range", BROOG_RANGES), pK(6, "Freq", "bfrq2"), pS(7, "Wave", BROOG_WAVES)] },
+    { t: "", row: "o3", c: [{ badge: "3" }, pS(8, "Range", BROOG_RANGES), pK(9, "Freq", "bfrq3"), pS(10, "Wave", BROOG_WAVES3)] },
+    // The oscillators' switches in a row under them, as on the later one: sync, 3 > 1 FM, osc 3 on the keys
+    { t: "", row: "osw", c: [{ badge: "" }, rk(33, "Sync 2>1", "or"), pK(34, "FM 3>1", "ctl"), rk(12, "3 Kb ctrl", "or")] },
+    { t: "", row: "m1", c: [pK(13, "Osc 1", "bten"), mixRk(0)] },
+    { t: "", row: "m2", c: [pK(14, "Osc 2", "bten"), mixRk(1)] },
+    { t: "", row: "m3", c: [pK(15, "Osc 3", "bten"), mixRk(2)] },
+    { t: "", row: "m4", c: [pK(16, "Noise", "bten"), mixRk(3), rk(17, "", "bl", { top: "PINK", bot: "WHITE" })] },
+    { t: "Filter", row: "f", cls: "mfilt", c: [pK(19, "Cutoff", "std", { big: true }), pK(20, "Emphasis", "std", { mid: true }),
+      pK(21, "Contour", "env", { mid: true }), rk(23, "Kbd 1", "or", { bit: 0 }), rk(23, "Kbd 2", "or", { bit: 1 }), rk(22, "Flt mod", "or")] },
+    { t: "Filter contour", row: "fc", c: [pK(24, "Attack", "std"), pK(25, "Decay", "std"), pK(26, "Sustain", "std"), { sp: true, rk: true }] },
+    { t: "Loudness contour", row: "lc", c: [pK(27, "Attack", "std"), pK(28, "Decay", "std"), pK(29, "Sustain", "std"), rk(30, "Decay", "wh")] },
+    { t: "", row: "v1", c: [pK(36, "Volume", "std")] },
+    { t: "", row: "v2", c: [pK(37, "Delay", "std")] },
+    { t: "", row: "v3", c: [pK(38, "Reverb", "std")] },
+    // POLY over MONO, as one rocker; LEGATO (single trigger, as the instrument) when mono. Both are the Deluge's
+    // polyphony: AUTO 0, POLY 1, MONO 2, LEGATO 3
+    { t: "", row: "v4", c: [rk(35, "Voice", "wh", { top: "POLY", bot: "MONO", get: function (v) { return v <= 1; }, put: function (on) { return on ? 1 : 2; } })] },
+    { t: "", row: "b1", c: [pK(31, "Drive", "std")] },
+    { t: "", row: "b2", c: [pK(32, "Slop", "ctl")] },
+    { t: "", row: "b3", c: [pK(18, "Feedback", "std")] },
+    { t: "", row: "b4", c: [rk(35, "Legato", "wh", { get: function (v) { return v === 3; }, put: function (on) { return on ? 3 : 2; } })] }
+  ]
+});
+pBroog.grow = true;
+pBroog.rockers = {};
+// Knobs carry their printed scale
+pBroog.knob = function (c) {
+  var col = DrumPanel.prototype.knob.call(this, c), bk = col.querySelector(".bk");
+  if (c.mid) col.classList.add("mid");
+  bk.insertAdjacentHTML("beforeend", broogScale(c));
+  this.els[c.id].ticks = Array.prototype.map.call(bk.querySelectorAll(".tk"), function (t) { return { el: t, f: +t.getAttribute("data-f") }; });
+  return col;
+};
+// Rockers are built where the panel would build a slider (they have no knob, buttons or slide)
+pBroog.slider = function (c) {
+  if (c.br) { var br = document.createElement("div"); br.className = "mbr"; return br; } // A new line in the section
+  if (c.badge !== undefined) { var bd = document.createElement("div"); bd.className = "mbadge" + (c.badge ? "" : " blank"); bd.textContent = c.badge; return bd; }
+  if (c.sp) { var gap = document.createElement("div"); gap.className = "bctl msp" + (c.rk ? " rk" : ""); return gap; } // Keeps the columns lined up
+  if (!c.rk) return DrumPanel.prototype.slider.call(this, c);
+  var P = this, col = P.column(c);
+  col.classList.add("rk", c.colour);
+  col.querySelector(".bw").innerHTML = '<div class="rwrap"><span class="rt"></span><button type="button" class="well"><span class="pad"></span></button><span class="rb"></span></div>';
+  col.querySelector(".rt").textContent = c.top; col.querySelector(".rb").textContent = c.bot;
+  var well = col.querySelector(".well");
+  well.setAttribute("aria-label", c.n || "On");
+  function isOn(v) { return c.get ? c.get(v) : c.bit !== undefined ? ((v >> c.bit) & 1) === 1 : v !== 0; }
+  well.onclick = function () {
+    var v = P.v[c.id]; if (v < 0) return;
+    var on = !isOn(v);
+    P.set(c.id, c.put ? c.put(on, v) : c.bit !== undefined ? (v ^ (1 << c.bit)) : (on ? 1 : 0), 600);
+  };
+  (P.rockers[c.id] = P.rockers[c.id] || []).push({ col: col, isOn: isOn, well: well });
+  if (!P.els[c.id]) P.els[c.id] = { type: "rocker", col: col };
+  return col;
+};
+pBroog.draw = function (id) {
+  var list = this.rockers[id], v = this.v[id];
+  if (list && v >= 0) {
+    list.forEach(function (r) { var on = r.isOn(v); r.col.classList.toggle("on", on); r.well.setAttribute("aria-pressed", on); });
+    if (this.afterDraw) this.afterDraw(id);
+    return;
+  }
+  DrumPanel.prototype.draw.call(this, id);
+  // V's backlit scale: lit up to the knob's value
+  var e = this.els[id];
+  if (e && e.ticks && v >= 0) {
+    var f = e.steps ? v / e.steps : v / PANEL_MAX;
+    e.ticks.forEach(function (t) { t.el.classList.toggle("lit", t.f <= f + 0.0005); });
+  }
+};
+function setBroogSkin(s) {
+  try { localStorage.setItem(BROOG_SKIN_KEY, s); } catch (e) { /* Private window: just this visit */ }
+  pBroog.root.classList.toggle("night", s === "night");
+  Array.prototype.forEach.call(pBroog.root.querySelectorAll(".mskin button"), function (b) { b.classList.toggle("on", b.getAttribute("data-s") === s); });
+}
+pBroog.root.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".mskin button");
+  if (b) setBroogSkin(b.getAttribute("data-s"));
+});
+// V's LCD: the oscillators, the filter and the voice at a glance
+function broogLcd() {
+  var lcd = pBroog.root.querySelector(".mlcd"); if (!lcd) return;
+  var v = pBroog.v, r = function (i) { return BROOG_RANGES[Math.max(0, v[i])] || "-"; };
+  var w = function (i, names) { return names[Math.max(0, v[i])] || "-"; };
+  lcd.textContent = ((pBroog.voiceText || pBroog.voiceName("BROOG")) + "                ").slice(0, 16) + "\n" +
+    "OSC " + r(3) + " " + w(4, BROOG_WAVES) + "  " + r(5) + " " + w(7, BROOG_WAVES) + "  " + r(8) + " " + w(10, BROOG_WAVES3) + "\n" +
+    "CUT " + panelReadout("std", Math.max(0, v[19])) + "  EMP " + panelReadout("std", Math.max(0, v[20])) +
+    "  " + (["POLY", "POLY", "MONO", "LEGATO"][Math.max(0, v[35])] || "");
+}
+pBroog.afterDraw = function () {
+  if (!pBroog.built) return;
+  if (!pBroog.skinned) { pBroog.skinned = true; setBroogSkin(broogSkin()); }
+  // V's walnut strip, kept last (below the footer)
+  var lip = pBroog.root.querySelector(".mlip");
+  if (!lip) { lip = document.createElement("div"); lip.className = "mlip"; }
+  if (pBroog.root.lastElementChild !== lip) pBroog.root.appendChild(lip);
+  broogLcd();
+};
+pBroog.voice = function (m) { pBroog.voiceText = (m.name || "").trim(); broogLcd(); };
+DRUM_PANEL_LIST.push(pBroog);
+wirePanelTouch(pBroog, pBroog.kind);
 
 // ==== v34: every setting of the sound below the panels (SOUND 0x5B), the OSC PICKER and the effect type tiles ====
 // SOUND brings each setting of the synth or kit row being played (14-bit, a stepped one its choice) and which of them
@@ -4913,8 +5290,8 @@ function parse(d) {
   if (kind === 0x54) return { kind: "diag", text: readName(d, 8).text };
   if (kind === 0x56) {
     // Which panel: 0 none, 1 BRUNO106, 2 BROPHET, 3 WAVE, 4 TRIBE, 5 CYC, 6 LXR, 7 GIN, 8 ULTRAKIK, 9 XIA, 10 BRIBERING,
-    // 11 303, 12 DX7, 13 SUBTRACTIVE, 14 FM, 15 RINGMOD
-    var bp = { kind: "panel", which: d[8], open: d[8] >= 1 && d[8] <= 15, v: [] };
+    // 11 303, 12 DX7, 13 SUBTRACTIVE, 14 FM, 15 RINGMOD, 16 BROOG
+    var bp = { kind: "panel", which: d[8], open: d[8] >= 1 && d[8] <= 16, v: [] };
     if (!bp.open) return bp;
     for (var bq = 0, bn = d[9]; bq < bn && 11 + bq * 2 < d.length; bq++) bp.v.push((d[10 + bq * 2] << 7) | d[11 + bq * 2]);
     var bj = 10 + bp.v.length * 2;
