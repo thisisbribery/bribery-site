@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual · BRIBELUGE v1.53.1 · BRIBERY</title>
+<title>Manual · BRIBELUGE v1.54 · BRIBERY</title>
 <meta name="description" content="The full Bribeluge manual: every feature of the Deluge Bribes firmware, with controls, install steps and quick reference.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="BRIBELUGE manual">
@@ -95,7 +95,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <body class="bx" data-bx-page="bribeluge" data-bx-foot>
 <div id="top"></div>
 <header class="m-hero">
-  <p class="bx-kicker">Bribeluge v1.53.1 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
+  <p class="bx-kicker">Bribeluge v1.54 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
   <h1 class="bx-mega bx-glitch" data-text="MANUAL" data-fit><span class="bx-fit">MANUAL</span></h1>
   <div class="bx-ctas">
     <a class="bx-btn bx-solid" href="#download" data-bx-download>Download</a>
@@ -148,6 +148,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><a href="#32-kit-mixer"><span>32</span>Kit mixer</a></li>
 <li><a href="#33-engine-panels"><span>33</span>Engine panels</a></li>
 <li><a href="#34-broog"><span>34</span>BROOG</a></li>
+<li><a href="#35-void-reverb"><span>35</span>VOID reverb</a></li>
+<li><a href="#36-stutter-modes"><span>36</span>Stutter modes</a></li>
 <li><a href="#quick-reference"><span></span>Quick reference</a></li>
 <li><a href="#about"><span></span>About</a></li>
 <li><a href="#changelog"><span></span>Changelog</a></li>
@@ -166,7 +168,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Bribeluge is an unofficial modified firmware for the Synthstrom Deluge, rebased on the latest official community firmware release (CFW v1.3.0, Derbyshire) from <a href="https://delugecommunity.com/" target="_blank" rel="noopener">delugecommunity.com</a>, with thanks to <a href="https://github.com/SynthstromAudible/DelugeFirmware/graphs/contributors" target="_blank" rel="noopener">everyone who has contributed to it</a>.</p>
 <p>I build Bribeluge for those who want more wonk, more destruction options, more speed, and a "studio in a box" mentality. I could not have done any of this without the incredible work of the original Deluge creators, Rohan Hill and <a href="https://synthstrom.com/" target="_blank" rel="noopener">Synthstrom Audible</a>, and the tireless work of the community firmware team ever since the Deluge was open sourced.</p>
 <p><strong>Built on the community firmware:</strong> Bribeluge is a set of additions. The firmware underneath is the work of Rohan Hill and Synthstrom Audible, who made the Deluge and open sourced its firmware, and of the volunteers who have built the <a href="https://delugecommunity.com/" target="_blank" rel="noopener">Deluge Community Firmware</a> since. Anything Bribeluge does that isn't in the numbered list below is theirs, not mine: see the community firmware's own <a href="https://github.com/SynthstromAudible/DelugeFirmware/blob/v1.3.0/docs/community_features.md" target="_blank" rel="noopener">feature list</a>. More in <a href="#design-and-credit">Design and credit</a>.</p>
-<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.53.1" target="_blank" rel="noopener"><code>bribes-v1.53.1</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.53.1" target="_blank" rel="noopener">v1.53.1 release</a>. See <a href="#source-code">Source code</a>.</p>
+<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.54" target="_blank" rel="noopener"><code>bribes-v1.54</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.54" target="_blank" rel="noopener">v1.54 release</a>. See <a href="#source-code">Source code</a>.</p>
 <p>What Bribeluge adds:</p>
 <ol>
 <li><strong><a href="#1-stumble-swing">Stumble swing</a>:</strong> Four extra swing styles (HOPP, DEEP, SQEZ, FOLD), seven levels each, on SHIFT + TEMPO. New songs start on Stumble SQEZ.</li>
@@ -203,6 +205,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><strong><a href="#32-kit-mixer">Kit mixer</a>:</strong> A level fader for every kit row: hold <strong>LEVEL/PAN</strong> and press <strong>KEYBOARD</strong>, and each row's pads show and set its level. The same again brings the steps back, untouched.</li>
 <li><strong><a href="#33-engine-panels">Engine panels</a>:</strong> The companion gets a hardware-style panel for every Bribeluge engine and the Deluge's own synth modes. Drum machines: TRIBE as an 808 on the left and a 909 on the right with MORPH on the seam, CYC in bone and grey, LXR in black with pink LED rings, GIN in machined gunmetal with a scope of its sound. Drum voices: ULTRAKIK as a kick drum shell, XIA as silver modules. Synths: BRIBERING with its resonator, the 303, DX7 with its screen and six operators, BROOG with rocker switches, and SUBTRACTIVE, FM and RINGMOD, next to BRUNO106, BROPHET and WAVE. Both ways, with a key per kit row to pick the voice and hear it. Touch any panel control and the Deluge lights the gold knobs that turn it, or opens its setting with <strong>SHORTCUT</strong>.</li>
 <li><strong><a href="#34-broog">BROOG</a>:</strong> A three oscillator monosynth after the Minimoog Model D, from Idle Foundry's circuit-derived CA-72: the Model D's waveforms, ranges and mixer, oscillator 3 and noise through the mod wheel to the pitch and (at audio rate) the filter, its transistor ladder in every LPF list, Bribe mods (sync, FM 3&gt;1, slop, drive, feedback), mono by default, and a companion panel in two looks.</li>
+<li><strong><a href="#35-void-reverb">VOID reverb</a>:</strong> A huge delay-reverb as a fourth reverb model: sixteen lines up to a second long in one feedback loop. Its room size is its time, with feedback, warp, density and a slow LFO of its own.</li>
+<li><strong><a href="#36-stutter-modes">Stutter modes</a>:</strong> Hold the stutter knob for OCTAVES, SHUFFLE or DRONE: micro-loops from Seal Eggs that build out of what you play while you hold it, four variations each, and a mix that goes all the way to wet.</li>
 </ol>
 <p><strong>On the web:</strong> <a href="/bribeluge/">feature overview</a> and this <a href="/bribeluge/manual/">manual</a> at thisisbribery.com.</p>
 <p><strong>Support:</strong> find it useful? <a href="https://ko-fi.com/thisisbribery" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a>.</p>
@@ -210,8 +214,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Names in <strong>bold capitals</strong> in brackets are what the 7-segment display shows.</p>
 <h2 id="download"><a class="m-anchor" href="#download" aria-hidden="true" tabindex="-1">#</a>Download</h2>
 <p><strong>Everything in one zip:</strong> the firmware, every preset below and the steps for putting them on the SD card download together from <a href="/bribeluge/#download">thisisbribery.com/bribeluge</a>. The files here are the same ones, piece by piece.</p>
-<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.53.1.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.53.1.bin</code></a></p>
-<p>SHA-256: <code>139ee94da1a3328400a4fcad76e01779ee91d8511a2d5432793f9476c2e026ff</code></p>
+<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.54.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.54.bin</code></a></p>
+<p>SHA-256: <code>f7c09ff215179692659e5aa23172ebeb816fad614ade5a7f28cb57b8f81aed49</code></p>
 <p>Presets (optional), copied to the same place on the SD card:</p>
 <ul>
 <li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/CYCLES" target="_blank" rel="noopener"><code>presets/KITS/CYCLES</code></a> and <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/LXR" target="_blank" rel="noopener"><code>presets/KITS/LXR</code></a> to <code>KITS/CYCLES</code> and <code>KITS/LXR</code> (42 LXR kits). The GIN and TRIBE kits are built into the firmware.</li>
@@ -237,7 +241,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="install"><a class="m-anchor" href="#install" aria-hidden="true" tabindex="-1">#</a>Install</h2>
 <ol>
-<li>Copy <code>deluge-bribes-v1.53.1.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
+<li>Copy <code>deluge-bribes-v1.54.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
 <li>Turn the Deluge off.</li>
 <li>Hold <strong>SHIFT</strong> and switch the Deluge on. Let go once it starts loading the new firmware.</li>
 </ol>
@@ -2707,9 +2711,9 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li><strong>ENV and LFO:</strong> envelopes 1 and 2 (attack, decay, sustain, release) and LFOs 1 and 2 (shape, rate, sync with its note length).</li>
 <li><strong>VOICE:</strong> polyphony, unison voices, detune and spread, portamento, priority, master transpose, pan, level, <a href="#25-pan-spread">pan spread</a>, wavefolder and <a href="#22-feedback">Feedback</a>.</li>
 <li><strong>EXT:</strong> envelopes 3 and 4 and LFOs 3 and 4, kept below the main voice so the page leads with what you reach for most.</li>
-<li><strong>FX:</strong> Mod FX (type, rate, depth, feedback, offset), delay (amount, rate, feedback, tone, sync, ping-pong, analog) and reverb (amount, room size, damping, width).</li>
+<li><strong>FX:</strong> Mod FX (type, rate, depth, feedback, offset), delay (amount, rate, feedback, tone, sync, ping-pong, analog) and reverb (model, amount, room size, damping, width, HPF and LPF; on <a href="#35-void-reverb">VOID</a> the room size reads as its time, and its feedback, warp, density, mod rate and mod depth join them).</li>
 <li><strong>DRIVE:</strong> EQ bass and treble with their frequencies, saturation type and drive, crush type, bitcrush and decimation.</li>
-<li><strong>SIDE:</strong> sidechain send, ducking, shape and the compressor's threshold, the arpeggiator's rate and gate, and stutter rate.</li>
+<li><strong>SIDE:</strong> sidechain send, ducking, shape and the compressor's threshold, the arpeggiator's rate and gate, and the stutter: <a href="#36-stutter-modes">mode</a>, rate, mix, variation, direction and quantize.</li>
 <li><strong>MASTER:</strong> the song's master clip type, drive and ceiling.</li>
 <li><strong>Only what applies:</strong> a setting the sound doesn't have is left out, and a block with nothing left goes too. A drum engine kit row shows no oscillators, FM modulators only show on FM, wavetable position only on a wavetable, pan spread only on a poly sound.</li>
 <li>This takes the place of the main settings knobs while it shows. In STOCK mode the companion shows those knobs instead.</li>
@@ -3290,6 +3294,131 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li>Songs and presets save BROOG. Firmware without it loads the sound as a drum synth row it can't play.</li>
 </ul>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
+<h2 id="35-void-reverb"><a class="m-anchor" href="#35-void-reverb" aria-hidden="true" tabindex="-1">#</a>35. VOID reverb</h2>
+<p>A huge delay-reverb, as a fourth reverb model: <strong>REVERB &gt; MODEL &gt; VOID</strong> (<strong>VOID</strong>). Like the other models, it's the one reverb every track sends to. Sixteen delay lines up to a second long run through a scattering stage and three allpass stages, all inside one feedback loop, and one slow LFO moves them. Short times ring metallic, long ones smear into a wash, and with the feedback up it hangs on as a drone.</p>
+<markdown-accessiblity-table><div class="m-table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Time</strong> (<strong>TIME</strong>, the room size)</td>
+<td>How long the lines are: 0 to 1 second, 250 ms in the middle. On VOID the room size control is its time. Turned while it rings, what's in it bends in pitch as the lines stretch</td>
+</tr>
+<tr>
+<td><strong>Feedback</strong></td>
+<td>How long it rings. Near the top it barely dies away</td>
+</tr>
+<tr>
+<td><strong>Damping</strong></td>
+<td>Darkens it on every pass round the loop</td>
+</tr>
+<tr>
+<td><strong>Width</strong></td>
+<td>Mono to full stereo</td>
+</tr>
+<tr>
+<td><strong>HPF</strong> and <strong>LPF</strong></td>
+<td>Low and high cut on what comes out</td>
+</tr>
+<tr>
+<td><strong>Warp</strong> (<strong>WARP</strong>)</td>
+<td>Spreads the lines' lengths apart below the time</td>
+</tr>
+<tr>
+<td><strong>Density</strong> (<strong>DENS</strong>)</td>
+<td>How much the lines feed into each other on each pass</td>
+</tr>
+<tr>
+<td><strong>Mod rate</strong> (<strong>MODR</strong>) and <strong>Mod depth</strong> (<strong>MODD</strong>)</td>
+<td>The slow LFO that moves the lines: 0.01 to 10 Hz, and how far</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p>Feedback, Warp, Density, Mod rate and Mod depth only show while VOID is the model. On the <a href="#every-setting-of-the-sound">companion</a>, the reverb's settings and VOID's own sit under every synth and engine panel.</p>
+<h3 id="good-to-know-21"><a class="m-anchor" href="#good-to-know-21" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
+<ul>
+<li>VOID takes 2.7 MB of the Deluge's sample memory while it's the model, and gives it back when you pick another.</li>
+<li>Songs save VOID and its settings. Firmware without it loads the song on Freeverb.</li>
+</ul>
+<p class="m-top"><a href="#top">Back to top &#8593;</a></p>
+<h2 id="36-stutter-modes"><a class="m-anchor" href="#36-stutter-modes" aria-hidden="true" tabindex="-1">#</a>36. Stutter modes</h2>
+<p><strong>STUTTER &gt; MODE</strong> (<strong>MODE</strong>) picks what holding the stutter knob does. <strong>CLASSIC</strong> (<strong>CLAS</strong>) is the Deluge's own repeat. The other three are the micro-loop engine from Seal Microloops, in Seal Eggs, my firmware for the Sealegs: press and hold the stutter knob and it starts recording, building loops out of whatever plays while you hold it, over the sound. Let go and it stops.</p>
+<markdown-accessiblity-table><div class="m-table"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OCTAVES</strong> (<strong>OCTV</strong>)</td>
+<td>Up to four loops of different lengths, at octave speeds</td>
+</tr>
+<tr>
+<td><strong>SHUFFLE</strong> (<strong>SHUF</strong>)</td>
+<td>Slices of the last moments replayed in a shuffled step pattern</td>
+</tr>
+<tr>
+<td><strong>DRONE</strong> (<strong>DRON</strong>)</td>
+<td>Short samples looped until they sustain into a drone, moved by the variation</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<ul>
+<li><strong>The stutter knob, while held:</strong> the loop length. It starts at the beat division the knob picks when you press it, as CLASSIC's repeat does: turn right for shorter loops, left for longer, a step for every 8 clicks, from a 16th of a beat up to two beats.</li>
+<li><strong>VARIATION</strong> (<strong>VARI</strong>): A to D, below.</li>
+<li><strong>MIX</strong> (<strong>MIX</strong>): 25, where it starts, plays the sound and the loops both at full. Turn up and the sound fades out, until at 50 there are only loops; turn down and the loops fade, to only the sound at 0.</li>
+<li><strong>DIRECTION:</strong> reversed plays the loops backwards.</li>
+<li><strong>QUANTIZE:</strong> as for CLASSIC: on, the length the press picks snaps to note values.</li>
+</ul>
+<markdown-accessiblity-table><div class="m-table"><table>
+<thead>
+<tr>
+<th>Variation</th>
+<th>OCTAVES</th>
+<th>SHUFFLE</th>
+<th>DRONE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>Normal and double speed</td>
+<td>A random filter on each step</td>
+<td>The loop length breathes, shrinking and growing back</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Normal and half speed</td>
+<td>Some steps at half speed, an octave down</td>
+<td>A sub-octave drone under a resonant low-pass sweep</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>All double speed</td>
+<td>Overlapping layers, each step swept</td>
+<td>Each sample through a resonant band-pass, a new band each time</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Half, normal, double and quadruple</td>
+<td>Interlocking layers, crushed, with a sub-octave layer</td>
+<td>The loop length follows the input: play harder and it shrinks</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p>A sound that follows the song's stutter (<strong>DIRECTION</strong> on <strong>USE SONG</strong>, where every sound starts) plays the song's mode, so on that sound MODE, VARIATION and MIX set the song's, as its RATE does. Pick a direction of its own to give the sound its own stutter. All of them are on the <a href="#every-setting-of-the-sound">companion</a> too, under SIDE.</p>
+<h3 id="good-to-know-22"><a class="m-anchor" href="#good-to-know-22" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
+<ul>
+<li>The micro-loop modes take 1 MB of the Deluge's sample memory from the press, and give it back when you let go.</li>
+<li>Songs and presets save the mode, variation and mix. Firmware without them plays CLASSIC.</li>
+</ul>
+<p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="quick-reference"><a class="m-anchor" href="#quick-reference" aria-hidden="true" tabindex="-1">#</a>Quick reference</h2>
 <markdown-accessiblity-table><div class="m-table"><table>
 <thead>
@@ -3603,6 +3732,18 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <td><strong>SHIFT + AFFECT ENTIRE again</strong></td>
 <td>Put the snapshot back on the next bar. AFFECT ENTIRE flashes twice as fast until then (Affect all)</td>
 </tr>
+<tr>
+<td><strong>REVERB &gt; MODEL &gt; VOID</strong></td>
+<td>The huge delay-reverb. Its room size becomes its time (VOID reverb)</td>
+</tr>
+<tr>
+<td><strong>STUTTER &gt; MODE</strong></td>
+<td><strong>CLAS</strong>, <strong>OCTV</strong>, <strong>SHUF</strong> or <strong>DRON</strong>: what holding the stutter knob does (Stutter modes)</td>
+</tr>
+<tr>
+<td><strong>Hold the stutter knob + turn</strong> (OCTAVES, SHUFFLE, DRONE)</td>
+<td>Loop length: right for shorter, left for longer (Stutter modes)</td>
+</tr>
 </tbody>
 </table></div></markdown-accessiblity-table>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
@@ -3618,6 +3759,9 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <h2 id="changelog"><a class="m-anchor" href="#changelog" aria-hidden="true" tabindex="-1">#</a>Changelog</h2>
 <p>Newest first: what changed in each release, why, and what it taught me.</p>
 <ul>
+<li>
+<p><strong>v1.54: VOID and the stutter modes.</strong> <a href="#35-void-reverb">VOID</a>, a huge delay-reverb, joins the reverb models, with its room size turned into its time. The stutter gets <a href="#36-stutter-modes">modes</a>: OCTAVES, SHUFFLE and DRONE, the micro-loop engine from Seal Eggs, with four variations each and a mix that goes fully wet. Both are on the companion's sound page under every panel. <em>Why:</em> the reverbs stopped at rooms and halls, and the stutter could only repeat. <em>Learned:</em> VOID is one of six delay-reverbs in the model it comes from. On the Deluge the other five came out as spread-out echoes more than reverbs, so only VOID stayed. A stutter mode that chopped each beat into repeats of its own start was cut for the same reason: it didn't hold up on the hardware. The micro-loops share the stutter's memory, taken when you press the knob and given back when you let go, so they cost nothing while you aren't holding it.</p>
+</li>
 <li>
 <p><strong>v1.53.1: The 303, 12% cheaper again.</strong> The same sound for less CPU: one <a href="#9-303-synth">303</a> voice went from about 3.1 to 2.8 microseconds a sample at 2x and from 2.0 to 1.8 at 1x, now under BROOG. <em>Why:</em> with 4x gone, the rest of the 303's cost was worth a look. <em>Learned:</em> on the Deluge's processor a float comparison hands its result to the integer side through an instruction that waits for everything before it to finish, and GCC was doing that comparison again every time it checked a setting like "is the drive on", 52 times through the loop. Testing those settings on the number's bits instead, NEON's min and max for the clamps, and a NEON reciprocal for the divides in the clipper curves took all 52 out. Checked against v1.53 on the Mac, the output only differs in the last bit of the filter's maths, the same as nudging one coefficient by its smallest step.</p>
 </li>
@@ -3846,6 +3990,8 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li><strong>BRUNO106's</strong> DCO, IR3109 filter, HPF with bass boost and BBD chorus are ported from <a href="https://github.com/kayrockscreenprinting/ultramaster_kr106" target="_blank" rel="noopener">Ultramaster KR-106</a> by Karl LaRocca (GPL-3.0); its copyright and licence notice are kept in the source. The filter's stages run without their per-stage saturation, and the chorus leaves out KR-106's modelled noise, clicks and hum. The Deluge integration, controls, BRUNO CHORUS as a Mod FX type and 13 of the presets were made for this build; the other 199 are converted from the preset data KR-106 ships (its factory bank and David Churcher's patch library), under the same GPL-3.0.</li>
 <li><strong>BROOG's</strong> oscillators, mixer, noise, modulation depths and ladder filter follow the laws of <a href="https://github.com/idlefoundry/ca-72" target="_blank" rel="noopener">CA-72</a> by Idle Foundry Ltd. (GPL-3.0-or-later): the light voice its authors fitted to their circuit model of the Minimoog Model D. The waveform shapes, levels, ranges, frequency dials, mixer law, noise bands, modulation depths and the filter's emphasis, corner, passband, ring level and input stage are CA-72's; the one-sample ladder solve, the Deluge integration, the controls, the Bribe mods (sync, FM 3&gt;1, slop), the companion panel and the 22 presets were made for this build.</li>
 <li><strong>Master clip</strong> and <strong>SHIFT</strong> are ported from KALI SMASH, my own firmware for the dsp.coffee Kali, and relicensed under GPL-3.0 for this build: the clip curves from its SQUASH section, run here at twice the sample rate, and the frequency shifter from its MOTION section, rebuilt for 44.1 kHz. Its Hilbert pair is Olli Niemitalo's published allpass design. The limiter, the click-free switching and the Deluge integration were made for this build.</li>
+<li><strong>VOID</strong> is ported from one mode of David Braun's six-mode delay-reverb model in the <a href="https://github.com/grame-cncm/faustlibraries" target="_blank" rel="noopener">Faust libraries</a> (reverbs.lib, MIT licence), with its licence notice kept in the source, rewritten in C++ to run in blocks on the Deluge's processor. The damping inside the loop, the controls and the Deluge integration were made for this build.</li>
+<li><strong>The stutter modes'</strong> micro-loop engine is Seal Microloops from Seal Eggs, my own firmware for the Sealegs, relicensed under GPL-3.0 for this build. Running it on the Deluge's stutter knob, its memory and MIX were made for this build.</li>
 <li><strong>The Decay crush type's</strong> sputters, stutters and sags and its level-riding grit come from the BBD character in Seal Eggs, my own firmware for the Sealegs, relicensed under GPL-3.0 for this build; its BBD clock is an original design for this build.</li>
 <li><strong>Crush types</strong> are an original design for this build. u-Law uses the segmented μ-law companding of the G.711 telephone standard, the scheme Mutable Instruments Clouds and Beads use for their lo-fi modes.</li>
 <li><strong>The WAVE presets</strong> were made for this build and play the free <a href="https://bvker.com/free-serum-wavetables/" target="_blank" rel="noopener">BVKER Custom Wavetables</a> pack, which isn't included here: all credit for the wavetables goes to BVKER. The BRINGS presets were made for this build.</li>
