@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual · BRIBELUGE v1.51 · BRIBERY</title>
+<title>Manual · BRIBELUGE v1.52 · BRIBERY</title>
 <meta name="description" content="The full Bribeluge manual: every feature of the Deluge Bribes firmware, with controls, install steps and quick reference.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="BRIBELUGE manual">
@@ -95,7 +95,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <body class="bx" data-bx-page="bribeluge" data-bx-foot>
 <div id="top"></div>
 <header class="m-hero">
-  <p class="bx-kicker">Bribeluge v1.51 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
+  <p class="bx-kicker">Bribeluge v1.52 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
   <h1 class="bx-mega bx-glitch" data-text="MANUAL" data-fit><span class="bx-fit">MANUAL</span></h1>
   <div class="bx-ctas">
     <a class="bx-btn bx-solid" href="#download" data-bx-download>Download</a>
@@ -147,6 +147,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><a href="#31-scrolling-7seg-text"><span>31</span>Scrolling 7SEG text</a></li>
 <li><a href="#32-kit-mixer"><span>32</span>Kit mixer</a></li>
 <li><a href="#33-engine-panels"><span>33</span>Engine panels</a></li>
+<li><a href="#34-broog"><span>34</span>BROOG</a></li>
 <li><a href="#quick-reference"><span></span>Quick reference</a></li>
 <li><a href="#about"><span></span>About</a></li>
 <li><a href="#changelog"><span></span>Changelog</a></li>
@@ -165,7 +166,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Bribeluge is an unofficial modified firmware for the Synthstrom Deluge, rebased on the latest official community firmware release (CFW v1.3.0, Derbyshire) from <a href="https://delugecommunity.com/" target="_blank" rel="noopener">delugecommunity.com</a>, with thanks to <a href="https://github.com/SynthstromAudible/DelugeFirmware/graphs/contributors" target="_blank" rel="noopener">everyone who has contributed to it</a>.</p>
 <p>I build Bribeluge for those who want more wonk, more destruction options, more speed, and a "studio in a box" mentality. I could not have done any of this without the incredible work of the original Deluge creators, Rohan Hill and <a href="https://synthstrom.com/" target="_blank" rel="noopener">Synthstrom Audible</a>, and the tireless work of the community firmware team ever since the Deluge was open sourced.</p>
 <p><strong>Built on the community firmware:</strong> Bribeluge is a set of additions. The firmware underneath is the work of Rohan Hill and Synthstrom Audible, who made the Deluge and open sourced its firmware, and of the volunteers who have built the <a href="https://delugecommunity.com/" target="_blank" rel="noopener">Deluge Community Firmware</a> since. Anything Bribeluge does that isn't in the numbered list below is theirs, not mine: see the community firmware's own <a href="https://github.com/SynthstromAudible/DelugeFirmware/blob/v1.3.0/docs/community_features.md" target="_blank" rel="noopener">feature list</a>. More in <a href="#design-and-credit">Design and credit</a>.</p>
-<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.51" target="_blank" rel="noopener"><code>bribes-v1.51</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.51" target="_blank" rel="noopener">v1.51 release</a>. See <a href="#source-code">Source code</a>.</p>
+<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.52" target="_blank" rel="noopener"><code>bribes-v1.52</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.52" target="_blank" rel="noopener">v1.52 release</a>. See <a href="#source-code">Source code</a>.</p>
 <p>What Bribeluge adds:</p>
 <ol>
 <li><strong><a href="#1-stumble-swing">Stumble swing</a>:</strong> Four extra swing styles (HOPP, DEEP, SQEZ, FOLD), seven levels each, on SHIFT + TEMPO. New songs start on Stumble SQEZ.</li>
@@ -179,8 +180,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><strong><a href="#9-303-synth">303 synth</a>:</strong> A TB-303 voice from Open303 with accent and slide from the mono sequencer, three filters (303, LP18, DIRT), an overdrive after them, and Shikaka Piranha: nine more controls after the classic 303 mods, from accent decay and filter FM to a self-oscillating filter.</li>
 <li><strong><a href="#10-delay-feedback-and-tone">Delay feedback and tone</a>:</strong> Delay amount and feedback on separate controls, plus a DJ filter in the loop, one SHIFT layer down.</li>
 <li><strong><a href="#11-affect-all">Affect all</a>:</strong> SHIFT + AFFECT ENTIRE snapshots any kit: every knob moves all its sound rows (drum synths, samples and synths), and it snaps back on the next bar.</li>
-<li><strong><a href="#12-pad-guides">Pad Guides</a>:</strong> SHIFT makes a drum synth's setting pads pulse pink (purple on BRINGS, BROPHET, BRUNO106 and the 303, whose Shikaka Piranha pads pulse Bribery pink), with the Shortcut Overlay on or off, gold knob buttons flash theirs, shortcut pads blink their gold knob's button, and a held shortcut pad scrolls its name on the 7-segment display.</li>
-<li><strong><a href="#13-synth-browser">Synth browser</a>:</strong> SHIFT + SYNTH: pick a type (SUBT, FM, WAVE, RING, BRINGS, DX7, BROPHET, BRUNO106, 303, INIT), then a category, then play through the presets. The audition pads play each type's init synth (or your own patch) the whole way. 99 wavetable, 288 DX7, 37 BRINGS, 536 BROPHET and 212 BRUNO106 presets included.</li>
+<li><strong><a href="#12-pad-guides">Pad Guides</a>:</strong> SHIFT makes a drum synth's setting pads pulse pink (purple on BRINGS, BROPHET, BRUNO106, BROOG and the 303, whose Shikaka Piranha pads pulse Bribery pink), with the Shortcut Overlay on or off, gold knob buttons flash theirs, shortcut pads blink their gold knob's button, and a held shortcut pad scrolls its name on the 7-segment display.</li>
+<li><strong><a href="#13-synth-browser">Synth browser</a>:</strong> SHIFT + SYNTH: pick a type (SUBT, FM, WAVE, RING, BRINGS, DX7, BROPHET, BRUNO106, 303, BROOG, INIT), then a category, then play through the presets. The audition pads play each type's init synth (or your own patch) the whole way. 99 wavetable, 288 DX7, 37 BRINGS, 536 BROPHET, 212 BRUNO106 and 22 BROOG presets included.</li>
 <li><strong><a href="#14-instrument-picker">Instrument Picker</a>:</strong> The kit and synth type every new track starts as, on its top preset.</li>
 <li><strong><a href="#15-gate-out">Gate out</a>:</strong> A kit's bottom four rows fire the four gate outputs. GATE and MIDI out sit at the top of each row's menu.</li>
 <li><strong><a href="#16-midi-kits">MIDI kits</a>:</strong> SHIFT + MIDI makes an MKIT: sixteen MIDI rows that kit patterns and Autofill can play.</li>
@@ -200,7 +201,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><strong><a href="#30-tribe">TRIBE</a>:</strong> An 808 / 909 drum machine: eight voices, each with an 808 &gt; 909 knob that blends smoothly from one machine to the other, every knob centred on the real machine, extras after Hexinverter's Mutant drums, and eleven kits. Never more CPU than the Cyc engines.</li>
 <li><strong><a href="#31-scrolling-7seg-text">Scrolling 7SEG text</a>:</strong> An option for 7-segment Deluges: every menu name and option flashes its four letter name, then scrolls its full name when there's more to say.</li>
 <li><strong><a href="#32-kit-mixer">Kit mixer</a>:</strong> A level fader for every kit row: hold <strong>LEVEL/PAN</strong> and press <strong>KEYBOARD</strong>, and each row's pads show and set its level. The same again brings the steps back, untouched.</li>
-<li><strong><a href="#33-engine-panels">Engine panels</a>:</strong> The companion gets a hardware-style panel for every Bribeluge engine and the Deluge's own synth modes. Drum machines: TRIBE as an 808 on the left and a 909 on the right with MORPH on the seam, CYC in bone and grey, LXR in black with pink LED rings, GIN in machined gunmetal with a scope of its sound. Drum voices: ULTRAKIK as a kick drum shell, XIA as silver modules. Synths: BRIBERING with its resonator, the 303, DX7 with its screen and six operators, and SUBTRACTIVE, FM and RINGMOD, next to BRUNO106, BROPHET and WAVE. Both ways, with a key per kit row to pick the voice and hear it. Touch any panel control and the Deluge lights the gold knobs that turn it, or opens its setting with <strong>SHORTCUT</strong>.</li>
+<li><strong><a href="#33-engine-panels">Engine panels</a>:</strong> The companion gets a hardware-style panel for every Bribeluge engine and the Deluge's own synth modes. Drum machines: TRIBE as an 808 on the left and a 909 on the right with MORPH on the seam, CYC in bone and grey, LXR in black with pink LED rings, GIN in machined gunmetal with a scope of its sound. Drum voices: ULTRAKIK as a kick drum shell, XIA as silver modules. Synths: BRIBERING with its resonator, the 303, DX7 with its screen and six operators, BROOG with rocker switches, and SUBTRACTIVE, FM and RINGMOD, next to BRUNO106, BROPHET and WAVE. Both ways, with a key per kit row to pick the voice and hear it. Touch any panel control and the Deluge lights the gold knobs that turn it, or opens its setting with <strong>SHORTCUT</strong>.</li>
+<li><strong><a href="#34-broog">BROOG</a>:</strong> A three oscillator monosynth after the Minimoog Model D, from Idle Foundry's circuit-derived CA-72: the Model D's waveforms, ranges and mixer, oscillator 3 and noise through the mod wheel to the pitch and (at audio rate) the filter, its transistor ladder in every LPF list, Bribe mods (sync, FM 3&gt;1, slop, drive, feedback), mono by default, and a companion panel in two looks.</li>
 </ol>
 <p><strong>On the web:</strong> <a href="/bribeluge/">feature overview</a> and this <a href="/bribeluge/manual/">manual</a> at thisisbribery.com.</p>
 <p><strong>Support:</strong> find it useful? <a href="https://ko-fi.com/thisisbribery" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a>.</p>
@@ -208,8 +210,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Names in <strong>bold capitals</strong> in brackets are what the 7-segment display shows.</p>
 <h2 id="download"><a class="m-anchor" href="#download" aria-hidden="true" tabindex="-1">#</a>Download</h2>
 <p><strong>Everything in one zip:</strong> the firmware, every preset below and the steps for putting them on the SD card download together from <a href="/bribeluge/#download">thisisbribery.com/bribeluge</a>. The files here are the same ones, piece by piece.</p>
-<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.51.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.51.bin</code></a></p>
-<p>SHA-256: <code>fded755f643c2e322360c0cb1b2ea31cbfa8b36dc898b1c3c06ba1381881e79d</code></p>
+<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.52.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.52.bin</code></a></p>
+<p>SHA-256: <code>9f775799bd1c68f9d1e2ff8825b9d3a2149f9da7011ebd7cddf0f938f5b410e1</code></p>
 <p>Presets (optional), copied to the same place on the SD card:</p>
 <ul>
 <li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/CYCLES" target="_blank" rel="noopener"><code>presets/KITS/CYCLES</code></a> and <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/LXR" target="_blank" rel="noopener"><code>presets/KITS/LXR</code></a> to <code>KITS/CYCLES</code> and <code>KITS/LXR</code> (42 LXR kits). The GIN and TRIBE kits are built into the firmware.</li>
@@ -218,6 +220,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/SYNTHS/BRINGS" target="_blank" rel="noopener"><code>presets/SYNTHS/BRINGS</code></a> to <code>SYNTHS/BRINGS</code>: 37 BRIBERING MODE presets.</li>
 <li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/SYNTHS/BROPHET" target="_blank" rel="noopener"><code>presets/SYNTHS/BROPHET</code></a> to <code>SYNTHS/BROPHET</code>: Pro-53's 512 programs in <code>BNK1</code> to <code>BNK8</code>, and 24 Bribes presets in <code>BRIB</code>.</li>
 <li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/SYNTHS/BRUNO106" target="_blank" rel="noopener"><code>presets/SYNTHS/BRUNO106</code></a> to <code>SYNTHS/BRUNO106</code>: 212 presets in <code>LEAD</code>, <code>BASS</code>, <code>PAD</code> and <code>MISC</code>.</li>
+<li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/SYNTHS/BROOG" target="_blank" rel="noopener"><code>presets/SYNTHS/BROOG</code></a> to <code>SYNTHS/BROOG</code>: 22 presets in <code>LEAD</code>, <code>BASS</code>, <code>PAD</code> and <code>MISC</code>.</li>
 <li>Your own synth presets: <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/tools/sort_synth_presets.py" target="_blank" rel="noopener"><code>tools/sort_synth_presets.py</code></a> copies them into the synth browser's folders (see <a href="#13-synth-browser">Synth browser</a>).</li>
 </ul>
 <p><strong>Updating a card from an older Bribeluge:</strong> copy each preset folder over the one on the card. Delete the old presets in <code>SYNTHS/WAVE</code> first, as the set has new names, and rename a <code>SYNTHS/BRIB</code> folder to <code>BRINGS</code>.</p>
@@ -234,7 +237,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="install"><a class="m-anchor" href="#install" aria-hidden="true" tabindex="-1">#</a>Install</h2>
 <ol>
-<li>Copy <code>deluge-bribes-v1.51.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
+<li>Copy <code>deluge-bribes-v1.52.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
 <li>Turn the Deluge off.</li>
 <li>Hold <strong>SHIFT</strong> and switch the Deluge on. Let go once it starts loading the new firmware.</li>
 </ol>
@@ -624,7 +627,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <ul>
 <li><strong>MOD1, from the bottom up:</strong> Decay, Drive, Pitch, Pitch envelope amount, Pitch envelope speed, Character A, Character B, Extra 1.</li>
 <li><strong>MOD2, from the bottom up:</strong> Extras 2 to 9, each engine's own settings.</li>
-<li><strong>OSC1 TYPE</strong> opens SYNTH MODE. On BRINGS, BROPHET and BRUNO106, which lay out as synths (see <a href="#21-bribering-mode">BRIBERING MODE</a>, <a href="#24-brophet">BROPHET</a> and <a href="#26-bruno106">BRUNO106</a>), OSC1 TYPE is their model or wave: use the SYNTH MODE pad instead.</li>
+<li><strong>OSC1 TYPE</strong> opens SYNTH MODE. On BRINGS, BROPHET, BRUNO106 and BROOG, which lay out as synths (see <a href="#21-bribering-mode">BRIBERING MODE</a>, <a href="#24-brophet">BROPHET</a>, <a href="#26-bruno106">BRUNO106</a> and <a href="#34-broog">BROOG</a>), OSC1 TYPE is their model or wave: use the SYNTH MODE pad instead.</li>
 <li><strong>Every other pad is the Deluge's own:</strong> OSC1 level and transpose, OSC2 (a real second oscillator on a drum row), envelopes, filters, FX and the mod FX pads. The few whose Deluge setting a drum engine borrows for its controls (osc 1 pulse width, both oscillators' feedback and wave index) do nothing on a drum row, except on ULTRAKIK, which puts its extra settings there.</li>
 <li><strong>Gold knob pairs</strong> sit in one column: Drive / Decay, Pitch envelope speed / amount, Character A / B.</li>
 </ul>
@@ -1594,7 +1597,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 </li>
 <li>Press one and the pads stay lit while you edit that setting, with SHIFT still held or let go. Empty pads in those columns grey out with the rest of the grid.</li>
 <li>Let go of SHIFT on the clip and the pads go straight back. Select another row with SHIFT held and the pulse follows it.</li>
-<li>On the synth engines, <a href="#21-bribering-mode">BRINGS</a>, <a href="#24-brophet">BROPHET</a> and <a href="#26-bruno106">BRUNO106</a>, the pulse is <strong>purple</strong>, and it lights their pads on the OSC1, OSC2, FM MOD 1 and FM MOD 2 columns.</li>
+<li>On the synth engines, <a href="#21-bribering-mode">BRINGS</a>, <a href="#24-brophet">BROPHET</a>, <a href="#26-bruno106">BRUNO106</a> and <a href="#34-broog">BROOG</a>, the pulse is <strong>purple</strong>, and it lights their pads on the OSC1, OSC2, FM MOD 1 and FM MOD 2 columns.</li>
 <li>On the <a href="#9-303-synth">303</a> it lights every 303 shortcut pad in <strong>purple</strong>, and the <a href="#shikaka-piranha">Shikaka Piranha</a> pads in <strong>Bribery pink</strong>.</li>
 <li>No pulse with <strong>AFFECT ENTIRE</strong> on in a kit, where SHIFT + pad edits the kit's FX.</li>
 </ul>
@@ -1702,6 +1705,12 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <td><a href="#9-303-synth">303 synth</a> sounds you save; with none yet, a blank 303</td>
 </tr>
 <tr>
+<td><strong>Broog</strong></td>
+<td><strong>BROOG</strong></td>
+<td><code>SYNTHS/BROOG</code></td>
+<td><a href="#34-broog">BROOG</a> sounds: 22 presets</td>
+</tr>
+<tr>
 <td><strong>Init</strong></td>
 <td><strong>INIT</strong></td>
 <td></td>
@@ -1738,6 +1747,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><strong>BRINGS:</strong> 37 BRIBERING MODE presets across all five models: basses, plucked and struck leads, bowed and chordal pads, bells and drones.</li>
 <li><strong>BROPHET:</strong> all 512 of Pro-53's programs, and 24 Bribes presets (see <a href="#24-brophet">BROPHET</a>).</li>
 <li><strong>BRUNO106:</strong> 212 presets: 13 made for this build, and 199 converted from the preset data that ships with KR-106 (see <a href="#26-bruno106">BRUNO106</a>).</li>
+<li><strong>BROOG:</strong> 22 presets made for this build in the style of the classic patch charts: basses, leads (glide, whistle, sync, wah, a feedback scream), three poly pads and some noises (see <a href="#34-broog">BROOG</a>).</li>
 <li><strong>Your own presets:</strong> <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/tools/sort_synth_presets.py" target="_blank" rel="noopener"><code>tools/sort_synth_presets.py</code></a> copies every synth preset in <code>SYNTHS</code> (and its other folders, like <code>DLFM</code>) into the right type and category, by name first (bass, pad, lead, pluck, bell), then by how it sounds (low transpose, slow attack, long release, mono, arpeggiator). The originals stay where they are, and a preset that lands in the wrong category can be moved by hand.</li>
 </ul>
 <div class="highlight highlight-source-shell"><pre>python3 tools/sort_synth_presets.py /Volumes/DELUGE --dry-run
@@ -3074,6 +3084,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 </ul>
 <p><strong>Synths</strong> (next to BRUNO106, BROPHET and WAVE):</p>
 <ul>
+<li><strong>BROOG:</strong> see <a href="#the-broog-panel">The BROOG panel</a>.</li>
 <li><strong>BRIBERING:</strong> deep teal, with a resonator drawn in rings that follow <strong>Structure</strong>, <strong>Brightness</strong> and <strong>Damping</strong> and a string struck at <strong>Position</strong>. Model, strings per voice, bow, drive, the four big knobs, tuning, attack and release, filters and sends.</li>
 <li><strong>303:</strong> brushed metal, big black knobs and a sprayed-on acid smiley: tuning, a big cutoff, resonance, env mod, decay, accent, the saw to square wave, the level up top, slide, the filter type (303, LP18, DIRT) and its drive, amp decay, delay amount, time and feedback and reverb, and a row for <a href="#shikaka-piranha">Shikaka Piranha</a>.</li>
 <li><strong>DX7:</strong> a brown body with a green screen showing the voice's name, which operators are on, the algorithm and feedback. Six operator strips (on, ratio and fine beside a tall level fader), the algorithm and feedback, the LFO, transpose and sends.</li>
@@ -3093,12 +3104,164 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <details>
 <summary>Changelog</summary>
 <ul>
+<li><strong>v1.52:</strong> the BROOG panel.</li>
 <li><strong>v1.51:</strong> the 303 panel redrawn, with Shikaka Piranha, delay time and feedback (it showed the delay amount as feedback before).</li>
 <li><strong>v1.47:</strong> panels for ULTRAKIK, XIA, BRIBERING, the 303, DX7, SUBTRACTIVE, FM and RINGMOD. BRUNO106 panel rebuilt in three rows with shorter sliders and clearer names.</li>
 <li><strong>v1.45:</strong> row keys sound their row; touching a control lights its gold knobs; SHORTCUT; the kit picker draws the drum machines as their panels.</li>
 <li><strong>v1.44:</strong> TRIBE, CYC, LXR and GIN panels.</li>
 </ul>
 </details>
+<p class="m-top"><a href="#top">Back to top &#8593;</a></p>
+<h2 id="34-broog"><a class="m-anchor" href="#34-broog" aria-hidden="true" tabindex="-1">#</a>34. BROOG</h2>
+<p>A three oscillator monosynth after the 1970s Minimoog Model D. Its sound comes from <strong>CA-72</strong> by Idle Foundry, an open source model of the instrument built from its circuit: every board transcribed into SPICE and simulated, then calibrated against a real Model D. CA-72 fits a light voice to that model, and BROOG runs its laws on the Deluge: the oscillators' waveforms, levels, ranges and FREQUENCY dials, the mixer's loaded volume pots, white and pink noise, the modulation's depths, and the transistor ladder's emphasis, corner, passband, ring and input stage. It plays through the Deluge's envelopes, LFOs, glide, mod matrix and FX.</p>
+<h3 id="turning-it-on-7"><a class="m-anchor" href="#turning-it-on-7" aria-hidden="true" tabindex="-1">#</a>Turning it on</h3>
+<ul>
+<li><strong>SHIFT + SYNTH</strong>, then <strong>BROOG</strong>, then <strong>BASS</strong>, <strong>LEAD</strong>, <strong>PAD</strong> or <strong>MISC</strong>, then turn SELECT to play through the presets. See <a href="#13-synth-browser">Synth browser</a>.</li>
+<li>Or press the <strong>SYNTH MODE</strong> pad on any synth (or hold a kit row's audition pad and press it) and choose <strong>BROOG</strong>, after <strong>BRUNO106</strong>. A new BROOG sound starts <strong>mono</strong>, with the Broog filter, envelope 2 as the filter contour, envelope 1 as the loudness contour, and the mod wheel (MIDI CC 1) cabled to its MODULATION wheel. Polyphony is in the sound's VOICE menu, or the VOICE switch on the companion.</li>
+</ul>
+<h3 id="controls-4"><a class="m-anchor" href="#controls-4" aria-hidden="true" tabindex="-1">#</a>Controls</h3>
+<p>The pads follow the Deluge's own labels: oscillators 1 and 2 on OSC1 and OSC2, oscillator 3 (the modulator) on FM MOD 1, the modulation on FM MOD 2. Hold <strong>SHIFT</strong> and they pulse purple.</p>
+<markdown-accessiblity-table><div class="m-table"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Display</th>
+<th>Pad (SHIFT + pad)</th>
+<th>Gold knob</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Osc 1 level</strong>, <strong>Osc 2 level</strong></td>
+<td><strong>LVL1</strong>, <strong>LVL2</strong></td>
+<td>OSC1, OSC2 LEVEL</td>
+<td></td>
+<td>Each oscillator's mixer volume, on the Model D's pot law</td>
+</tr>
+<tr>
+<td><strong>Pitch</strong></td>
+<td></td>
+<td>OSC1 TRANSPOSE</td>
+<td></td>
+<td>The Deluge's own transpose</td>
+</tr>
+<tr>
+<td><strong>Osc 2 freq</strong></td>
+<td><strong>FRQ2</strong></td>
+<td>OSC2 TRANSPOSE</td>
+<td>CUSTOM 2</td>
+<td>Oscillator 2's FREQUENCY dial: about 8.5 semitones each way, in tune at the centre</td>
+</tr>
+<tr>
+<td><strong>Osc 1 wave</strong>, <strong>Osc 2 wave</strong></td>
+<td><strong>WAV1</strong>, <strong>WAV2</strong></td>
+<td>OSC1, OSC2 TYPE</td>
+<td></td>
+<td>Triangle, shark tooth, sawtooth, square, wide or narrow rectangle</td>
+</tr>
+<tr>
+<td><strong>Osc 1 range</strong>, <strong>Osc 2 range</strong></td>
+<td><strong>RNG1</strong>, <strong>RNG2</strong></td>
+<td>OSC1, OSC2 PULSE WIDTH</td>
+<td></td>
+<td><strong>LO</strong> (about seven octaves under 8'), <strong>32</strong>, <strong>16</strong>, <strong>8</strong>, <strong>4</strong>, <strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>Noise level</strong></td>
+<td><strong>NOIS</strong></td>
+<td>OSC1 NOISE</td>
+<td></td>
+<td>The noise's mixer volume</td>
+</tr>
+<tr>
+<td><strong>Sync 2&gt;1</strong></td>
+<td><strong>SYNC</strong></td>
+<td>OSC SYNC</td>
+<td></td>
+<td>Oscillator 2 hard synced to oscillator 1 (a Bribe mod)</td>
+</tr>
+<tr>
+<td><strong>Osc 3 level</strong>, <strong>freq</strong>, <strong>wave</strong>, <strong>range</strong></td>
+<td><strong>LVL3</strong>, <strong>FRQ3</strong>, <strong>WAV3</strong>, <strong>RNG3</strong></td>
+<td>FM MOD 1 LEVEL, TRANSPOSE, row 3, row 4</td>
+<td></td>
+<td>Oscillator 3, whose third waveform is a reverse sawtooth</td>
+</tr>
+<tr>
+<td><strong>Osc 3 keys</strong></td>
+<td><strong>KEY3</strong></td>
+<td>FM MOD 1 PHASE</td>
+<td></td>
+<td>Off: oscillator 3 stops following the keys, for an LFO (on LO) or a drone, and its FREQ covers its whole range</td>
+</tr>
+<tr>
+<td><strong>FM 3&gt;1</strong></td>
+<td><strong>FM31</strong></td>
+<td>FM MOD 1 FEEDBACK</td>
+<td></td>
+<td>Oscillator 3 frequency modulating oscillator 1, linear (a Bribe mod)</td>
+</tr>
+<tr>
+<td><strong>Mod amount</strong></td>
+<td><strong>MAMT</strong></td>
+<td>FM MOD 2 LEVEL</td>
+<td>CUSTOM 3</td>
+<td>The MODULATION wheel: the mod wheel is cabled to it, so the wheel and this knob add</td>
+</tr>
+<tr>
+<td><strong>Slop</strong></td>
+<td><strong>SLOP</strong></td>
+<td>FM MOD 2 TRANSPOSE</td>
+<td></td>
+<td>Each oscillator a little off its key and slowly wandering, as real ones are (a Bribe mod)</td>
+</tr>
+<tr>
+<td><strong>Mod mix</strong></td>
+<td><strong>MMIX</strong></td>
+<td>FM MOD 2 row 3</td>
+<td></td>
+<td>MODULATION MIX: oscillator 3 at 0, noise at the top</td>
+</tr>
+<tr>
+<td><strong>Noise colour</strong></td>
+<td><strong>NCOL</strong></td>
+<td>FM MOD 2 row 4</td>
+<td></td>
+<td><strong>WHIT</strong> or <strong>PINK</strong></td>
+</tr>
+<tr>
+<td><strong>Filter mod</strong></td>
+<td><strong>FMOD</strong></td>
+<td>FM MOD 2 FEEDBACK</td>
+<td></td>
+<td>The modulation moves the cutoff, at audio rate</td>
+</tr>
+<tr>
+<td><strong>Osc mod</strong></td>
+<td><strong>OMOD</strong></td>
+<td>FM MOD 2 MOD DEST</td>
+<td></td>
+<td>The modulation moves the oscillators' pitch</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p>Every control except the switches is a Deluge parameter, so it can be parameter locked, automated, MIDI learned and patched from the mod matrix. They're also in the sound menu under <strong>Drum synth</strong> and on BROOG's page of the drum synth pad editor. The Attack and Release gold knobs stay on envelope 1, and Mod rate and Mod depth are the Deluge's vibrato, as on BROPHET and BRUNO106.</p>
+<h3 id="the-broog-filter"><a class="m-anchor" href="#the-broog-filter" aria-hidden="true" tabindex="-1">#</a>The Broog filter</h3>
+<p><strong>Broog</strong> (<strong>BROOG</strong> on the 7-segment display) is an LPF type, after <strong>Bruno106</strong> in every LPF list: synths, kit rows, audio clips and the song. It's the Model D's transistor ladder: four poles with an input stage that compresses and adds a little second harmonic, CA-72's laws for how emphasis builds and where it rings.</p>
+<ul>
+<li><strong>Resonance</strong> (the Model D's EMPHASIS) rings from about 37 of 50, down to about 80 Hz at the top, and in tune to 3.5 kHz. As it rises the bass drops away, as on the instrument.</li>
+<li><strong>Morph</strong> is drive: up to 24 dB into the input stage, getting louder as it saturates.</li>
+<li><strong>Feedback</strong> (the Deluge's voice <a href="#22-feedback">feedback</a>) feeds the output back into the filter: the Model D's old trick of patching the output into its external input.</li>
+<li>Keyboard tracking is a patch cable from Note to cutoff; the companion's KBD 1 and KBD 2 switches set it as the instrument's do.</li>
+</ul>
+<h3 id="the-broog-panel"><a class="m-anchor" href="#the-broog-panel" aria-hidden="true" tabindex="-1">#</a>The BROOG panel</h3>
+<p>The companion lays BROOG out as the instrument, in one wide band: the controllers (glide, mod mix, the wheel, OSC MOD), the oscillator bank with its rows numbered and its switches (SYNC 2&gt;1, FM 3&gt;1, 3 KB CTRL) under them, the mixer with an on / off rocker for each source and the noise's white / pink, the filter in the middle with its contour and the loudness contour under it, the output (volume, delay, reverb, VOICE: mono or poly) and the Bribe mods (drive, slop, feedback, legato). The DECAY rocker makes both contours release at their decay's time, as the instrument's switch does. Black knobs with chrome caps and printed scales, rocker switches, in two looks: <strong>D</strong>, a walnut case with orange and blue rockers, and <strong>V</strong>, a black rack panel with blue backlit scales that light up to each knob's value, red and blue rockers and an LCD. <strong>D | V</strong> in the panel's header picks. The mixer's on / off switches are only on the companion: on the Deluge, a volume of 0 does the same.</p>
+<h3 id="good-to-know-20"><a class="m-anchor" href="#good-to-know-20" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
+<ul>
+<li><strong>CPU:</strong> three oscillators and the ladder cost about a fifth more per voice than BRUNO106, measured on a computer. As a monosynth it usually plays one voice.</li>
+<li>Songs and presets save BROOG. Firmware without it loads the sound as a drum synth row it can't play.</li>
+</ul>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="quick-reference"><a class="m-anchor" href="#quick-reference" aria-hidden="true" tabindex="-1">#</a>Quick reference</h2>
 <markdown-accessiblity-table><div class="m-table"><table>
@@ -3215,15 +3378,15 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 </tr>
 <tr>
 <td><strong>Mod rate / Mod depth gold knobs</strong></td>
-<td>Pitch envelope speed / amount: Contour / Sweep on the Cyc engines, the filter envelope's Decay / Env mod on the 303, vibrato on BROPHET and BRUNO106</td>
+<td>Pitch envelope speed / amount: Contour / Sweep on the Cyc engines, the filter envelope's Decay / Env mod on the 303, vibrato on BROPHET, BRUNO106 and BROOG</td>
 </tr>
 <tr>
 <td><strong>CUSTOM 2 / CUSTOM 3 gold knobs</strong></td>
-<td>Character A / B: Color / Shape on the Cyc engines, Mix / Noise freq on GIN, Filter FM / Saw-square on the 303. Hold a step and turn to parameter lock</td>
+<td>Character A / B: Color / Shape on the Cyc engines, Mix / Noise freq on GIN, Filter FM / Saw-square on the 303, Osc 2 freq / Mod amount on BROOG. Hold a step and turn to parameter lock</td>
 </tr>
 <tr>
 <td><strong>Hold SHIFT on a drum synth</strong></td>
-<td>Its setting pads pulse pink, and stay lit while you edit one; purple on BRINGS, BROPHET and BRUNO106. Shows with the Shortcut Overlay on or off (Pad Guides)</td>
+<td>Its setting pads pulse pink, and stay lit while you edit one; purple on BRINGS, BROPHET, BRUNO106 and BROOG. Shows with the Shortcut Overlay on or off (Pad Guides)</td>
 </tr>
 <tr>
 <td><strong>Hold a gold knob button</strong></td>
@@ -3428,6 +3591,9 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <h2 id="changelog"><a class="m-anchor" href="#changelog" aria-hidden="true" tabindex="-1">#</a>Changelog</h2>
 <p>Newest first: what changed in each release, why, and what it taught me.</p>
 <ul>
+<li>
+<p><strong>v1.52: BROOG.</strong> A three oscillator monosynth after the Minimoog Model D, <a href="#34-broog">BROOG</a>, from the laws of Idle Foundry's CA-72: an open source model of the instrument derived from its circuit, every board simulated in SPICE and calibrated against a real one. Three oscillators with the Model D's waveforms, ranges and frequency dials, its mixer and noise, oscillator 3 and noise through the mod wheel to the pitch and to the filter at audio rate, and its transistor ladder, which joins every LPF list as <strong>Broog</strong>. Bribe mods on top: sync 2&gt;1, linear FM 3&gt;1, slop, drive and the feedback trick. It starts mono. 22 presets, and a companion panel in the Model D's walnut look or the later black one with blue backlit scales, with rocker switches. <em>Why:</em> the Deluge had poly synths from the Prophet and the Juno, but not the monosynth they all came after. <em>Learned:</em> CA-72's own light voice runs its filter at eight times the sample rate with a full Newton solve, far too heavy for the Deluge. Its fitted laws are what carry the sound, so BROOG keeps those and solves the ladder once a sample, starting from the last sample's answer: three saws through it come within half a dB of CA-72's input stage, and it rings in tune to 3.5 kHz.</p>
+</li>
 <li>
 <p><strong>v1.51: Shikaka Piranha.</strong> The <a href="#9-303-synth">303</a> gets nine more controls after the classic TB-303 mods: accent decay, soft attack, filter tracking, filter FM at audio rate, a clipper after the amp, three accent sweep speeds, the accent sweep on or off, high resonance that self-oscillates, and a wider SHIK range for the cutoff and env mod. They're in the 303's menu, on the OSC2 column's pads (which pulse Bribery pink with <a href="#12-pad-guides">Pad Guides</a>), and on a redrawn companion 303 panel, which also gets delay time and feedback. Filter FM is on the CUSTOM 2 gold knob in place of Accent. Every new control starts where the 303 sits, so older songs sound the same. <em>Why:</em> the stock 303 is narrow on purpose, and these are the moves that took it from bass line to lead, squeal and noise. <em>Learned:</em> doubling the filter's feedback for high resonance made a whistle loud enough to swamp DIRT's input stage and eat the note, and Drive then clipped mostly whistle, so the sound got thinner and quieter. Keeping the normal feedback as it was and putting only the extra through its own limiter lets the whistle settle at a set level on top of the note. Filter FM on the clean 303 and LP18 filters could also run away at high resonance, so they get a limiter whenever it's on.</p>
 </li>
@@ -3645,6 +3811,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li><strong>Feedback</strong> is an original design for this build, inside the Deluge's own filters.</li>
 <li><strong>BROPHET's</strong> oscillators, poly mod, mixer and filter are ported from <a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/Pro54" target="_blank" rel="noopener">Pro-54</a> by Cmajor Software (GPL-3.0), which opened up Native Instruments' Pro-53; its copyright and licence notice are kept in the source. The 512 programs come from the preset bank Pro-54 ships, converted for the Deluge. The Deluge integration, controls, drive and the 24 BRIB presets were made for this build.</li>
 <li><strong>BRUNO106's</strong> DCO, IR3109 filter, HPF with bass boost and BBD chorus are ported from <a href="https://github.com/kayrockscreenprinting/ultramaster_kr106" target="_blank" rel="noopener">Ultramaster KR-106</a> by Karl LaRocca (GPL-3.0); its copyright and licence notice are kept in the source. The filter's stages run without their per-stage saturation, and the chorus leaves out KR-106's modelled noise, clicks and hum. The Deluge integration, controls, BRUNO CHORUS as a Mod FX type and 13 of the presets were made for this build; the other 199 are converted from the preset data KR-106 ships (its factory bank and David Churcher's patch library), under the same GPL-3.0.</li>
+<li><strong>BROOG's</strong> oscillators, mixer, noise, modulation depths and ladder filter follow the laws of <a href="https://github.com/idlefoundry/ca-72" target="_blank" rel="noopener">CA-72</a> by Idle Foundry Ltd. (GPL-3.0-or-later): the light voice its authors fitted to their circuit model of the Minimoog Model D. The waveform shapes, levels, ranges, frequency dials, mixer law, noise bands, modulation depths and the filter's emphasis, corner, passband, ring level and input stage are CA-72's; the one-sample ladder solve, the Deluge integration, the controls, the Bribe mods (sync, FM 3&gt;1, slop), the companion panel and the 22 presets were made for this build.</li>
 <li><strong>Master clip</strong> and <strong>SHIFT</strong> are ported from KALI SMASH, my own firmware for the dsp.coffee Kali, and relicensed under GPL-3.0 for this build: the clip curves from its SQUASH section, run here at twice the sample rate, and the frequency shifter from its MOTION section, rebuilt for 44.1 kHz. Its Hilbert pair is Olli Niemitalo's published allpass design. The limiter, the click-free switching and the Deluge integration were made for this build.</li>
 <li><strong>The Decay crush type's</strong> sputters, stutters and sags and its level-riding grit come from the BBD character in Seal Eggs, my own firmware for the Sealegs, relicensed under GPL-3.0 for this build; its BBD clock is an original design for this build.</li>
 <li><strong>Crush types</strong> are an original design for this build. u-Law uses the segmented μ-law companding of the G.711 telephone standard, the scheme Mutable Instruments Clouds and Beads use for their lo-fi modes.</li>
@@ -3661,8 +3828,8 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 </ul>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="not-affiliated-or-endorsed"><a class="m-anchor" href="#not-affiliated-or-endorsed" aria-hidden="true" tabindex="-1">#</a>Not affiliated or endorsed</h2>
-<p>This is an independent, unofficial project. It is not affiliated with, endorsed by or supported by <strong>Making Sound Machines</strong>, <strong>Synthstrom Audible</strong>, <strong>Erica Synths</strong>, <strong>Hrtl</strong>, <strong>EntropiaLabs</strong>, <strong>Elektron</strong>, <strong>Roland</strong>, <strong>SquareWave Studio</strong>, <strong>Teenage Engineering</strong>, <strong>Sonic Charge</strong>, <strong>Mutable Instruments</strong>, <strong>Native Instruments</strong>, <strong>Noise Engineering</strong>, <strong>Cmajor Software</strong>, <strong>Sequential</strong>, <strong>Karl LaRocca (Ultramaster KR-106)</strong>, <strong>dsp.coffee</strong>, <strong>Michigan Synth Works</strong>, <strong>Hexinverter</strong> or <strong>BVKER</strong>. Stolperbeats is a product of Making Sound Machines, the Deluge is a product of Synthstrom Audible, the LXR-02 is a product of Erica Synths, the Model:Cycles and Syntakt are products of Elektron, the TB-303, Juno-106, TR-808 and TR-909 are products of Roland, the Mutant drum modules are products of Hexinverter, the OP-1 and PO-32 are products of Teenage Engineering, Rings is a product of Mutable Instruments, Pro-53 is a product of Native Instruments, the Prophet-5 is a product of Sequential, the Kali is a product of dsp.coffee, and the Sealegs is a product of Michigan Synth Works. All trademarks belong to their owners. No rights to the Erica Synths, LXR or LXR-02 trademarks are granted.</p>
-<p>Use it at your own risk, and please don't contact Making Sound Machines, Synthstrom Audible, Erica Synths, Elektron, Roland, SquareWave Studio, Teenage Engineering, Mutable Instruments, Native Instruments, Noise Engineering, Cmajor Software, Sequential, Karl LaRocca or BVKER for help with this build.</p>
+<p>This is an independent, unofficial project. It is not affiliated with, endorsed by or supported by <strong>Making Sound Machines</strong>, <strong>Synthstrom Audible</strong>, <strong>Erica Synths</strong>, <strong>Hrtl</strong>, <strong>EntropiaLabs</strong>, <strong>Elektron</strong>, <strong>Roland</strong>, <strong>SquareWave Studio</strong>, <strong>Teenage Engineering</strong>, <strong>Sonic Charge</strong>, <strong>Mutable Instruments</strong>, <strong>Native Instruments</strong>, <strong>Noise Engineering</strong>, <strong>Cmajor Software</strong>, <strong>Sequential</strong>, <strong>Karl LaRocca (Ultramaster KR-106)</strong>, <strong>Idle Foundry</strong>, <strong>Moog Music</strong>, <strong>dsp.coffee</strong>, <strong>Michigan Synth Works</strong>, <strong>Hexinverter</strong> or <strong>BVKER</strong>. Stolperbeats is a product of Making Sound Machines, the Deluge is a product of Synthstrom Audible, the LXR-02 is a product of Erica Synths, the Model:Cycles and Syntakt are products of Elektron, the TB-303, Juno-106, TR-808 and TR-909 are products of Roland, the Mutant drum modules are products of Hexinverter, the OP-1 and PO-32 are products of Teenage Engineering, Rings is a product of Mutable Instruments, Pro-53 is a product of Native Instruments, the Prophet-5 is a product of Sequential, the Minimoog is a product of Moog Music, the Kali is a product of dsp.coffee, and the Sealegs is a product of Michigan Synth Works. All trademarks belong to their owners. No rights to the Erica Synths, LXR or LXR-02 trademarks are granted.</p>
+<p>Use it at your own risk, and please don't contact Making Sound Machines, Synthstrom Audible, Erica Synths, Elektron, Roland, SquareWave Studio, Teenage Engineering, Mutable Instruments, Native Instruments, Noise Engineering, Cmajor Software, Sequential, Karl LaRocca, Idle Foundry, Moog Music or BVKER for help with this build.</p>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="source-code"><a class="m-anchor" href="#source-code" aria-hidden="true" tabindex="-1">#</a>Source code</h2>
 <p>The Deluge firmware is free software under the GNU General Public License v3, and so is this build.</p>
