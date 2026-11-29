@@ -281,6 +281,7 @@ footer a{color:var(--pink)}
 @media (max-width:640px){
   .row1{flex-wrap:wrap;height:auto;row-gap:6px} .nav{margin-left:0} #mirror svg{width:72px}
 }
+
 </style>
 <style data-bx="new">
 /* BRIBERY look: pure black, hot pink, hairline rules, sharp corners, mono labels, heavy headings.
@@ -1484,6 +1485,36 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 #vpBody .vtile.sel .vn{color:#ff1fd6}
 #vpBody .vtile.tapped{opacity:.6}
 @media (max-width:700px){#vpBody .vgrid{grid-template-columns:repeat(2,1fr)} #sound .seng .sea{display:none} #sound .seng > i{display:none}}
+/* v38: USB AUDIO routing (0x5C): which host channel each track feeds, and whether it stays in the Deluge's outputs */
+.usbr{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--soft)}
+.usbr .uhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px}
+.usbr .uhead .label{margin-right:4px}
+.uchip{font:700 11px var(--mono);letter-spacing:.06em;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+.uchip.on{color:#2a0020;background:var(--pink);border-color:var(--pink)}
+.uchip.live{color:#04201a;background:var(--teal);border-color:var(--teal)}
+.uchip.warn{color:#2a1600;background:var(--warn);border-color:var(--warn)}
+.unote{font-size:13px;color:var(--muted);margin:0 0 10px}
+.umap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:12px}
+.uch{background:#000;border:1px solid var(--line);border-radius:8px;padding:6px 6px 5px;min-height:58px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.uch b{font:700 11px var(--mono);color:var(--muted)}
+.uch.used{border-color:color-mix(in srgb,var(--pink) 45%,var(--line))}
+.uch.used b{color:var(--pink)}
+.uch span{font-size:11.5px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--c,#555);padding-left:4px}
+.utracks{display:flex;flex-direction:column;gap:6px}
+.utr{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.utr.cur{border-color:var(--pink);box-shadow:0 0 12px var(--pink-glow)}
+.utn{display:flex;align-items:center;gap:8px;min-width:0;font-weight:700;font-size:13.5px}
+.utn i{flex:0 0 10px;height:10px;border-radius:50%;background:var(--c,#555)}
+.utn em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usend{display:flex;flex-wrap:wrap;gap:3px}
+.usend button,.umain{font:700 12px var(--mono);padding:7px 0;min-width:34px;border-radius:7px;background:#000;color:var(--muted);border:1px solid var(--line)}
+.usend button.pair{min-width:42px}
+.usend button.gap{margin-left:6px}
+.usend button.sel{background:var(--pink);color:#2a0020;border-color:var(--pink)}
+.umain{min-width:84px;padding:7px 8px}
+.umain.on{background:var(--teal);color:#04201a;border-color:var(--teal)}
+.usbr.idle .usend button.sel{background:color-mix(in srgb,var(--pink) 45%,#000);color:var(--ink)}
+@media (max-width:700px){.utr{grid-template-columns:minmax(0,1fr) auto}.usend{grid-column:1/3;grid-row:2}.umap{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body data-bx-page="companion" data-bx-no-top>
@@ -1584,6 +1615,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
       <div class="phead"><div class="label" id="songTitle">Song</div></div>
       <div class="sections" id="sections"></div>
       <div id="songBody"></div>
+      <div id="usbrSong" class="usbr" style="display:none"></div>
     </section>
 
     <section id="track" class="card panel show">
@@ -1618,6 +1650,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
       <div id="knobs"></div>
       <div id="rows"></div>
       <div id="kitSamples" style="display:none"></div>
+      <div id="usbr" class="usbr" style="display:none"></div>
     </section>
   </div>
 
@@ -1656,7 +1689,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Companion v37 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Companion v38 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -1668,7 +1701,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 // 9 <hi> <lo> launch or stop a session clip, 10 <section> launch a section, 13 <id> <hi> <lo> move a BRUNO106 panel
 // control, 14 <id> <hi> <lo> a BROPHET one.
 // In: 0x42 STATE, 0x43 KIT_ROWS, 0x44 TEXT, 0x45 PICKER, 0x46 BROWSER, 0x47 BROWSER_SEL, 0x48 WAVEFORM, 0x49 PLAYHEAD,
-// 0x4A PARAMS, 0x4B TRANSPORT, 0x4C OUTPUTS, 0x4D CLIPS, 0x4E ARRANGER, 0x4F ARRANGER_POS, 0x56 PANEL (BRUNO106 / BROPHET / WAVE / TRIBE / CYC / LXR / GIN), 0x57 WTABLE, 0x58 WTPOS.
+// 0x4A PARAMS, 0x4B TRANSPORT, 0x4C OUTPUTS, 0x4D CLIPS, 0x4E ARRANGER, 0x4F ARRANGER_POS, 0x5C USB, 0x56 PANEL (BRUNO106 / BROPHET / WAVE / TRIBE / CYC / LXR / GIN), 0x57 WTABLE, 0x58 WTPOS.
 // Display mirror: 00 <2 keep alive | 3 force | 4 swap 7SEG/OLED> out, 0x41 7-seg digits / 0x40 OLED frame in.
 var HDR = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x02];
 
@@ -2145,6 +2178,7 @@ function navSections() {
   });
   if ($("rows").children.length) list.push({ key: "rows", label: "ROWS", el: $("rows") });
   if ($("kitSamples").style.display !== "none" && $("kitSamples").children.length) list.push({ key: "samples", label: "SAMPLES", el: $("kitSamples") });
+  if ($("usbr").style.display !== "none") list.push({ key: "usb", label: "USB", el: $("usbr") });
   return list;
 }
 var navTimer = 0; // A timer, not a frame: it still runs while the tab is in the background
@@ -4929,6 +4963,82 @@ function showKitActive(bits) {
   });
 }
 
+// ---- v38: USB AUDIO routing (0x5C). A map of the host's eight channels (which tracks land on each), then every track
+// with its SEND (one channel, or a pair) and MAIN (still heard from the Deluge's own outputs). Taps set it: 03 1E
+// <output> <send> <main>.
+var usbState = null, outputsCurrent = 127, usbLayout = {};
+var USB_SENDS = ["OFF", "1", "2", "3", "4", "5", "6", "7", "8", "1-2", "3-4", "5-6", "7-8"];
+var USB_MODES = ["STEREO", "OFF", "MULTITRACK"];
+function usbChannels(send) { // Which of the host's channels (0-7) a SEND index fills, and as what
+  if (send >= 1 && send <= 8) return [[send - 1, ""]];
+  if (send >= 9 && send <= 12) { var c = (send - 9) * 2; return [[c, " L"], [c + 1, " R"]]; }
+  return [];
+}
+function usbSet(i, send, main) {
+  var t = usbState.tracks[i]; if (!t) return;
+  t.send = send; t.main = main; // Shown at once; the Deluge's next USB message confirms it
+  tx([0x03, 0x1E, i, send, main ? 1 : 0]);
+  renderUsb();
+}
+function renderUsb() {
+  ["usbr", "usbrSong"].forEach(function (id) { renderUsbInto($(id)); });
+  navSoon();
+}
+function renderUsbInto(box) {
+  var u = usbState;
+  if (!u || fwMode === "stock") { box.style.display = "none"; box.innerHTML = ""; usbLayout[box.id] = ""; return; }
+  box.style.display = "";
+  var multi = u.mode === 2, pending = u.setting !== u.mode;
+  var chips = '<span class="uchip' + (multi ? " on" : "") + '">' + USB_MODES[u.mode] + (multi ? " · 8 OUT · 4 IN" : u.mode === 0 ? " · 2 IN · 2 OUT" : "") + "</span>";
+  if (pending) chips += '<span class="uchip warn">' + USB_MODES[u.setting] + " AFTER REPLUG</span>";
+  if (u.mode !== 1) {
+    chips += '<span class="uchip' + (u.hostOut ? " live" : "") + '">' + (u.hostOut ? "HOST RECORDING" : "HOST NOT RECORDING") + "</span>";
+    chips += '<span class="uchip' + (u.hostIn ? " live" : "") + '">' + (u.hostIn ? "HOST PLAYING IN" : "NOTHING FROM HOST") + "</span>";
+    chips += '<span class="uchip' + (u.input ? " on" : "") + '">INPUT ' + (u.input ? "ON" : "OFF") + "</span>";
+    if (multi) chips += '<span class="uchip">CMP ' + u.cmp + " MS</span>";
+  }
+  var note = "";
+  if (!multi) note = '<p class="unote">Track routing only applies in MULTITRACK. Set it in <b>SETTINGS &gt; USB AUDIO &gt; MODE</b>, then unplug and replug the cable.' +
+    (u.mode === 0 ? " STEREO sends the host one pair, set by SETTINGS &gt; USB AUDIO &gt; OUTPUT." : "") + "</p>";
+  // The channel map
+  var feeds = [[], [], [], [], [], [], [], []];
+  u.tracks.forEach(function (t, i) {
+    usbChannels(t.send).forEach(function (c) { feeds[c[0]].push({ i: i, side: c[1] }); });
+  });
+  var map = '<div class="umap">';
+  for (var ch = 0; ch < 8; ch++) {
+    map += '<div class="uch' + (feeds[ch].length ? " used" : "") + '"><b>CH' + (ch + 1) + "</b>";
+    feeds[ch].forEach(function (f) {
+      var o = outputs[f.i];
+      map += '<span style="--c:' + rgb(o) + '">' + escapeHtml((o ? o.name : "Track " + (f.i + 1)) + f.side) + "</span>";
+    });
+    map += "</div>";
+  }
+  map += "</div>";
+  var rowsH = '<div class="utracks">';
+  u.tracks.forEach(function (t, i) {
+    var o = outputs[i];
+    rowsH += '<div class="utr' + (i === outputsCurrent ? " cur" : "") + '"><div class="utn" style="--c:' + rgb(o) + '"><i></i><em>' +
+      escapeHtml(o ? o.name : "Track " + (i + 1)) + '</em></div><div class="usend">';
+    USB_SENDS.forEach(function (lab, s) {
+      rowsH += '<button type="button" class="' + (s === t.send ? "sel" : "") + (s >= 9 ? " pair" : "") + (s === 1 || s === 9 ? " gap" : "") +
+        '" data-t="' + i + '" data-s="' + s + '">' + lab + "</button>";
+    });
+    rowsH += '</div><button type="button" class="umain' + (t.main ? " on" : "") + '" data-m="' + i + '">MAIN ' + (t.main ? "ON" : "OFF") + "</button></div>";
+  });
+  rowsH += "</div>";
+  var html = '<div class="uhead"><div class="label">USB audio</div>' + chips + "</div>" + note + map + rowsH;
+  box.classList.toggle("idle", !multi);
+  if (usbLayout[box.id] === html) return;
+  usbLayout[box.id] = html; box.innerHTML = html;
+  Array.prototype.forEach.call(box.querySelectorAll(".usend button"), function (b) {
+    b.onclick = function () { var i = +b.getAttribute("data-t"); usbSet(i, +b.getAttribute("data-s"), usbState.tracks[i].main); };
+  });
+  Array.prototype.forEach.call(box.querySelectorAll(".umain"), function (b) {
+    b.onclick = function () { var i = +b.getAttribute("data-m"), t = usbState.tracks[i]; usbSet(i, t.send, !t.main); };
+  });
+}
+
 // ---- STOCK mode: plain community firmware 1.3, nothing flashed. Everything here uses what stock firmware already
 // has: the display mirror (as DEx uses), MIDI Follow with feedback (the default CC map below), learned global
 // commands, and MIDI clock out.
@@ -5259,6 +5369,15 @@ function parse(d) {
     ol.ok = d[oj] === 0xF7;
     return ol;
   }
+  if (kind === 0x5C) {
+    // USB: mode now (0 stereo, 1 off, 2 multitrack), the setting, flags (1 host sending, 2 host collecting, 4 INPUT on),
+    // compensation ms, then per output its SEND index and MAIN
+    var ub = { kind: "usb", mode: d[8], setting: d[9], hostIn: (d[10] & 1) !== 0, hostOut: (d[10] & 2) !== 0,
+      input: (d[10] & 4) !== 0, cmp: d[11], tracks: [] }, uc = d[12], uj = 13;
+    for (var uu = 0; uu < uc; uu++, uj += 2) ub.tracks.push({ send: d[uj], main: d[uj + 1] === 1 });
+    ub.ok = d[uj] === 0xF7;
+    return ub;
+  }
   if (kind === 0x4D) {
     var cc = d[8], cl = { kind: "clips", list: [] }, cj = 9;
     for (var ci2 = 0; ci2 < cc; ci2++) {
@@ -5446,7 +5565,8 @@ function onMessage(ev) {
   case "playhead": wavePlayheads = m.heads; drawWave(); return;
   case "params": showParams(m); keepMain(); return;
   case "transport": if (fwMode !== "stock") showTransport(m); return;
-  case "outputs": outputs = m.list; renderSong(); return;
+  case "outputs": outputs = m.list; outputsCurrent = m.current; renderSong(); renderUsb(); return;
+  case "usb": if (m.ok) { usbState = m; renderUsb(); } return;
   case "clips": clips = m.list; renderSong(); return;
   case "arranger": arranger = m; renderSong(); return;
   case "arrangerPos": arrangerPos = m.pos; placeArrangerHead(); return;
