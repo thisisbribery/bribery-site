@@ -1689,7 +1689,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Companion v40 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Companion v41 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -5005,7 +5005,7 @@ function renderUsbInto(box) {
   box.style.display = "";
   var multi = u.mode === 2, pending = u.setting !== u.mode;
   var chips = '<span class="uchip' + (multi ? " on" : "") + '">' + USB_MODES[u.mode] + (multi ? " · 8 OUT · 4 IN" : u.mode === 0 ? " · 2 IN · 2 OUT" : "") + "</span>";
-  if (pending) chips += '<span class="uchip warn">' + USB_MODES[u.setting] + " AFTER REPLUG</span>";
+  if (pending) chips += '<span class="uchip warn">' + USB_MODES[u.setting] + " AFTER RESTART</span>";
   if (u.mode !== 1) {
     chips += '<span class="uchip' + (u.hostOut ? " live" : "") + '">' + (u.hostOut ? "HOST RECORDING" : "HOST NOT RECORDING") + "</span>";
     chips += '<span class="uchip' + (u.hostIn ? " live" : "") + '">' + (u.hostIn ? "HOST PLAYING IN" : "NOTHING FROM HOST") + "</span>";
@@ -5013,7 +5013,7 @@ function renderUsbInto(box) {
     if (multi) chips += '<span class="uchip">CMP ' + u.cmp + " MS</span>";
   }
   var note = "";
-  if (!multi) note = '<p class="unote">Track routing only applies in MULTITRACK. Set it in <b>SETTINGS &gt; USB AUDIO &gt; MODE</b>, then unplug and replug the cable.' +
+  if (!multi) note = '<p class="unote">Track routing only applies in MULTITRACK. Set it in <b>SETTINGS &gt; USB AUDIO &gt; MODE</b>, then switch the Deluge off and on again.' +
     (u.mode === 0 ? " STEREO sends the host one pair, set by SETTINGS &gt; USB AUDIO &gt; OUTPUT." : "") + "</p>";
   // The channel map
   var feeds = [[], [], [], [], [], [], [], []];
