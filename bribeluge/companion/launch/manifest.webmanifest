@@ -1,7 +1,7 @@
 {
-  "name": "Bribeluge Companion",
+  "name": "Bribeluge Glass",
   "short_name": "Bribeluge",
-  "description": "Companion screen for the Deluge Bribes firmware",
+  "description": "A second screen for the Deluge Bribes firmware",
   "id": "./",
   "start_url": "./",
   "scope": "./",

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bribeluge Companion</title>
+<title>Bribeluge Glass</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="Bribeluge Companion: a second screen for the Synthstrom Deluge running Bribeluge firmware, over USB in Chrome.">
+<meta name="description" content="Bribeluge Glass: a second screen for the Synthstrom Deluge running Bribeluge firmware, over USB in Chrome.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
@@ -667,9 +667,12 @@ html[data-mode="classic"] main{padding-bottom:72px}
   background:repeating-conic-gradient(from -150deg,var(--tick,#5a5a60) 0 2deg,transparent 2deg 30deg);
   -webkit-mask:radial-gradient(circle,transparent 15px,#000 15.5px);mask:radial-gradient(circle,transparent 15px,#000 15.5px)}
 .cpanel .bk .dial{position:absolute;left:7px;top:9px;width:26px;height:26px;border-radius:50%;transform:rotate(calc(var(--a,-150) * 1deg));
-  background:var(--knob,radial-gradient(circle at 50% 50%,#d9dade 0 5px,#9fa1a6 5.5px 6.5px,#1b1b1e 7px));box-shadow:0 2px 3px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.12)}
+  /* The dial turns, and its shadows would turn with it: --sx/--sy turn their offsets back the other way, so light
+     always falls from above */
+  --sx:sin(calc(var(--a,-150) * 1deg));--sy:cos(calc(var(--a,-150) * 1deg));
+  background:var(--knob,radial-gradient(circle at 50% 50%,#d9dade 0 5px,#9fa1a6 5.5px 6.5px,#1b1b1e 7px));box-shadow:calc(var(--sx) * 2px) calc(var(--sy) * 2px) 3px rgba(0,0,0,.75),inset calc(var(--sx) * 1px) calc(var(--sy) * 1px) 0 rgba(255,255,255,.12)}
 .cpanel .bk .dial i{position:absolute;left:50%;top:1px;width:2px;height:8px;margin-left:-1px;border-radius:1px;background:var(--pointer,#f2f0ea)}
-.cpanel .bctl.drag .bk .dial{box-shadow:0 0 10px var(--glow,rgba(255,90,79,.55)),0 2px 3px rgba(0,0,0,.75)}
+.cpanel .bctl.drag .bk .dial{box-shadow:0 0 10px var(--glow,rgba(255,90,79,.55)),calc(var(--sx) * 2px) calc(var(--sy) * 2px) 3px rgba(0,0,0,.75)}
 /* Two way slide switch: tap to flip */
 .cpanel .bsw{width:38px;height:var(--bh,156px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   background:none;border:0;padding:0;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -895,7 +898,7 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #lxr .bv{color:#ff6fd4}
 /* Knobs: a white cap on a ribbed black skirt, a dark line on the cap, the LED ring round it */
 #lxr .bk .ring{display:none}
-#lxr .bk .dial{box-shadow:0 3px 4px rgba(0,0,0,.85),0 0 0 1px #000}
+#lxr .bk .dial{box-shadow:calc(var(--sx) * 3px) calc(var(--sy) * 3px) 4px rgba(0,0,0,.85),0 0 0 1px #000}
 #lxr .bk .dial i{top:21%;height:24%;width:2px;margin-left:-1px;border-radius:1px}
 #lxr .bctl.big .bk .dial i{top:20%;height:24%;width:3px;margin-left:-1.5px}
 #lxr .bk .leds{display:block;
@@ -953,9 +956,9 @@ html[data-mode="classic"] main{padding-bottom:72px}
   mask:radial-gradient(circle,transparent calc(var(--ks) / 2 - 2.5px),#000 calc(var(--ks) / 2 - 2px));
   filter:drop-shadow(0 0 2px rgba(143,220,255,.45))}
 #gin .bk .dial{left:calc((var(--kw) - var(--ks)) / 2 + 5px);top:11px;width:calc(var(--ks) - 10px);height:calc(var(--ks) - 10px);
-  box-shadow:0 0 0 1px #0d0e10,0 4px 7px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.7)}
+  box-shadow:0 0 0 1px #0d0e10,calc(var(--sx) * 4px) calc(var(--sy) * 4px) 7px rgba(0,0,0,.6),inset calc(var(--sx) * 1px) calc(var(--sy) * 1px) 0 rgba(255,255,255,.7)}
 #gin .bk .dial i{width:3px;margin-left:-1.5px;top:2px;height:12px;border-radius:1.5px;background:#0c0d0f;box-shadow:0 1px 0 rgba(255,255,255,.5)}
-#gin .bctl.drag .bk .dial{box-shadow:0 0 0 1px #0d0e10,0 4px 7px rgba(0,0,0,.6),0 0 12px var(--glow)}
+#gin .bctl.drag .bk .dial{box-shadow:0 0 0 1px #0d0e10,calc(var(--sx) * 4px) calc(var(--sy) * 4px) 7px rgba(0,0,0,.6),0 0 12px var(--glow)}
 #gin .bb{border-radius:4px;border:1px solid #0d0e10;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 0 #000;padding-top:5px;gap:4px;font-weight:600;letter-spacing:.06em}
 #gin .bb i{width:14px;height:2px;border-radius:1px;background:#2b333b;border:0}
 #gin .bb.on i{background:#8fdcff;box-shadow:0 0 6px rgba(143,220,255,.8)}
@@ -1097,7 +1100,7 @@ html[data-mode="classic"] main{padding-bottom:72px}
 /* Bigger knobs, lit like real ones */
 #tbp .bctl.big{--kw:124px;--ks:112px;--bh:130px}
 #tbp .bctl.big .bk .dial i{height:26px;width:6px;margin-left:-3px}
-#tbp .bk .dial{box-shadow:0 5px 8px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.22)}
+#tbp .bk .dial{box-shadow:calc(var(--sx) * 5px) calc(var(--sy) * 5px) 8px rgba(0,0,0,.5),calc(var(--sx) * 1px) calc(var(--sy) * 1px) 2px rgba(0,0,0,.6),inset calc(var(--sx) * 1px) calc(var(--sy) * 1px) 1px rgba(255,255,255,.22)}
 #tbp .bk .dial i{height:17px;width:4px;margin-left:-2px}
 #tbp .bl,#tbp .bv{font-size:11.5px}
 /* Corner screws */
@@ -1523,7 +1526,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
   <div class="row1">
     <a class="brand" href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener" title="Mods by Bribery">
       <span class="coin" aria-hidden="true"><span class="coin-inner"><img src="/assets/coin-front.png" alt=""><span class="edge"></span><img class="back" src="/assets/coin-back.png" alt=""></span></span>
-      <b>Bribeluge <span>Companion</span></b>
+      <b>Bribeluge <span>Glass</span></b>
     </a>
     <div class="fwbox">
       <div class="fw" role="group" aria-label="Firmware on the Deluge">
@@ -1689,7 +1692,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Companion v41 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v42 by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/companion/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/companion/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
