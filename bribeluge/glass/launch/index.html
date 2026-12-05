@@ -199,6 +199,18 @@ main{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
 .clip.pending .led{animation:armflash .44s steps(1) infinite}
 .clip.playing{border-color:color-mix(in srgb,var(--pad-play) 60%,var(--line))}
 .clip.current{box-shadow:inset 4px 0 0 var(--pink)}
+.clip.tapped,.gh.tapped,.ablock.tapped,.an.tapped{opacity:.55}
+/* the launch pad at the end of a clip row: its own button once a tap on the row opens the clip */
+.clip .go{width:44px;height:40px;margin:-6px -9px;padding:0;background:transparent;border:0;border-radius:0;display:grid;place-items:center;cursor:pointer}
+.clip .go:hover .led{outline:1px solid var(--ink)}
+.songinfo{font:12px var(--mono);color:var(--muted);margin:-2px 0 10px}
+button.gh{background:transparent;border:0;border-radius:0;cursor:pointer;min-width:0}
+button.gh:hover{color:var(--pink)}
+.cell[data-i]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.nav-open .ablock{cursor:pointer}
+.nav-open .ablock:hover{opacity:1;outline:1px solid #fff}
+.nav-open .alane .an{cursor:pointer}
+.nav-open .alane .an:hover{color:var(--pink)}
 @keyframes blink{50%{opacity:.25}}
 .grid{display:grid;gap:6px;overflow:auto;height:52vh;align-content:start}
 .gh{font:600 11px var(--mono);color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px}
@@ -342,6 +354,13 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
 .mode button{padding:2px 6px;font:700 9.5px var(--mono);letter-spacing:.1em;border-radius:0;background:#000;color:var(--muted);border:1px solid var(--line)}
 .mode button.on{background:var(--pink);color:#000;border-color:var(--pink)}
 .nav{margin-left:auto}
+/* SONG: out of the clip, back to song view. Lit while song view (or the arranger) is up. Only on firmware that takes it. */
+#nSong{display:none;height:44px;padding:0 16px;border-radius:0;background:#000;border:1px solid var(--line);color:var(--ink);font:800 13px var(--mono);letter-spacing:.14em;flex:0 0 auto}
+body.nav #nSong{display:block}
+#nSong:hover{border-color:var(--pink)}
+#nSong.on{color:var(--pink);border-color:var(--pink);box-shadow:0 0 14px var(--pink-glow)}
+#nSong.tapped{opacity:.6}
+body.stock #nSong{display:none}
 #nSelect{height:44px;padding:0 22px;border-radius:0;font:800 14px var(--mono);letter-spacing:.14em}
 #nSelect:hover{box-shadow:0 0 18px var(--pink-glow)}
 .conn{display:flex;align-items:center;gap:6px}
@@ -506,6 +525,18 @@ main{max-width:1600px;margin:0 auto;padding:0 var(--cx-pad) 40px}
 .clip.pending .led{animation:armflash .44s steps(1) infinite}
 .clip.playing{background:linear-gradient(90deg,rgba(43,217,74,.08),transparent 60%)}
 .clip.current{box-shadow:inset 4px 0 0 var(--pink)}
+.clip.tapped,.gh.tapped,.ablock.tapped,.an.tapped{opacity:.55}
+/* the launch pad at the end of a clip row: its own button once a tap on the row opens the clip */
+.clip .go{width:44px;height:40px;margin:-6px -9px;padding:0;background:transparent;border:0;border-radius:0;display:grid;place-items:center;cursor:pointer}
+.clip .go:hover .led{outline:1px solid var(--ink)}
+.songinfo{font:12px var(--mono);color:var(--muted);margin:-2px 0 10px}
+button.gh{background:transparent;border:0;border-radius:0;cursor:pointer;min-width:0}
+button.gh:hover{color:var(--pink)}
+.cell[data-i]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.nav-open .ablock{cursor:pointer}
+.nav-open .ablock:hover{opacity:1;outline:1px solid #fff}
+.nav-open .alane .an{cursor:pointer}
+.nav-open .alane .an:hover{color:var(--pink)}
 @keyframes blink{50%{opacity:.25}}
 .grid{display:grid;gap:1px;overflow:auto;height:52vh;align-content:start}
 .gh{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 2px}
@@ -579,6 +610,7 @@ main footer a{color:var(--pink)}
 @media (min-width:1400px){ .brand b{display:block} }
 @media (max-width:1180px){
   .row1{gap:8px} #tempo{min-width:72px;font-size:19px} .conn select{max-width:110px} #nSelect{padding:0 16px}
+  #nSong{padding:0 9px;letter-spacing:.06em;font-size:12px}
 }
 @media (max-width:900px){
   #tempo{min-width:64px;font-size:16px} .conn select{max-width:90px}
@@ -1545,6 +1577,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
       <canvas id="oled" width="128" height="48"></canvas>
       <div class="mode"><button id="mode7">7SEG</button><button id="modeOled">OLED</button></div>
     </div>
+    <button id="nSong" title="Leave the clip for song view, as the SONG button">SONG</button>
     <div class="group nav">
       <button class="tbtn" id="nBack" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M8 4 L3 9 L8 14 M3 9 H12 A5 5 0 0 1 12 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="tbtn" id="nLeft" aria-label="Select knob left"><svg viewBox="0 0 20 20"><path d="M12 4 L6 10 L12 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1617,6 +1650,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
     <section id="song" class="card panel">
       <div class="phead"><div class="label" id="songTitle">Song</div></div>
       <div class="sections" id="sections"></div>
+      <div class="songinfo" id="songInfo"></div>
       <div id="songBody"></div>
       <div id="usbrSong" class="usbr" style="display:none"></div>
     </section>
@@ -1692,7 +1726,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v43 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v44 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -4787,7 +4821,12 @@ function showTransport(t) {
   var bpm = t.bpm / 100;
   $("tempo").innerHTML = (bpm >= 1000 || bpm % 1 === 0 ? String(Math.round(bpm)) : bpm.toFixed(2).replace(/0$/, "")) +
     "<small>BPM</small>";
+  // SONG shows on firmware that can leave a clip from here (v1.59 on), lit while song view or the arranger is up
+  var hadNav = document.body.classList.contains("nav");
+  document.body.classList.toggle("nav", !!t.nav);
+  $("nSong").classList.toggle("on", t.view >= 1 && t.view <= 3);
   if (t.view !== prevView) updateStage();
+  else if (hadNav !== !!t.nav) renderSong();
 }
 
 // ---- Song: rows view (one clip per row, as the Deluge lists them), grid view (tracks across, sections down),
@@ -4801,6 +4840,25 @@ function stepCells(pattern) {
   return h;
 }
 var songLayout = "";
+// Opening a clip from song view needs firmware that takes it (TRANSPORT flag 32, v1.59 on)
+function canNav() { return !!(transport && transport.nav) && fwMode !== "stock"; }
+function flashTap(el) { if (!el) return; el.classList.add("tapped"); setTimeout(function () { el.classList.remove("tapped"); }, 400); }
+function launchClip(i) { tx([0x03, 0x09, (i >> 7) & 0x7F, i & 0x7F]); }
+// Open that session clip on the Deluge, as a tap on its pads in song view; the track's page follows the Deluge
+function openClip(i, el) { flashTap(el); tx([0x03, 0x1F, 0, (i >> 7) & 0x7F, i & 0x7F]); }
+// A track's clip to open from the grid: the one last worked in, else the one playing, else its first
+function trackClip(oi) {
+  var pick = -1, playing = -1, first = -1;
+  clips.forEach(function (c, i) {
+    if (c.output !== oi) return;
+    if (first < 0) first = i;
+    if (c.playing && playing < 0) playing = i;
+    if (c.current && pick < 0) pick = i;
+  });
+  return pick >= 0 ? pick : playing >= 0 ? playing : first;
+}
+// Arranger: open the clip of that track's n-th instance in the window (as ARRANGER lists them)
+function openInstance(oi, n, el) { if (oi > 127 || n > 127) return; flashTap(el); tx([0x03, 0x1F, 1, oi, n]); }
 function renderSong() {
   if (!$("song").classList.contains("show") || !transport) return;
   var view = transport.view, body = $("songBody");
@@ -4816,19 +4874,24 @@ function renderSong() {
       b.onclick = function () { tx([0x03, 0x0A, +b.getAttribute("data-sec")]); };
     });
   }
+  var nav = canNav();
+  body.classList.toggle("nav-open", nav);
+  $("songInfo").textContent = !nav ? "" : view === 3 ? "Tap a clip, or a track's name, to open it" :
+    view === 2 ? "Tap a clip to launch it. Hold it, or tap its track's name, to open it" :
+    "Tap a clip to open it. The pad at the end of its row launches or stops it";
   if (view === 3) return renderArranger(body);
   if (view === 2) return renderGrid(body);
-  var html = '<div class="clips">';
+  var html = '<div class="clips' + (nav ? " nav" : "") + '">';
   // The Deluge's pad rows count from the bottom (clip 1 is the bottom row), so list them top down as the pads are
   clips.slice().reverse().forEach(function (c, ri) {
     var i = clips.length - 1 - ri;
     var o = outputs[c.output];
-    html += '<button class="clip' + (c.playing ? " playing" : "") + (c.pending ? " pending" : "") + (c.current ? " current" : "") +
+    html += '<div role="button" tabindex="0" class="clip' + (c.playing ? " playing" : "") + (c.pending ? " pending" : "") + (c.current ? " current" : "") +
       (c.soloing ? " soloing" : "") + '" data-i="' + i + '"><span class="sw" style="background:' + rgb(o) + '"></span>' +
       '<span style="min-width:0"><div class="cn"></div><div class="co"></div><div class="steps" style="--c:' + rgb(o) + '">' +
       stepCells(c.pattern) + '<span class="ph"></span></div></span><span class="sec">' +
-      (c.section < 127 ? "S" + (c.section + 1) : "") + '</span><span class="led"></span><span class="secpad" data-type="' +
-      (o ? o.type : 4) + '" data-rgb="' + (c.sectionRgb || [0, 0, 0]).join(",") + '"></span></button>';
+      (c.section < 127 ? "S" + (c.section + 1) : "") + '</span><button class="go" aria-label="Launch or stop"><span class="led"></span></button><span class="secpad" data-type="' +
+      (o ? o.type : 4) + '" data-rgb="' + (c.sectionRgb || [0, 0, 0]).join(",") + '"></span></div>';
   });
   html += "</div>";
   if (songLayout !== html) {
@@ -4837,7 +4900,12 @@ function renderSong() {
       var c = clips[+el.getAttribute("data-i")], o = outputs[c.output];
       el.querySelector(".cn").textContent = c.name || (o ? o.name : "Clip");
       el.querySelector(".co").textContent = (o ? o.name : "") + (c.audio ? " · audio" : "");
-      el.onclick = function () { var i = +el.getAttribute("data-i"); tx([0x03, 0x09, (i >> 7) & 0x7F, i & 0x7F]); };
+      var i = +el.getAttribute("data-i");
+      // As on the Deluge: the row opens the clip, the pad at its end launches or stops it. On firmware that can't
+      // open a clip from here, the whole row launches as it always did.
+      el.querySelector(".go").onclick = function (e) { e.stopPropagation(); launchClip(i); };
+      el.onclick = function () { if (canNav()) openClip(i, el); else launchClip(i); };
+      el.onkeydown = function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); el.onclick(); } };
     });
   }
   placeClipHeads();
@@ -4860,7 +4928,11 @@ function renderGrid(body) {
   var maxSec = 0;
   clips.forEach(function (c) { if (c.section < 127) maxSec = Math.max(maxSec, c.section); });
   var html = '<div class="grid" style="grid-template-columns:34px repeat(' + Math.max(1, cols.length) + ',minmax(84px,1fr))"><div></div>';
-  cols.forEach(function (oi) { html += '<div class="gh">' + escapeHtml(outputs[oi] ? outputs[oi].name : "") + "</div>"; });
+  var nav = canNav();
+  cols.forEach(function (oi) {
+    html += (nav ? '<button class="gh" data-o="' + oi + '">' : '<div class="gh">') + escapeHtml(outputs[oi] ? outputs[oi].name : "") +
+      (nav ? "</button>" : "</div>");
+  });
   for (var s = 0; s <= maxSec; s++) {
     html += '<div class="gs">S' + (s + 1) + "</div>";
     cols.forEach(function (oi) {
@@ -4877,7 +4949,19 @@ function renderGrid(body) {
   if (songLayout !== html) {
     songLayout = html; body.innerHTML = html;
     Array.prototype.forEach.call(body.querySelectorAll(".cell[data-i]"), function (el) {
-      el.onclick = function () { var i = +el.getAttribute("data-i"); tx([0x03, 0x09, (i >> 7) & 0x7F, i & 0x7F]); };
+      // A tap launches, as the grid's pads do; a hold opens the clip
+      var i = +el.getAttribute("data-i"), hold = null, held = false;
+      var stop = function () { clearTimeout(hold); hold = null; };
+      el.onpointerdown = function () {
+        held = false; stop();
+        if (canNav()) hold = setTimeout(function () { held = true; hold = null; openClip(i, el); }, 450);
+      };
+      el.onpointerup = el.onpointerleave = el.onpointercancel = stop;
+      el.oncontextmenu = function (e) { e.preventDefault(); };
+      el.onclick = function () { if (held) { held = false; return; } launchClip(i); };
+    });
+    Array.prototype.forEach.call(body.querySelectorAll("button.gh"), function (el) {
+      el.onclick = function () { var i = trackClip(+el.getAttribute("data-o")); if (i >= 0) openClip(i, el); };
     });
   }
   placeClipHeads();
@@ -4892,11 +4976,11 @@ function renderArranger(body) {
   arranger.lanes.slice().reverse().forEach(function (lane, ri) {
     var oi = arranger.lanes.length - 1 - ri;
     var o = outputs[oi]; if (!o) return;
-    html += '<div class="alane' + (o.muted ? " muted" : "") + '"><div class="an">' + escapeHtml(o.name || "Track " + (oi + 1)) +
+    html += '<div class="alane' + (o.muted ? " muted" : "") + '"><div class="an" data-o="' + oi + '">' + escapeHtml(o.name || "Track " + (oi + 1)) +
       '</div><div class="atrack">';
-    lane.forEach(function (inst) {
+    lane.forEach(function (inst, n) {
       var w = Math.max(1, inst.e - inst.a);
-      html += '<div class="ablock" style="left:' + (inst.a / 163.83).toFixed(2) + "%;width:" + (w / 163.83).toFixed(2) +
+      html += '<div class="ablock" data-o="' + oi + '" data-n="' + n + '" style="left:' + (inst.a / 163.83).toFixed(2) + "%;width:" + (w / 163.83).toFixed(2) +
         "%;background:" + rgb(o) + '">';
       // Gaps between notes as dark bars: walk the clip's 32nds across the instance from where the window cuts in
       var step = inst.loop / 32;
@@ -4913,7 +4997,22 @@ function renderArranger(body) {
     html += "</div></div>";
   });
   html += '<div id="arrHead"></div></div>';
-  if (songLayout !== html) { songLayout = html; body.innerHTML = html; }
+  if (songLayout !== html) {
+    songLayout = html; body.innerHTML = html;
+    Array.prototype.forEach.call(body.querySelectorAll(".ablock"), function (el) {
+      el.onclick = function () { if (canNav()) openInstance(+el.getAttribute("data-o"), +el.getAttribute("data-n"), el); };
+    });
+    // A track's name opens the clip under the playhead, else the first one in view
+    Array.prototype.forEach.call(body.querySelectorAll(".an"), function (el) {
+      el.onclick = function () {
+        if (!canNav() || !arranger) return;
+        var oi = +el.getAttribute("data-o"), lane = arranger.lanes[oi] || [], n = -1;
+        lane.forEach(function (inst, k) { if (n < 0 && arrangerPos >= inst.a && arrangerPos < inst.e) n = k; });
+        if (n < 0 && lane.length) n = 0;
+        if (n >= 0) openInstance(oi, n, el);
+      };
+    });
+  }
   placeArrangerHead();
 }
 function placeArrangerHead() {
@@ -5376,7 +5475,7 @@ function parse(d) {
   if (kind === 0x4B) {
     var tf = d[8];
     return { kind: "transport", playing: (tf & 1) !== 0, recording: (tf & 2) !== 0, arrangement: (tf & 4) !== 0,
-      metronome: (tf & 8) !== 0, bpm: (d[9] << 14) | (d[10] << 7) | d[11], view: d[12] };
+      metronome: (tf & 8) !== 0, nav: (tf & 32) !== 0, bpm: (d[9] << 14) | (d[10] << 7) | d[11], view: d[12] };
   }
   if (kind === 0x4C) {
     var oc = d[8], ol = { kind: "outputs", current: d[9], list: [] }, oj = 10;
@@ -5692,6 +5791,8 @@ $("bBack").onclick = function () { tx([0x03, 0x05]); };
     else tx([0x03, 0x08, b[1]]);
   };
 });
+// SONG: out of the clip (or the menu over it) to song view. Already there, the Deluge leaves it be.
+$("nSong").onclick = function () { flashTap($("nSong")); tx([0x03, 0x08, 6]); };
 followCh = +stored("followCh") || 15;
 cmdCh = +stored("cmdCh") || 16;
 buildChannels();
