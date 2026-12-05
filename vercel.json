@@ -25,6 +25,31 @@
       "source": "/stages/:path+",
       "destination": "/bribestages/:path+",
       "permanent": true
+    },
+    {
+      "source": "/bribeluge/companion",
+      "destination": "/bribeluge/glass/",
+      "permanent": true
+    },
+    {
+      "source": "/bribeluge/companion/",
+      "destination": "/bribeluge/glass/",
+      "permanent": true
+    },
+    {
+      "source": "/bribeluge/companion/LICENSE.txt",
+      "destination": "/bribeluge/glass/LICENSE.txt",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/bribeluge/companion/launch/",
+      "destination": "/bribeluge/glass/launch/"
+    },
+    {
+      "source": "/bribeluge/companion/launch/:path*",
+      "destination": "/bribeluge/glass/launch/:path*"
     }
   ]
 }

@@ -4,7 +4,7 @@
 // Writes assets/engines/<key>.svg (160 x 100, same as the picker cards).
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.resolve(__dirname, "../..");
-const page = fs.readFileSync(path.join(root, "bribeluge/companion/launch/index.html"), "utf8");
+const page = fs.readFileSync(path.join(root, "bribeluge/glass/launch/index.html"), "utf8");
 function between(a, b) {
   const i = page.indexOf(a), j = page.indexOf(b, i);
   if (i < 0 || j < 0) throw new Error("marker not found: " + (i < 0 ? a : b));

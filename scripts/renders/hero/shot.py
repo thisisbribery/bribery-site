@@ -41,7 +41,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1440, "height": 960}, device_scale_factor=2)
-        pg.goto("http://127.0.0.1:8799/bribeluge/companion/launch/")
+        pg.goto("http://127.0.0.1:8799/bribeluge/glass/launch/")
         pg.wait_for_timeout(1200)
         cl = pg.query_selector('.cx-modein button[data-m="classic"]')
         if cl: cl.click()

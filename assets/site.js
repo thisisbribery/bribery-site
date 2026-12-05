@@ -124,7 +124,7 @@
       '<form class="bx-dialog" novalidate>' +
       '<button type="button" class="bx-close" aria-label="Close">&times;</button>' +
       '<h3 id="bxBetaTitle">Become a beta tester</h3>' +
-      '<p>Test new Bribeluge Companion builds before they go public. Leave your details and I\'ll be in touch.</p>' +
+      '<p>Test new Bribeluge Glass builds before they go public. Leave your details and I\'ll be in touch.</p>' +
       '<label for="bxName">Name</label><input id="bxName" name="name" autocomplete="name" required>' +
       '<label for="bxEmail">Email</label><input id="bxEmail" name="email" type="email" autocomplete="email" required>' +
       '<label for="bxDevice">Screen you\'d use</label><select id="bxDevice" name="device">' +
@@ -150,7 +150,7 @@
       }
       var data = new FormData(form);
       data.append("access_key", CONFIG.web3formsKey);
-      data.append("subject", "Bribeluge Companion beta tester: " + form.name.value.trim());
+      data.append("subject", "Bribeluge Glass beta tester: " + form.name.value.trim());
       data.append("from_name", "thisisbribery.com");
       status.textContent = "Sending...";
       fetch("https://api.web3forms.com/submit", { method: "POST", body: data })
@@ -180,7 +180,7 @@
   var PRODUCTS = {
     bribeluge: { name: "Bribeluge", dev: "Synthstrom Deluge", json: "/bribeluge/download/latest.json", page: "/bribeluge/", install: "/bribeluge/#install",
       ver: function (i) { return "v" + i.version; } },
-    companion: { name: "Bribeluge Companion", dev: "Phone or tablet + Deluge", page: "/bribeluge/companion/", open: "Open the app" },
+    companion: { name: "Bribeluge Glass", dev: "Phone or tablet + Deluge", page: "/bribeluge/glass/", open: "Open the app" },
     sealeggs: { name: "Seal Eggs", dev: "Sealegs", page: "/sealeggs/", open: "Open the flasher" },
     stolperbeats: { name: "Stolperbeats Ultra", dev: "Stolperbeats", page: "/stolperbeats/", open: "Open the flasher" },
     stages: { name: "BRIBESTAGES", dev: "Mutable Instruments Stages", json: "/bribestages/firmware/latest.json", page: "/bribestages/", install: "/bribestages/#update",
