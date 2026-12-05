@@ -25,6 +25,10 @@
 .cx-dots button:hover{border-color:var(--bx-pink)}
 .cx-dots button:focus-visible{outline:2px solid var(--bx-pink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.cx-slides img{transition:none}}
+/* a pink arrow from the Glass picture to the Glass app button (drawn by the script at the foot of the page) */
+.bx-hero-grid{position:relative}
+.cx-arrow{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3;filter:drop-shadow(0 0 5px var(--bx-pink-glow))}
+.cx-arrow path{fill:none;stroke:var(--bx-pink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 /* THE VISION: a section-size head over the vision copy */
 .bx-vision-head{margin-top:clamp(40px,6vw,88px)}
 .bx-vision-head h2{font-size:clamp(64px,14vw,220px);color:var(--bx-pink);text-shadow:0 0 40px var(--bx-pink-glow)}
@@ -55,8 +59,8 @@
           <a class="bx-btn bx-solid" href="#download" data-bx-download>Download</a>
           <a class="bx-btn" href="#features">Features</a>
           <a class="bx-btn" href="/bribeluge/manual/">Manual</a>
-          <a class="bx-btn bx-pulse" href="/bribeluge/glass/">Glass app</a>
           <a class="bx-btn" href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">Source</a>
+          <a class="bx-btn bx-pulse" href="/bribeluge/glass/">Glass app</a>
         </div>
       </div>
       <figure class="bx-shot cx-shots">
@@ -488,6 +492,60 @@
   fig.addEventListener("mouseenter", function () { clearInterval(timer); });
   fig.addEventListener("mouseleave", run);
   run();
+})();
+</script>
+<script>
+// Hero: a pink arrow from the Glass picture to the Glass app button, redrawn whenever the layout moves
+(function () {
+  var grid = document.querySelector(".bx-hero-grid");
+  var btn = grid && grid.querySelector(".bx-pulse"), pic = grid && grid.querySelector(".cx-slides");
+  if (!btn || !pic) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(NS, "svg"), line = document.createElementNS(NS, "path"), head = document.createElementNS(NS, "path");
+  svg.setAttribute("class", "cx-arrow");
+  svg.setAttribute("aria-hidden", "true");
+  svg.appendChild(line); svg.appendChild(head); grid.appendChild(svg);
+  function n(v) { return Math.round(v * 10) / 10; }
+  function draw() {
+    var g = grid.getBoundingClientRect(), b = btn.getBoundingClientRect(), p = pic.getBoundingClientRect();
+    if (!g.width || !b.width || !p.width) return;
+    var ox = g.left, oy = g.top, sx, sy, ex, ey, d, tx, ty;   // start, end, path, and the way the line arrives
+    function at(x, y) { return n(x - ox) + " " + n(y - oy); }
+    if (p.left >= b.right) {
+      // picture beside the buttons: out of its left edge, down past the other buttons, then along into the button's right side
+      ex = b.right + 12; ey = b.top + b.height / 2;
+      var row = btn.parentNode.getBoundingClientRect(), far = ex;
+      Array.prototype.forEach.call(btn.parentNode.children, function (el) { if (el !== btn) far = Math.max(far, el.getBoundingClientRect().right); });
+      // leave the picture sideways into the gap between the columns, so the line stays clear of the screen tabs under it
+      var gap = Math.max(16, p.left - row.right), gx = p.left - gap * .7;
+      sx = p.left + p.width * .02;
+      sy = Math.min(p.bottom - p.height * .12, Math.max(p.top + p.height * .3, ey - 110, row.top - 10));
+      var mx = Math.max(ex + 24, Math.min(far + 28, gx - 10));
+      d = "M" + at(sx, sy) + "C" + at(gx, sy) + " " + at(gx, ey) + " " + at(mx, ey) + "L" + at(ex, ey);
+      tx = -1; ty = 0;
+    } else {
+      // picture under the buttons: out of the picture, up into the button's bottom edge
+      ex = b.left + b.width / 2; ey = b.bottom + 12;
+      var reach = Math.max(90, p.width * .3);
+      sx = ex + reach > p.right - p.width * .1 ? ex - reach : ex + reach;   // from the right, or from the left when the button sits at the right end
+      sy = Math.max(p.top + p.height * .2, ey + 70);
+      d = "M" + at(sx, sy) + "C" + at(ex + (sx - ex) * .25, sy + 4) + " " + at(ex, ey + (sy - ey) * .6) + " " + at(ex, ey);
+      tx = 0; ty = -1;
+    }
+    line.setAttribute("d", d);
+    // arrowhead: two strokes back from the tip, either side of the way the line arrives
+    var L = 15, A = .52;
+    function wing(k) {
+      var c = Math.cos(A * k), q = Math.sin(A * k);
+      return at(ex - L * (tx * c - ty * q), ey - L * (tx * q + ty * c));
+    }
+    head.setAttribute("d", "M" + wing(1) + "L" + at(ex, ey) + "L" + wing(-1));
+  }
+  draw();
+  window.addEventListener("resize", draw);
+  window.addEventListener("load", draw);
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(grid);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
 </script>
 </body>
