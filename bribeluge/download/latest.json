@@ -1,26 +1,26 @@
 {
-  "version": "1.56",
-  "file": "/bribeluge/download/deluge-bribes-v1.56.bin",
-  "name": "deluge-bribes-v1.56.bin",
-  "bytes": 2400176,
-  "sha256": "d33ae6a423cee3950a30cfd249f8e37bfe790d7535b277cc9fae8a3b386b5df5",
+  "version": "1.57",
+  "file": "/bribeluge/download/deluge-bribes-v1.57.bin",
+  "name": "deluge-bribes-v1.57.bin",
+  "bytes": 2406828,
+  "sha256": "a79ba9f8918c864fab100f0c7003b80566172246d5c5ed427b4b5b399240364e",
   "zip": {
-    "file": "/bribeluge/download/Bribeluge-v1.56.zip",
-    "name": "Bribeluge-v1.56.zip",
-    "bytes": 3791058,
-    "sha256": "913b2419e3d929e7ba9a49983de68532b862553ce8bb6c84f03dcbfa84217166",
+    "file": "/bribeluge/download/Bribeluge-v1.57.zip",
+    "name": "Bribeluge-v1.57.zip",
+    "bytes": 3796032,
+    "sha256": "9a9e837677091973098f5961104745ca75a45b5ac93dcacb03b7bbf8d8a6927a",
     "presets": 1252
   },
   "files": [
     {
       "label": "firmware + presets",
-      "file": "/bribeluge/download/Bribeluge-v1.56.zip",
-      "name": "Bribeluge-v1.56.zip"
+      "file": "/bribeluge/download/Bribeluge-v1.57.zip",
+      "name": "Bribeluge-v1.57.zip"
     },
     {
       "label": ".bin only",
-      "file": "/bribeluge/download/deluge-bribes-v1.56.bin",
-      "name": "deluge-bribes-v1.56.bin"
+      "file": "/bribeluge/download/deluge-bribes-v1.57.bin",
+      "name": "deluge-bribes-v1.57.bin"
     }
   ]
 }

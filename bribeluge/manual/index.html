@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual · BRIBELUGE v1.56 · BRIBERY</title>
+<title>Manual · BRIBELUGE v1.57 · BRIBERY</title>
 <meta name="description" content="The full Bribeluge manual: every feature of the Deluge Bribes firmware, with controls, install steps and quick reference.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="BRIBELUGE manual">
@@ -95,7 +95,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <body class="bx" data-bx-page="bribeluge" data-bx-foot>
 <div id="top"></div>
 <header class="m-hero">
-  <p class="bx-kicker">Bribeluge v1.56 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
+  <p class="bx-kicker">Bribeluge v1.57 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
   <h1 class="bx-mega bx-glitch" data-text="MANUAL" data-fit><span class="bx-fit">MANUAL</span></h1>
   <div class="bx-ctas">
     <a class="bx-btn bx-solid" href="#download" data-bx-download>Download</a>
@@ -152,6 +152,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><a href="#36-stutter-modes"><span>36</span>Stutter modes</a></li>
 <li><a href="#37-usb-multitrack-audio"><span>37</span>USB multitrack audio</a></li>
 <li><a href="#38-boot-smiley"><span>38</span>Boot smiley</a></li>
+<li><a href="#39-link"><span>39</span>LINK</a></li>
 <li><a href="#quick-reference"><span></span>Quick reference</a></li>
 <li><a href="#about"><span></span>About</a></li>
 <li><a href="#changelog"><span></span>Changelog</a></li>
@@ -170,7 +171,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Bribeluge is an unofficial modified firmware for the Synthstrom Deluge, rebased on the latest official community firmware release (CFW v1.3.0, Derbyshire) from <a href="https://delugecommunity.com/" target="_blank" rel="noopener">delugecommunity.com</a>, with thanks to <a href="https://github.com/SynthstromAudible/DelugeFirmware/graphs/contributors" target="_blank" rel="noopener">everyone who has contributed to it</a>.</p>
 <p>I build Bribeluge for those who want more wonk, more destruction options, more speed, and a "studio in a box" mentality. I could not have done any of this without the incredible work of the original Deluge creators, Rohan Hill and <a href="https://synthstrom.com/" target="_blank" rel="noopener">Synthstrom Audible</a>, and the tireless work of the community firmware team ever since the Deluge was open sourced.</p>
 <p><strong>Built on the community firmware:</strong> Bribeluge is a set of additions. The firmware underneath is the work of Rohan Hill and Synthstrom Audible, who made the Deluge and open sourced its firmware, and of the volunteers who have built the <a href="https://delugecommunity.com/" target="_blank" rel="noopener">Deluge Community Firmware</a> since. Anything Bribeluge does that isn't in the numbered list below is theirs, not mine: see the community firmware's own <a href="https://github.com/SynthstromAudible/DelugeFirmware/blob/v1.3.0/docs/community_features.md" target="_blank" rel="noopener">feature list</a>. More in <a href="#design-and-credit">Design and credit</a>.</p>
-<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.56" target="_blank" rel="noopener"><code>bribes-v1.56</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.56" target="_blank" rel="noopener">v1.56 release</a>. See <a href="#source-code">Source code</a>.</p>
+<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.57" target="_blank" rel="noopener"><code>bribes-v1.57</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.57" target="_blank" rel="noopener">v1.57 release</a>. See <a href="#source-code">Source code</a>.</p>
 <p>What Bribeluge adds:</p>
 <ol>
 <li><strong><a href="#1-stumble-swing">Stumble swing</a>:</strong> Four extra swing styles (HOPP, DEEP, SQEZ, FOLD), seven levels each, on SHIFT + TEMPO. New songs start on Stumble SQEZ.</li>
@@ -211,6 +212,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><strong><a href="#36-stutter-modes">Stutter modes</a>:</strong> Hold the stutter knob for OCTAVES, SHUFFLE or DRONE: micro-loops from Seal Eggs that build out of what you play while you hold it, four variations each, and a mix that goes all the way to wet.</li>
 <li><strong><a href="#37-usb-multitrack-audio">USB multitrack audio</a>:</strong> The Deluge as a USB audio interface: the main mix in stereo, or up to eight tracks on channels of their own with four coming back. Each track has two worded settings, SEND and MAIN, and Glass shows the whole routing at once.</li>
 <li><strong><a href="#38-boot-smiley">Boot smiley</a>:</strong> A pink acid smiley forms on the pads and blows apart when the Deluge starts, and comes back as a slow, dim screensaver while it sits stopped, on 7-segment Deluges too.</li>
+<li><strong><a href="#39-link">LINK</a>:</strong> A track's clips share one sound. Turn a knob or change a setting in one clip and every other clip of the track moves with it, automation included. AFFECT ENTIRE + CLIP links a track or a whole kit, and kit rows can be linked or left out one by one.</li>
 </ol>
 <p><strong>On the web:</strong> <a href="/bribeluge/">feature overview</a> and this <a href="/bribeluge/manual/">manual</a> at thisisbribery.com.</p>
 <p><strong>Support:</strong> find it useful? <a href="https://ko-fi.com/thisisbribery" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a>.</p>
@@ -218,8 +220,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Names in <strong>bold capitals</strong> in brackets are what the 7-segment display shows.</p>
 <h2 id="download"><a class="m-anchor" href="#download" aria-hidden="true" tabindex="-1">#</a>Download</h2>
 <p><strong>Everything in one zip:</strong> the firmware, every preset below and the steps for putting them on the SD card download together from <a href="/bribeluge/#download">thisisbribery.com/bribeluge</a>. The files here are the same ones, piece by piece.</p>
-<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.56.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.56.bin</code></a></p>
-<p>SHA-256: <code>d33ae6a423cee3950a30cfd249f8e37bfe790d7535b277cc9fae8a3b386b5df5</code></p>
+<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.57.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.57.bin</code></a></p>
+<p>SHA-256: <code>a79ba9f8918c864fab100f0c7003b80566172246d5c5ed427b4b5b399240364e</code></p>
 <p>Presets (optional), copied to the same place on the SD card:</p>
 <ul>
 <li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/CYCLES" target="_blank" rel="noopener"><code>presets/KITS/CYCLES</code></a> and <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/LXR" target="_blank" rel="noopener"><code>presets/KITS/LXR</code></a> to <code>KITS/CYCLES</code> and <code>KITS/LXR</code> (42 LXR kits). The GIN and TRIBE kits are built into the firmware.</li>
@@ -245,7 +247,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="install"><a class="m-anchor" href="#install" aria-hidden="true" tabindex="-1">#</a>Install</h2>
 <ol>
-<li>Copy <code>deluge-bribes-v1.56.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
+<li>Copy <code>deluge-bribes-v1.57.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
 <li>Turn the Deluge off.</li>
 <li>Hold <strong>SHIFT</strong> and switch the Deluge on. Let go once it starts loading the new firmware.</li>
 </ol>
@@ -2783,6 +2785,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <details>
 <summary>Changelog</summary>
 <ul>
+<li><strong>v1.57:</strong> <em>Fixed:</em> on OLED Deluges, the menu named a page of grouped settings (ENV, LFO, ARP and the like) after the group, which has no name of its own. It goes by the page's title now, as the OLED does. Taps in the arpeggiator menu missing on OLED may be fixed by this too, but that's not confirmed on hardware.</li>
 <li><strong>v1.56:</strong> renamed Glass. <em>Fixed:</em> knob shadows turned with the knob, so on a spinning control (the 303's) the shadow went round with it; they stay put now.</li>
 <li><strong>v1.55:</strong> the USB audio block.</li>
 <li><strong>v1.50.1:</strong> <em>fixed:</em> on an OLED Deluge every menu tap picked the next synth mode, and CHANGE ENGINE opened the menu instead of the engine picker.</li>
@@ -3078,7 +3081,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li><strong>When the full name says nothing more,</strong> the four letter name shows as it always did, with no flash and no scroll: a name that fits (<strong>FX</strong>), the same letters in other case or spacing (<strong>LFO1</strong> for LFO 1, <strong>ULAW</strong> for u-Law), or one that fits once its spaces go (<strong>LP18</strong> for 18 dB).</li>
 <li><strong>Context menus:</strong> the four letter option blinks, then its full name scrolls.</li>
 <li>Turning SELECT replaces the text at once. You never wait for a scroll to finish.</li>
-<li><strong>Performance view:</strong> the first press on a column flashes the name of the setting it plays twice, then shows its value as before, so you know which effect you're on. This one works whatever 7SEG text is set to.</li>
+<li><strong>Performance view:</strong> the first press on a column flashes the name of the setting it plays twice, then shows its value as before, so you know which effect you're on. This one works whatever 7SEG text is set to. The filter columns read <strong>LPFF</strong> and <strong>LPFR</strong> (frequency and resonance), <strong>HPFF</strong> and <strong>HPFR</strong>.</li>
 </ul>
 <h3 id="good-to-know-18"><a class="m-anchor" href="#good-to-know-18" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
 <ul>
@@ -3089,6 +3092,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <details>
 <summary>Changelog</summary>
 <ul>
+<li><strong>v1.57:</strong> the filter columns in performance view read LPFF, LPFR, HPFF and HPFR. Both columns of a filter used to read LPF (or HPF).</li>
 <li><strong>v1.56:</strong> performance view flashes a column's setting name on its first press.</li>
 <li><strong>v1.46:</strong> the four letter name flashes three times before the full name scrolls, and names where the full one says nothing more show as four letters.</li>
 <li><strong>v1.42:</strong> 7SEG text, with SCROLL showing full names.</li>
@@ -3520,7 +3524,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li>Bribeluge keeps its USB AUDIO settings in a different place in the Deluge's memory from the community firmware's, so they don't carry over if you go back and forth.</li>
 <li>Kits are routed as a whole, not row by row.</li>
 <li><strong>Windows:</strong> since v1.56 MULTITRACK describes its channels the way Windows 11's built-in driver expects (eight out as 7.1, four in as quad); before, it could fail to load the device in that mode. The Windows side hasn't been confirmed on a Windows machine yet: reports welcome in <a href="https://github.com/thisisbribery/deluge-bribes-v1/issues" target="_blank" rel="noopener">Issues</a>.</li>
-<li>The full details, including sending a track out through an effect on the computer and back, are on the <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes-v1.56/website/src/content/docs/features/usb_audio.mdx" target="_blank" rel="noopener">USB audio page</a> in the source.</li>
+<li>The full details, including sending a track out through an effect on the computer and back, are on the <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes-v1.57/website/src/content/docs/features/usb_audio.mdx" target="_blank" rel="noopener">USB audio page</a> in the source.</li>
 </ul>
 <p>USB audio is the community firmware's, by m-m-adams, merged after v1.3.0 and in Bribeluge ahead of a community release. The multitrack mode is sticknobills' <a href="https://github.com/sticknobills/DelugeFirmware/releases/tag/USB-Multitrack-Audio" target="_blank" rel="noopener">USB Multitrack Audio 2.0</a>. See <a href="#design-and-credit">Design and credit</a>.</p>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
@@ -3542,6 +3546,37 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li>The screensaver smiley only comes while the Deluge is stopped. Press PLAY and it waits until you stop again.</li>
 <li>It only draws on the pads, over whatever they were showing, so nothing is lost when it stops. The 7-segment display keeps what it shows; an OLED goes blank while the smiley plays.</li>
 <li>Earlier versions had no screensaver on 7-segment Deluges, so the SCREENSAVER menu only shows there from v1.56.</li>
+</ul>
+<p class="m-top"><a href="#top">Back to top &#8593;</a></p>
+<h2 id="39-link"><a class="m-anchor" href="#39-link" aria-hidden="true" tabindex="-1">#</a>39. LINK</h2>
+<p>A track's clips share one sound. With LINK on, turning a gold knob, changing a menu value or moving a Glass control in one clip moves the same setting by the same amount in every other clip of the track. Clips that matched stay matched, and clips you've set apart keep their difference. Automation goes across too.</p>
+<h3 id="turning-it-on-8"><a class="m-anchor" href="#turning-it-on-8" aria-hidden="true" tabindex="-1">#</a>Turning it on</h3>
+<ul>
+<li><strong>A synth, MIDI, CV or audio track:</strong> in one of its clips, hold <strong>AFFECT ENTIRE</strong> and press <strong>CLIP</strong>. The display shows <strong>LINK</strong> (on) or <strong>UNLK</strong> (off). It's also <strong>Link clips</strong> (<strong>LINK</strong>) in the track's menu.</li>
+<li><strong>A whole kit:</strong> with AFFECT ENTIRE on, hold it and press CLIP. That links the kit's own settings and every row that follows the kit, which is all of them to start with. It's also <strong>Link clips</strong> in the kit's menu (AFFECT ENTIRE on).</li>
+<li><strong>One kit row:</strong> with AFFECT ENTIRE off, select the row (press its audition pad), then hold AFFECT ENTIRE and press CLIP.
+<ul>
+<li>On a linked kit it switches the row between <strong>LINK</strong> and <strong>EXCL</strong>. An excluded row stays its own in each clip, so you can set it differently per clip while the rest of the kit stays linked.</li>
+<li>On a kit that isn't linked it switches the row between <strong>LINK</strong> and <strong>UNLK</strong>: that row alone is linked.</li>
+<li>It's also <strong>Link clips</strong> (<strong>LINK</strong>) in the row's menu (hold the audition pad + SELECT): <strong>KIT</strong> (follow the kit), <strong>LINK</strong> or <strong>EXCL</strong>.</li>
+<li>With no row selected the display shows <strong>ROW</strong>: select one first.</li>
+</ul>
+</li>
+<li>While what the gold knobs move is linked, the <strong>CLIP</strong> LED dips briefly every couple of seconds.</li>
+</ul>
+<h3 id="what-it-does"><a class="m-anchor" href="#what-it-does" aria-hidden="true" tabindex="-1">#</a>What it does</h3>
+<ul>
+<li><strong>Linking makes the clip you're on win.</strong> Its settings and automation go to every other clip of the track, and automation only the other clips had is deleted. That goes for a track, a kit and its rows, or one row moving from EXCL or UNLK to LINK. Unlinking changes nothing.</li>
+<li><strong>Moves are relative.</strong> A setting at 20 in one clip and 30 in another, turned up 5, ends at 25 and 35.</li>
+<li><strong>Over automation:</strong> where another clip automates the setting, its whole curve moves by the same amount, held back where it needs to be so no point goes past either end of the range. The shape is never squashed or flattened, and nothing clips.</li>
+<li><strong>Automation:</strong> recording, drawing, editing or deleting automation on a linked setting gives every other clip the same automation, repeated to fill a longer clip and cut at the end of a shorter one.</li>
+<li>Saved with the song. A row's LINK or EXCL is saved in songs only, not in kit presets. Other firmware ignores it, and the clips play as they were saved.</li>
+</ul>
+<h3 id="good-to-know-25"><a class="m-anchor" href="#good-to-know-25" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
+<ul>
+<li>Not linked: parameter locks on held notes, kit affect all, MPE expression, and undo and redo (each clip gets its own state back from the undo).</li>
+<li>A knob turned over automation in the clip you're in only lasts to the next automation point, so it isn't passed on.</li>
+<li>Settings that aren't knobs, such as SYNTH MODE and oscillator types, were already the same in every clip of a track, LINK or not.</li>
 </ul>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="quick-reference"><a class="m-anchor" href="#quick-reference" aria-hidden="true" tabindex="-1">#</a>Quick reference</h2>
@@ -3874,6 +3909,10 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <td>Put the snapshot back on the next bar. AFFECT ENTIRE flashes twice as fast until then (Affect all)</td>
 </tr>
 <tr>
+<td><strong>Hold AFFECT ENTIRE + press CLIP</strong></td>
+<td>LINK on or off for the track's clips (<strong>LINK</strong> / <strong>UNLK</strong>). On a kit: with AFFECT ENTIRE on, the whole kit; with it off, the selected row, <strong>LINK</strong> / <strong>EXCL</strong> on a linked kit, <strong>LINK</strong> / <strong>UNLK</strong> otherwise (LINK)</td>
+</tr>
+<tr>
 <td><strong>REVERB &gt; MODEL &gt; VOID</strong></td>
 <td>The huge delay-reverb. Its room size becomes its time (VOID reverb)</td>
 </tr>
@@ -3900,6 +3939,9 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <h2 id="changelog"><a class="m-anchor" href="#changelog" aria-hidden="true" tabindex="-1">#</a>Changelog</h2>
 <p>Newest first: what changed in each release, why, and what it taught me.</p>
 <ul>
+<li>
+<p><strong>v1.57: LINK.</strong> A track's clips can share one sound (<a href="#39-link">LINK</a>). Hold AFFECT ENTIRE and press CLIP, and a change in one clip moves every other clip of the track by the same amount, automation included. On a kit it links the kit and all its rows, and any row can be left out (EXCL) or linked on its own. Linking makes the clip you're on win: its sound and automation go to the others. In performance view the filter columns now read <a href="#31-scrolling-7seg-text">LPFF, LPFR, HPFF and HPFR</a>. On OLED Deluges, <a href="#27-bribeluge-glass">Glass</a>'s menu names grouped pages by their title. <em>Why:</em> asked for by vhs on Discord. Building a song out of variations of one clip, a tweak to the sound only landed in the clip you were in, and every other variation had to be chased down and matched by hand. <em>Learned:</em> the first test build crashed at boot. The crash pads, decoded against the build, pointed straight at the link code: loading a song sets its tempo, and that tempo change comes through the same path as a knob, with the song standing where a clip would be. The link code took it for a clip. It now only listens to clips of the song that's loaded.</p>
+</li>
 <li>
 <p><strong>v1.56: Louder drums, a delay that holds, and a smiley.</strong> Every <a href="#6-drum-synth">drum engine</a> (LXR, XIA, the Cyc engines, GIN, ULTRAKIK and TRIBE) plays 12 dB louder, level with a sample row. The <a href="#10-delay-feedback-and-tone">delay</a> gets a limiter in its loop, so runaway feedback is held 12 dB under full scale instead of hard clipping. A pink <a href="#38-boot-smiley">smiley</a> forms and blows apart on the pads at boot, and comes back as a screensaver while stopped, on 7-segment Deluges too, which had none. In performance view the 7-segment display <a href="#31-scrolling-7seg-text">flashes the column's setting name</a> on its first press. <a href="#37-usb-multitrack-audio">USB multitrack</a> describes its channels so Windows 11's driver can load it. The companion is now <a href="#27-bribeluge-glass">Glass</a>. <em>Why:</em> the drum engines were the quietest thing in every kit (LXR and GIN most of all), the delay hit a brick wall when pushed, and the 7-segment Deluge had nothing to show for being left alone. <em>Learned:</em> the drum engines weren't quiet by design. A sample row's voice shifts its audio up three bits on its way out, and the drum engines, written later, never took that step, so every one of them sat exactly 12 dB under. One shift where they all start fixed the lot, and the synth engines, which already matched, don't pass through it.</p>
 </li>
