@@ -86,6 +86,10 @@ html[data-mode="new"] .bx-classic-only,html:not([data-mode]) .bx-classic-only{di
 .bx-btn.bx-solid:hover{background:var(--bx-black);color:var(--bx-pink)}
 .bx-btn.bx-ink{border-color:var(--bx-black);color:var(--bx-black)}
 .bx-btn.bx-ink:hover,.bx-btn.bx-ink.bx-solid{background:var(--bx-black);color:var(--bx-pink)}
+/* a button that asks to be pressed: a pink glow that breathes around it */
+.bx-btn.bx-pulse{animation:bxpulse 1.8s ease-in-out infinite}
+.bx-btn.bx-pulse:hover{animation-play-state:paused}
+@keyframes bxpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,31,214,0),0 0 6px 0 rgba(255,31,214,.25)}50%{box-shadow:0 0 0 3px rgba(255,31,214,.35),0 0 26px 6px rgba(255,31,214,.7)}}
 .bx-ctas{display:flex;flex-wrap:wrap;gap:10px}
 .bx-fine{font-size:13.5px;color:var(--bx-muted)}
 
@@ -131,6 +135,7 @@ html[data-mode="new"] .bx-classic-only,html:not([data-mode]) .bx-classic-only{di
 }
 @media (prefers-reduced-motion:reduce){
   .bx-coin-inner,.bx-glitch::before,.bx-glitch::after{animation:none!important}
+  .bx-btn.bx-pulse{animation:none!important;box-shadow:0 0 18px 3px var(--bx-pink-glow)}
   .bx-glitch-ghost{display:none}
 }
 /* The Companion app has its own New/Classic switch in its footer */
