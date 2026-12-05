@@ -1692,7 +1692,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v42 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v43 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -4587,12 +4587,12 @@ function sSync(id) { return pK(id, "Sync", "sync", { steps: 27 }); }
 function sEnv(t, a, row) { return { t: t, row: row, c: [sK(a, "Attack"), sK(a + 1, "Decay"), sK(a + 2, "Sustain"), sK(a + 3, "Release")] }; }
 function sLfo(t, a, row) { return { t: t, row: row, c: [sD(a, "Shape", SND_LFO), sK(a + 1, "Rate"), sSync(a + 2)] }; }
 var soundP = new SoundPanel({
-  root: $("sound"), n: 118,
+  root: $("sound"), n: 124,
   hint: "Every setting of this sound. Drag a knob, tap a box to pick. The Deluge follows, and turning a knob there moves it here.",
   blocks: [
     { key: "osc", t: "OSCILLATORS" }, { key: "filter", t: "FILTERS" }, { key: "env", t: "ENVELOPES" }, { key: "lfo", t: "LFOS" },
     { key: "voice", t: "VOICE" }, { key: "ext", t: "EXT", note: "Envelopes 3 and 4, LFOs 3 and 4" }, { key: "fx", t: "EFFECTS" },
-    { key: "drive", t: "EQ AND DRIVE" }, { key: "more", t: "SIDECHAIN, ARP, STUTTER" }, { key: "master", t: "MASTER", note: "The whole song" }
+    { key: "drive", t: "EQ AND DRIVE" }, { key: "more", t: "SIDECHAIN, COMPRESSOR, ARP, STUTTER" }, { key: "master", t: "MASTER", note: "The whole song" }
   ],
   sections: [
     { t: "Osc 1", row: 1, c: [sD(0, "Type", SND_OSC, { open: 1 }), sK(1, "Level"), sK(2, "Transpose", "tune"), sK(3, "PW"), sK(4, "Wave pos"), sK(5, "Fdbk")] },
@@ -4617,7 +4617,9 @@ var soundP = new SoundPanel({
     { t: "EQ", row: 8, c: [sK(86, "Bass"), sK(87, "Treble"), sK(88, "Bass f"), sK(89, "Treb f")] },
     { t: "Saturation", row: 8, red: true, c: [sD(90, "Type", FX_TYPES.sat.names, { picker: "sat" }), sK(91, "Drive")] },
     { t: "Crush", row: 8, red: true, c: [sD(92, "Type", FX_TYPES.crush.names, { picker: "crush" }), sK(93, "Bits"), sK(94, "Decim")] },
-    { t: "Sidechain", row: 9, c: [sK(95, "Send"), sK(96, "Duck"), sK(97, "Shape"), sK(98, "Comp")] },
+    { t: "Sidechain", row: 9, c: [sK(95, "Send"), sK(96, "Duck"), sK(97, "Shape")] },
+    { t: "Compressor", row: 9, c: [sD(118, "Mode", ["CLASSIC", "BR-OTT"]), sK(98, "Amount"), sK(119, "Ratio"), sK(120, "Attack"),
+      sK(121, "Release"), sK(122, "Blend"), sK(123, "HPF")] },
     { t: "Arp", row: 9, c: [sK(99, "Rate"), sK(100, "Gate")] },
     { t: "Stutter", row: 9, c: [sD(113, "Mode", SND_STUTTER), sK(101, "Rate"), sK(115, "Mix", "smix"), sD(114, "Variation", ["A", "B", "C", "D"]),
       sD(116, "Direction", SND_STUTDIR), pT(117, "QUANT")] },

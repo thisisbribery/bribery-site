@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual · BRIBELUGE v1.57.1 · BRIBERY</title>
+<title>Manual · BRIBELUGE v1.58 · BRIBERY</title>
 <meta name="description" content="The full Bribeluge manual: every feature of the Deluge Bribes firmware, with controls, install steps and quick reference.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="BRIBELUGE manual">
@@ -95,7 +95,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <body class="bx" data-bx-page="bribeluge" data-bx-foot>
 <div id="top"></div>
 <header class="m-hero">
-  <p class="bx-kicker">Bribeluge v1.57.1 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
+  <p class="bx-kicker">Bribeluge v1.58 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
   <h1 class="bx-mega bx-glitch" data-text="MANUAL" data-fit><span class="bx-fit">MANUAL</span></h1>
   <div class="bx-ctas">
     <a class="bx-btn bx-solid" href="#download" data-bx-download>Download</a>
@@ -153,6 +153,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><a href="#37-usb-multitrack-audio"><span>37</span>USB multitrack audio</a></li>
 <li><a href="#38-boot-smiley"><span>38</span>Boot smiley</a></li>
 <li><a href="#39-link"><span>39</span>LINK</a></li>
+<li><a href="#40-br-ott"><span>40</span>BR-OTT</a></li>
 <li><a href="#quick-reference"><span></span>Quick reference</a></li>
 <li><a href="#about"><span></span>About</a></li>
 <li><a href="#changelog"><span></span>Changelog</a></li>
@@ -171,7 +172,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Bribeluge is an unofficial modified firmware for the Synthstrom Deluge, rebased on the latest official community firmware release (CFW v1.3.0, Derbyshire) from <a href="https://delugecommunity.com/" target="_blank" rel="noopener">delugecommunity.com</a>, with thanks to <a href="https://github.com/SynthstromAudible/DelugeFirmware/graphs/contributors" target="_blank" rel="noopener">everyone who has contributed to it</a>.</p>
 <p>I build Bribeluge for those who want more wonk, more destruction options, more speed, and a "studio in a box" mentality. I could not have done any of this without the incredible work of the original Deluge creators, Rohan Hill and <a href="https://synthstrom.com/" target="_blank" rel="noopener">Synthstrom Audible</a>, and the tireless work of the community firmware team ever since the Deluge was open sourced.</p>
 <p><strong>Built on the community firmware:</strong> Bribeluge is a set of additions. The firmware underneath is the work of Rohan Hill and Synthstrom Audible, who made the Deluge and open sourced its firmware, and of the volunteers who have built the <a href="https://delugecommunity.com/" target="_blank" rel="noopener">Deluge Community Firmware</a> since. Anything Bribeluge does that isn't in the numbered list below is theirs, not mine: see the community firmware's own <a href="https://github.com/SynthstromAudible/DelugeFirmware/blob/v1.3.0/docs/community_features.md" target="_blank" rel="noopener">feature list</a>. More in <a href="#design-and-credit">Design and credit</a>.</p>
-<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.57.1" target="_blank" rel="noopener"><code>bribes-v1.57.1</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.57.1" target="_blank" rel="noopener">v1.57.1 release</a>. See <a href="#source-code">Source code</a>.</p>
+<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.58" target="_blank" rel="noopener"><code>bribes-v1.58</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.58" target="_blank" rel="noopener">v1.58 release</a>. See <a href="#source-code">Source code</a>.</p>
 <p>What Bribeluge adds:</p>
 <ol>
 <li><strong><a href="#1-stumble-swing">Stumble swing</a>:</strong> Four extra swing styles (HOPP, DEEP, SQEZ, FOLD), seven levels each, on SHIFT + TEMPO. New songs start on Stumble SQEZ.</li>
@@ -213,6 +214,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><strong><a href="#37-usb-multitrack-audio">USB multitrack audio</a>:</strong> The Deluge as a USB audio interface: the main mix in stereo, or up to eight tracks on channels of their own with four coming back. Each track has two worded settings, SEND and MAIN, and Glass shows the whole routing at once.</li>
 <li><strong><a href="#38-boot-smiley">Boot smiley</a>:</strong> A pink acid smiley forms on the pads and blows apart when the Deluge starts, and comes back as a slow, dim screensaver while it sits stopped, on 7-segment Deluges too.</li>
 <li><strong><a href="#39-link">LINK</a>:</strong> A track's clips share one sound. Turn a knob or change a setting in one clip and every other clip of the track moves with it, automation included. AFFECT ENTIRE + CLIP links a track or a whole kit, and kit rows can be linked or left out one by one.</li>
+<li><strong><a href="#40-br-ott">BR-OTT</a>:</strong> A compressor mode that smashes on purpose: three bands crushed flat on the hits and dragged back up between them, so everything pumps hard and tails, room and noise come right up. On every compressor, from a single kit row to the whole song.</li>
 </ol>
 <p><strong>On the web:</strong> <a href="/bribeluge/">feature overview</a> and this <a href="/bribeluge/manual/">manual</a> at thisisbribery.com.</p>
 <p><strong>Support:</strong> find it useful? <a href="https://ko-fi.com/thisisbribery" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a>.</p>
@@ -220,8 +222,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Names in <strong>bold capitals</strong> in brackets are what the 7-segment display shows.</p>
 <h2 id="download"><a class="m-anchor" href="#download" aria-hidden="true" tabindex="-1">#</a>Download</h2>
 <p><strong>Everything in one zip:</strong> the firmware, every preset below and the steps for putting them on the SD card download together from <a href="/bribeluge/#download">thisisbribery.com/bribeluge</a>. The files here are the same ones, piece by piece.</p>
-<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.57.1.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.57.1.bin</code></a></p>
-<p>SHA-256: <code>d3d787999a22dc6d87176ffb1d63e6aeca33614d7900138cc637493534f41a23</code></p>
+<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.58.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.58.bin</code></a></p>
+<p>SHA-256: <code>b1286f669d31fb78b63a183535a01cd2540bb7171432524167206a6220b3029c</code></p>
 <p>Presets (optional), copied to the same place on the SD card:</p>
 <ul>
 <li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/CYCLES" target="_blank" rel="noopener"><code>presets/KITS/CYCLES</code></a> and <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/LXR" target="_blank" rel="noopener"><code>presets/KITS/LXR</code></a> to <code>KITS/CYCLES</code> and <code>KITS/LXR</code> (42 LXR kits). The GIN and TRIBE kits are built into the firmware.</li>
@@ -247,7 +249,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="install"><a class="m-anchor" href="#install" aria-hidden="true" tabindex="-1">#</a>Install</h2>
 <ol>
-<li>Copy <code>deluge-bribes-v1.57.1.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
+<li>Copy <code>deluge-bribes-v1.58.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
 <li>Turn the Deluge off.</li>
 <li>Hold <strong>SHIFT</strong> and switch the Deluge on. Let go once it starts loading the new firmware.</li>
 </ol>
@@ -2726,7 +2728,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li><strong>EXT:</strong> envelopes 3 and 4 and LFOs 3 and 4, kept below the main voice so the page leads with what you reach for most.</li>
 <li><strong>FX:</strong> Mod FX (type, rate, depth, feedback, offset), delay (amount, rate, feedback, tone, sync, ping-pong, analog) and reverb (model, amount, room size, damping, width, HPF and LPF; on <a href="#35-void-reverb">VOID</a> the room size reads as its time, and its feedback, warp, density, mod rate and mod depth join them).</li>
 <li><strong>DRIVE:</strong> EQ bass and treble with their frequencies, saturation type and drive, crush type, bitcrush and decimation.</li>
-<li><strong>SIDE:</strong> sidechain send, ducking, shape and the compressor's threshold, the arpeggiator's rate and gate, and the stutter: <a href="#36-stutter-modes">mode</a>, rate, mix, variation, direction and quantize.</li>
+<li><strong>SIDE:</strong> sidechain send, ducking and shape, the compressor (mode, amount, ratio, attack, release, blend and HPF, with <a href="#40-br-ott">BR-OTT</a>), the arpeggiator's rate and gate, and the stutter: <a href="#36-stutter-modes">mode</a>, rate, mix, variation, direction and quantize.</li>
 <li><strong>MASTER:</strong> the song's master clip type, drive and ceiling.</li>
 <li><strong>Only what applies:</strong> a setting the sound doesn't have is left out, and a block with nothing left goes too. A drum engine kit row shows no oscillators, FM modulators only show on FM, wavetable position only on a wavetable, pan spread only on a poly sound.</li>
 <li>This takes the place of the main settings knobs while it shows. In STOCK mode Glass shows those knobs instead.</li>
@@ -2786,6 +2788,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <details>
 <summary>Changelog</summary>
 <ul>
+<li><strong>v1.58:</strong> the compressor gets a block of its own on the SIDE page: MODE (<a href="#40-br-ott">BR-OTT</a>), amount, ratio, attack, release, blend and HPF. <em>Fixed:</em> the compressor's threshold knob did nothing in the bottom half of its turn.</li>
 <li><strong>v1.57.1:</strong> <em>Fixed:</em> using a shortcut button while the Deluge's sample browser was open could freeze the Deluge. Shortcuts now only act where SHIFT + a pad does on the Deluge itself. Arpeggiator menu taps missing on OLED: I couldn't reproduce this on v1.57. If it still happens, please open an issue with your firmware version and whether the Deluge's own screen moves when you tap.</li>
 <li><strong>v1.57:</strong> <em>Fixed:</em> on OLED Deluges, the menu named a page of grouped settings (ENV, LFO, ARP and the like) after the group, which has no name of its own. It goes by the page's title now, as the OLED does.</li>
 <li><strong>v1.56:</strong> renamed Glass. <em>Fixed:</em> knob shadows turned with the knob, so on a spinning control (the 303's) the shadow went round with it; they stay put now.</li>
@@ -3526,7 +3529,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li>Bribeluge keeps its USB AUDIO settings in a different place in the Deluge's memory from the community firmware's, so they don't carry over if you go back and forth.</li>
 <li>Kits are routed as a whole, not row by row.</li>
 <li><strong>Windows:</strong> since v1.56 MULTITRACK describes its channels the way Windows 11's built-in driver expects (eight out as 7.1, four in as quad); before, it could fail to load the device in that mode. The Windows side hasn't been confirmed on a Windows machine yet: reports welcome in <a href="https://github.com/thisisbribery/deluge-bribes-v1/issues" target="_blank" rel="noopener">Issues</a>.</li>
-<li>The full details, including sending a track out through an effect on the computer and back, are on the <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes-v1.57.1/website/src/content/docs/features/usb_audio.mdx" target="_blank" rel="noopener">USB audio page</a> in the source.</li>
+<li>The full details, including sending a track out through an effect on the computer and back, are on the <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes-v1.58/website/src/content/docs/features/usb_audio.mdx" target="_blank" rel="noopener">USB audio page</a> in the source.</li>
 </ul>
 <p>USB audio is the community firmware's, by m-m-adams, merged after v1.3.0 and in Bribeluge ahead of a community release. The multitrack mode is sticknobills' <a href="https://github.com/sticknobills/DelugeFirmware/releases/tag/USB-Multitrack-Audio" target="_blank" rel="noopener">USB Multitrack Audio 2.0</a>. See <a href="#design-and-credit">Design and credit</a>.</p>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
@@ -3579,6 +3582,37 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li>Not linked: parameter locks on held notes, kit affect all, MPE expression, and undo and redo (each clip gets its own state back from the undo).</li>
 <li>A knob turned over automation in the clip you're in only lasts to the next automation point, so it isn't passed on.</li>
 <li>Settings that aren't knobs, such as SYNTH MODE and oscillator types, were already the same in every clip of a track, LINK or not.</li>
+</ul>
+<p class="m-top"><a href="#top">Back to top &#8593;</a></p>
+<h2 id="40-br-ott"><a class="m-anchor" href="#40-br-ott" aria-hidden="true" tabindex="-1">#</a>40. BR-OTT</h2>
+<p>A compressor that smashes on purpose. BR-OTT is a second MODE for the Deluge's own compressor, so it's on every compressor the Deluge has: a synth, a kit row, a whole kit, an audio clip and the song. It splits the sound into three bands, crushes each one flat on the hits and drags everything quiet back up between them. The sound pumps hard, and tails, room and noise come right up. Nothing about it is subtle.</p>
+<h3 id="turning-it-on-9"><a class="m-anchor" href="#turning-it-on-9" aria-hidden="true" tabindex="-1">#</a>Turning it on</h3>
+<ul>
+<li>In the compressor's menu, set <strong>Mode</strong> (<strong>MODE</strong>) to <strong>BR-OTT</strong> (<strong>BOTT</strong>). <strong>Classic</strong> (<strong>CLAS</strong>) is the stock compressor.</li>
+<li>Turn <strong>Threshold</strong> up. In BR-OTT it's the amount: at 0 (the default) BR-OTT is off and the sound passes untouched, and all the way up is the full smash. Coming on from 0 fades in over a moment, so it doesn't click.</li>
+<li>On <a href="#27-bribeluge-glass">Glass</a> the compressor has a block of its own on the SIDE page.</li>
+</ul>
+<h3 id="the-controls"><a class="m-anchor" href="#the-controls" aria-hidden="true" tabindex="-1">#</a>The controls</h3>
+<ul>
+<li><strong>Threshold:</strong> the amount. Every band's squeeze, lift, makeup and drive grow with it.</li>
+<li><strong>Ratio:</strong> the upward lift, how hard the quiet parts between hits get dragged up. The menu shows it as <strong>1.00 UP</strong> in the middle (as tuned) and <strong>2.00 UP</strong> at the top. At 0 it only squeezes down.</li>
+<li><strong>Attack and Release:</strong> at their default positions BR-OTT runs its own fast times, tuned on a Deluge for a fast, aggressive pump: attack 3, 1 and 0.5 ms and release 25, 20 and 15 ms on the low, mid and high bands. Turning the knobs scales them: up for a slower, breathing pump, down for faster still.</li>
+<li><strong>Blend:</strong> wet and dry. It's mixed inside the bands, so the dry sound and the smashed one never comb against each other.</li>
+<li><strong>HPF:</strong> does nothing in BR-OTT.</li>
+</ul>
+<h3 id="how-it-works-1"><a class="m-anchor" href="#how-it-works-1" aria-hidden="true" tabindex="-1">#</a>How it works</h3>
+<ul>
+<li>The sound splits at 88 Hz and 2.5 kHz, with crossovers whose bands stay in phase, so they never cancel each other out.</li>
+<li>Each band is squeezed down at an infinite ratio over one threshold, and pulled up hard (up to 30 dB, 60 dB at the top of Ratio) under a higher one. Between the two, a louder input comes out quieter: that's the pump.</li>
+<li>A big makeup, then the track's volume, then up to 18 dB of drive into a soft clip at full scale, for grit.</li>
+<li>Very quiet signal (about 75 dB down) isn't lifted, so a sound that has stopped stays silent.</li>
+<li>Saved with songs and presets. Other firmware ignores it and plays the compressor as Classic.</li>
+</ul>
+<h3 id="good-to-know-26"><a class="m-anchor" href="#good-to-know-26" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
+<ul>
+<li>It changes the level a lot. Set the track's level by ear after turning it on.</li>
+<li>CPU: about 2.4% for each compressor in BR-OTT, measured on a Deluge with a synth sound, against 1.3% for Classic. Nothing at all while Threshold is at 0.</li>
+<li>The sound comes out one sample late (about 0.02 ms).</li>
 </ul>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="quick-reference"><a class="m-anchor" href="#quick-reference" aria-hidden="true" tabindex="-1">#</a>Quick reference</h2>
@@ -3915,6 +3949,10 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <td>LINK on or off for the track's clips (<strong>LINK</strong> / <strong>UNLK</strong>). On a kit: with AFFECT ENTIRE on, the whole kit; with it off, the selected row, <strong>LINK</strong> / <strong>EXCL</strong> on a linked kit, <strong>LINK</strong> / <strong>UNLK</strong> otherwise (LINK)</td>
 </tr>
 <tr>
+<td><strong>Compressor &gt; MODE</strong></td>
+<td><strong>CLAS</strong> the stock compressor, <strong>BOTT</strong> <a href="#40-br-ott">BR-OTT</a>: Threshold is the amount, Ratio the upward lift</td>
+</tr>
+<tr>
 <td><strong>REVERB &gt; MODEL &gt; VOID</strong></td>
 <td>The huge delay-reverb. Its room size becomes its time (VOID reverb)</td>
 </tr>
@@ -3941,6 +3979,9 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <h2 id="changelog"><a class="m-anchor" href="#changelog" aria-hidden="true" tabindex="-1">#</a>Changelog</h2>
 <p>Newest first: what changed in each release, why, and what it taught me.</p>
 <ul>
+<li>
+<p><strong>v1.58: BR-OTT.</strong> A second compressor mode that smashes on purpose (<a href="#40-br-ott">BR-OTT</a>): three bands, each crushed at an infinite ratio on the hits and dragged hard back up between them, with a big makeup and a drive into a soft clip. On every compressor, from a kit row to the song. Threshold is the amount (0 off), Ratio the upward lift, Attack and Release scale its fast times. <a href="#27-bribeluge-glass">Glass</a> gets a compressor block, and its threshold knob now works across its whole turn. <em>Why:</em> the Deluge's compressor is clean and polite, and I wanted one that destroys things. <em>What it taught me:</em> the first version sounded weak, because I'd tuned it for sound at full scale, and sounds reach the compressor before their volume, often 10 dB or more hotter. So all it did was turn everything down. The second time I tuned it by ear on the Deluge, live, while the beat played, until it smashed.</p>
+</li>
 <li>
 <p><strong>v1.57.1: A Glass freeze fixed.</strong> Using one of <a href="#27-bribeluge-glass">Glass</a>'s shortcut buttons while the Deluge's sample browser was open could freeze the Deluge when you left the browser. Glass's shortcuts now only act where SHIFT + a pad does on the Deluge itself: clip views, the keyboard, performance view, the waveform editor and the sound editor. Elsewhere they do nothing, as the pads do. <em>Why:</em> it turned up while chasing a report that arpeggiator menu taps miss on OLED Deluges. That one I couldn't reproduce: every menu of grouped settings, the arp included, took every tap on v1.57, on synths, kit rows, whole kits and MIDI clips. If it still happens for you, please open an issue with your firmware version and whether the Deluge's own screen moves when you tap. <em>Learned:</em> on the Deluge, SHIFT + a pad in the sample browser does nothing, but Glass sent its shortcuts straight to the sound editor wherever you were. Over the browser that opened the sound editor on top and changed the sound the browser was about to load into, so leaving the browser reached for the wrong one. The crash pads, decoded against the build, pointed straight at the browser's file load.</p>
 </li>
@@ -4197,6 +4238,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li><strong>Delay feedback and tone</strong> are small changes to the Deluge's own delay: each echo is scaled twice, once for what you hear and once for what goes back into the delay, and passes through a one-pole DJ filter on its way out of the delay line.</li>
 <li><strong>The Cycles presets</strong> are my own Model:Cycles kits, made on my own machine and converted for the Cyc engines.</li>
 <li><strong>The LXR presets</strong> are sixteen kits by <strong>Hrtl</strong>, released free by Erica Synths for the LXR-02 (<a href="https://www.ericasynths.lv/news/fresh-kits-and-patterns-lxr-02-hrtl/" target="_blank" rel="noopener">Fresh kits and patterns for the LXR-02 from Hrtl!</a>, <a href="https://soundcloud.com/hrtl" target="_blank" rel="noopener">Hrtl on SoundCloud</a>), ten kits by <strong>EntropiaLabs</strong> from <a href="https://github.com/mcamaradev/ELABS-RLX-02-LXR02-CLONE-VST" target="_blank" rel="noopener">ELABS RLX</a> (GPL-3.0), both converted for the drum synth, and sixteen kits made for this build. Credit for those sounds goes to Hrtl and EntropiaLabs.</li>
+<li><strong>BR-OTT</strong> is an original design for this build, after the classic over-the-top three band smash that squeezes down and lifts up at once: written fresh, and tuned by ear on a Deluge.</li>
 <li><strong>BRIBELUGE GLASS</strong> is an original design for this build: a web page on Web MIDI, and SysEx messages the firmware sends next to the community firmware's display mirror.</li>
 <li><strong>The drum synth's</strong> layout, controls and Deluge integration were designed for this build. Its kick / tom, snare and cymbal / hat voices are a modified version of the drum voices in the open source LXR-02 firmware by Erica Synths (GPL-3.0). DXIA and DIIA were written from scratch, from the manuals and published descriptions of Noise Engineering's BIA and IIA modules, first for the Elektron Model:Cycles and then ported to the Deluge. The Cyc engines are original code, modelled on how the Model:Cycles and Syntakt machines respond, measured knob by knob; no Elektron code or data is used.</li>
 <li><strong>TRIBE</strong> is original code for this build. Both ends of every voice were fitted, by rendering and measuring, to free recordings of a real TR-808 (Michael Fischer, 1994) and TR-909 (Rob Roy, 1995); the recordings were only measured and nothing of them is included. It was checked against open source models of both machines (9W9, Drum9, iO-808, Niner), with no code from them, and its extras follow the published descriptions of Hexinverter's Mutant BD9, Mutant Bassdrum and Mutant Snare.</li>
