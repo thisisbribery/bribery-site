@@ -1788,7 +1788,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v45 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v46 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -1824,7 +1824,7 @@ var FAMILY_NAME = {
 };
 var OUTPUT_TYPES = ["SYNTH", "KIT", "MIDI", "CV", "AUDIO"];
 var SYNTH_MODES = ["Subtractive", "Fm", "Ringmod", "303"];
-var OSC_TYPES = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW", "WAVETABLE", "SAMPLE", "DX7",
+var OSC_TYPES = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW", "WAVETABLE", "BRIBERSAW", "SAMPLE", "DX7",
   "DRUM SYNTH", "INPUT L", "INPUT R", "INPUT STEREO"];
 var RINGS_MODELS = ["modal", "sympathetic", "string", "FM", "chord"];
 
@@ -3777,6 +3777,36 @@ ART.broog = function () {
   s += R(122, 42, 7, 10, "#f08a3c", 1) + R(132, 42, 7, 10, "#f08a3c", 1);
   return s + R(12, 58, 136, 1, "#3a332b") + keys(14, 61, 132, 22, 17, "#f1efe9", "#1b1c20");
 };
+// BRIBERSAW in the picker (SHIFT + SYNTH): its rave flyer panel, small. Black purple, a chrome saw blade edge, the
+// skewed chrome name, a stack of neon saws and the pink stamp
+OPTION_ART.bribersaw = "bribersaw"; OPTION_ART.brib = "bribersaw"; OPTION_ART.bsaw = "bribersaw";
+ART.bribersaw = function () {
+  var s = '<defs><linearGradient id="bsCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0f3a"/>' +
+    '<stop offset="1" stop-color="#0b0610"/></linearGradient><linearGradient id="bsChrome" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9fe9ff"/><stop offset=".55" stop-color="#3b3f66"/>' +
+    '<stop offset="1" stop-color="#e6d6ff"/></linearGradient></defs>' +
+    R(4, 12, 152, 78, "url(#bsCard)", 6, ' stroke="#ff1fd6" stroke-width="1.2"');
+  var blade = "M8 18";
+  for (var x = 8; x < 152; x += 8) blade += " L" + (x + 4) + " 12 L" + (x + 8) + " 18";
+  s += '<path d="' + blade + '" fill="none" stroke="#d8dbe6" stroke-width="1.4" stroke-linejoin="miter"/>';
+  s += svgText(14, 38, 17, "url(#bsChrome)", "BRIBERSAW", ' font-weight="900" font-style="italic" letter-spacing=".5"' +
+    ' transform="skewX(-8)" stroke="#ff1fd6" stroke-width=".5"');
+  var offs = [-1, 0.966, -0.471, 0.441, 0];
+  for (var j = 0; j < offs.length; j++) {
+    var o = offs[j], d = "";
+    for (var px = 0; px <= 104; px += 2) {
+      var t = px / 104 * 3 * (1 + o * 0.08) + o * 0.3; t -= Math.floor(t);
+      d += (px ? "L" : "M") + (14 + px) + " " + (66 - (1 - 2 * t) * 14).toFixed(1);
+    }
+    var c = o === 0 ? "#19ffe0" : (j % 2 ? "#ff1fd6" : "#c77dff");
+    s += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (o === 0 ? 1.9 : 1.1) + '"' + (o === 0 ? "" : ' opacity=".8"') + "/>";
+  }
+  s += C(136, 64, 13, "#ff1fd6") + C(136, 64, 9.5, "none", ' stroke="#2a0f3a" stroke-width="1.2"') +
+    C(132, 61, 1.6, "#2a0f3a") + C(140, 61, 1.6, "#2a0f3a") +
+    '<path d="M130.5 66.5 Q136 71.5 141.5 66.5" fill="none" stroke="#2a0f3a" stroke-width="1.6" stroke-linecap="round"/>';
+  return s + R(4, 84, 152, 3, "#e6ff2a", 0, ' opacity=".85"');
+};
+
 // A value arc around a knob: f of the way from the bottom left, clockwise
 function arcPath(cx, cy, r, f) {
   var a0 = (-150 - 90) * Math.PI / 180, a1 = a0 + Math.max(0.02, f) * 300 * Math.PI / 180;
@@ -4064,7 +4094,7 @@ pDx.afterDraw = function () {
 pDx.voice = function (m) { pDx.voiceText = (m.name || "").trim() || "DX7"; pDx.afterDraw(); };
 
 /* The Deluge's own synth modes: aluminium, dark sections, one accent each */
-var DL_OSC = ["SINE", "TRI", "SQR", "ASQR", "SAW", "ASAW", "WAVE", "SMPL"];
+var DL_OSC = ["SINE", "TRI", "SQR", "ASQR", "SAW", "ASAW", "WAVE", "BSAW", "SMPL"];
 var DL_LFO = ["SINE", "TRI", "SQR", "SAW", "S&H", "RAND", "WRBL"];
 var DL_MODFX = ["OFF", "FLNG", "CHRS", "PHSR", "STCH", "WRBL", "DIMN", "GRAN", "BRNO", "SHFT"];
 var DL_LPF = ["12DB", "24DB", "DRIVE", "BROP", "BRUNO", "BROOG", "SVF-B", "SVF-N", "OFF"];
@@ -4421,7 +4451,7 @@ wirePanelTouch(pBs, pBs.kind);
 // MODE, 1 and 2 the oscillators' types); while it is open the page shows it as picture tiles, and a tap turns the
 // select knob to it (03 1A) and leaves the menu (03 19 127).
 var PANEL_IMG = "/assets/panels/";
-var SND_OSC = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW", "WAVETABLE", "SAMPLE", "DX7", "DRUM SYNTH",
+var SND_OSC = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW", "WAVETABLE", "BRIBERSAW", "SAMPLE", "DX7", "DRUM SYNTH",
   "INPUT L", "INPUT R", "INPUT ST"];
 var SND_LPF = ["12 dB", "24 dB", "DRIVE", "BROPHET", "BRUNO106", "BROOG", "SVF BAND", "SVF NOTCH", "OFF"];
 var SND_HPF = ["SVF BAND", "SVF NOTCH", "LADDER", "OFF"];
@@ -4501,6 +4531,32 @@ function fxArt(kind, i) {
   return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + "</svg>";
 }
 // The oscillator types as their waves
+// BRIBERSAW's osc tile: its saws fanned out (cyan centre, pink and purple sides) over the panel's dark purple
+function bsawOscArt() {
+  var s = '<rect x="2" y="6" width="156" height="88" rx="6" fill="#140a1c" stroke="#3a1d4a"/><path d="M8 50 H152" stroke="#2a1636"/>';
+  var offs = [-1, 0.966, -0.471, 0.441, 0];
+  for (var j = 0; j < offs.length; j++) {
+    var o = offs[j], cyc = 2 * (1 + o * 0.09), d = "";
+    for (var x = 0; x <= 140; x += 2) {
+      var t = x / 140 * cyc + o * 0.3; t -= Math.floor(t);
+      d += (x ? "L" : "M") + (10 + x) + " " + (50 - (1 - 2 * t) * 30).toFixed(1);
+    }
+    var c = o === 0 ? "#19ffe0" : (j % 2 ? "#ff1fd6" : "#c77dff");
+    s += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (o === 0 ? 2.2 : 1.3) + '" stroke-linejoin="round"' + (o === 0 ? "" : ' opacity=".75"') + "/>";
+  }
+  return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + "</svg>";
+}
+// An osc type's tile by its name (OLED or 7-seg text), so tiles stay right whether or not the list has BRIBERSAW
+function oscArtFor(name, i, names) {
+  var n = String(name).toLowerCase().trim();
+  if (n.indexOf("brib") === 0 || n === "bsaw") return bsawOscArt();
+  var at = -1;
+  for (var q = 0; q < (names || []).length; q++) {
+    var m = String(names[q]).toLowerCase().trim();
+    if (m.indexOf("brib") === 0 || m === "bsaw") { at = q; break; }
+  }
+  return oscArt(at >= 0 && i > at ? i - 1 : i);
+}
 function oscArt(i) {
   var pts = [], k, t, y;
   function wave(fn) { for (k = 0; k <= 96; k++) { t = k / 96; pts.push([t, fn(t * 2 % 1, t)]); } }
@@ -4587,7 +4643,7 @@ function renderVpick() {
         var im = b.querySelector("img");
         if (im) im.onerror = function () { var s = document.createElement("span"); s.innerHTML = art(optionArt(name) || "subt"); im.replaceWith(s.firstChild); };
       } else if (v.kind === "osc") {
-        b.innerHTML = oscArt(idx) + '<span class="vn"></span>';
+        b.innerHTML = oscArtFor(name, idx, v.items) + '<span class="vn"></span>';
       } else {
         b.innerHTML = fxArt(v.kind, idx) + '<span class="vn"></span><span class="vf"></span>';
         b.querySelector(".vf").textContent = (FX_TYPES[v.kind].notes || [])[idx] || "";
