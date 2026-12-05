@@ -1372,6 +1372,67 @@ html[data-mode="classic"] main{padding-bottom:72px}
   #broogp .bsec{padding:5px 4px 3px}#broogp .bsec > .bt{font-size:11px}#broogp .bl{font-size:9.5px}#broogp .bv{font-size:8.5px}
   #broogp .bctl.rk{min-width:34px}#broogp .rk .well{width:24px;height:38px}#broogp .scl text{font-size:13px}}
 
+/* ---- BRIBERSAW: a rave flyer with a saw blade for a top edge ---- */
+#bsawp{position:relative;border:0;border-radius:4px;color:#f6eaff;margin-top:26px;padding:16px 16px 10px;overflow:visible;
+  --sec:rgba(10,0,22,.55);--secb:rgba(255,31,214,.45);--tbar:transparent;--ink2:#fff;--lab:#f3d9ff;--val:#19ffe0;
+  --acc1:#ff1fd6;--acc2:#19ffe0;--arc:#19ffe0;--arcoff:rgba(255,31,214,.18);--hot:#e6ff2a;--glow:rgba(25,255,224,.7);
+  --pointer:#e6ff2a;--knob:radial-gradient(circle at 38% 32%,#5b4a6e 0 8%,#241a33 30% 66%,#0b0612 70%);
+  background:
+    radial-gradient(circle,rgba(255,31,214,.16) 1px,transparent 1.6px) 0 0/7px 7px,
+    repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),
+    linear-gradient(135deg,rgba(25,255,224,.10),transparent 30%),
+    radial-gradient(90% 120% at 100% 0,#7a0a8a,transparent 60%),
+    radial-gradient(80% 90% at 0 100%,#3c0a6e,transparent 65%),
+    linear-gradient(160deg,#1a0326,#08010f 60%,#140022);
+  box-shadow:inset 0 0 0 1px rgba(255,31,214,.55),inset 0 0 60px rgba(255,31,214,.18),0 0 0 3px #0a0410,0 0 26px rgba(255,31,214,.35),
+    0 16px 34px rgba(0,0,0,.7)}
+/* The saw blade: chrome teeth along the top edge */
+#bsawp::before{content:"";position:absolute;left:0;right:0;top:-18px;height:19px;pointer-events:none;
+  background:linear-gradient(180deg,#ffffff,#c9cfd8 35%,#6f7682 70%,#e7ecf2);
+  -webkit-mask:linear-gradient(135deg,transparent 50%,#000 50%) 0 0/22px 19px repeat-x;
+  mask:linear-gradient(135deg,transparent 50%,#000 50%) 0 0/22px 19px repeat-x;filter:drop-shadow(0 -1px 0 #fff)}
+/* A laser floor under it all */
+#bsawp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;z-index:0;opacity:.35;
+  background:repeating-linear-gradient(90deg,rgba(25,255,224,.55) 0 1px,transparent 1px 48px),
+    repeating-linear-gradient(0deg,rgba(255,31,214,.6) 0 1px,transparent 1px 22px);
+  -webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);
+  transform:perspective(260px) rotateX(48deg);transform-origin:50% 100%}
+#bsawp > *{position:relative;z-index:1}
+#bsawp .shead{display:flex;align-items:center;gap:18px;margin:0 4px 10px;min-height:118px}
+#bsawp .sword{font:italic 900 64px/.82 var(--sans);letter-spacing:-.02em;transform:skewX(-14deg);white-space:nowrap;
+  background:linear-gradient(180deg,#ffffff 0,#d7dde6 38%,#5d6472 52%,#f2f5f9 70%,#9aa3b1);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(-3px 0 0 rgba(25,255,224,.85)) drop-shadow(3px 0 0 rgba(255,31,214,.9)) drop-shadow(0 6px 10px rgba(0,0,0,.8))}
+#bsawp .ssub{font:800 10px var(--mono);letter-spacing:.32em;text-transform:uppercase;color:#e6ff2a;margin-top:8px;
+  text-shadow:0 0 8px rgba(230,255,42,.6)}
+#bsawp .ssub b{color:#fff;background:#ff1fd6;padding:1px 6px;margin-right:8px;letter-spacing:.2em;text-shadow:none}
+#bsawp .sscope{flex:1 1 260px;min-width:220px;max-width:420px;height:112px;border-radius:6px;position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 50% 50%,#170828,#050109);box-shadow:inset 0 0 0 1px rgba(25,255,224,.45),inset 0 0 22px rgba(25,255,224,.18)}
+#bsawp .sscope svg{position:absolute;inset:0;width:100%;height:100%}
+#bsawp .sscope .slcd{position:absolute;left:8px;right:8px;bottom:5px;font:700 10px var(--mono);letter-spacing:.14em;color:#19ffe0;
+  text-shadow:0 0 6px rgba(25,255,224,.8);white-space:nowrap;overflow:hidden}
+#bsawp .sscope .sscan{animation:bsawScan 2.4s linear infinite}
+@keyframes bsawScan{from{transform:translateX(0)}to{transform:translateX(-100px)}}
+@media (prefers-reduced-motion:reduce){#bsawp .sscope .sscan{animation:none}}
+#bsawp .acid{position:absolute;right:10px;top:-30px;width:150px;height:158px;transform:rotate(-14deg);pointer-events:none;z-index:3;
+  filter:drop-shadow(0 0 10px rgba(255,31,214,.55))}
+#bsawp .shead{padding-right:132px}
+/* Sections: hazard striped heads, pink and cyan by turn */
+#bsawp .bsec{border-radius:2px;border:1px solid var(--secb);background:var(--sec);box-shadow:0 0 14px rgba(255,31,214,.12)}
+#bsawp .bsec > .bt{color:#0a0410;font-weight:900;letter-spacing:.26em;border:0;border-radius:0;margin:0 -4px 6px;
+  background:repeating-linear-gradient(-45deg,#ff1fd6 0 10px,#ff6be6 10px 20px);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+#bsawp .bsec.red > .bt{background:repeating-linear-gradient(-45deg,#19ffe0 0 10px,#8bfff0 10px 20px)}
+#bsawp .bsec.acidy > .bt{background:repeating-linear-gradient(-45deg,#e6ff2a 0 10px,#c3dc00 10px 20px);color:#0a0410}
+#bsawp .bsec.hyper{border-color:rgba(25,255,224,.6);box-shadow:0 0 18px rgba(25,255,224,.2),inset 0 0 18px rgba(255,31,214,.12)}
+#bsawp .bctl.big{--kw:76px;--ks:66px;--bh:88px}
+#bsawp .bctl.big .bk .dial i{height:14px;width:3px;margin-left:-1.5px}
+#bsawp .bl{color:#f3d9ff;text-shadow:0 0 4px rgba(255,31,214,.6)}
+#bsawp .bv{color:#19ffe0;text-shadow:0 0 5px rgba(25,255,224,.7)}
+#bsawp .bctl.drag .bv{color:#e6ff2a}
+#bsawp .bb i{background:#241a33;border-color:#ff1fd6}
+#bsawp .bb.on i{background:#e6ff2a;border-color:#fff;box-shadow:0 0 9px #e6ff2a}
+#bsawp .bhint{color:#c9a6dd}
+@media (max-width:1180px){#bsawp .sword{font-size:48px} #bsawp .bctl.big{--kw:66px;--ks:56px;--bh:76px} #bsawp .acid{width:122px;height:128px}}
+
 /* Narrower pages (the NAV rail): a touch smaller again so every table built panel keeps its rows */
 @media (max-width:1060px){.cpanel.dk{--kw:40px;--ks:35px}.cpanel.dk .bl,.cpanel.dk .bv{font-size:9.5px}.cpanel.dk .bctl.big{--kw:64px;--ks:54px;--bh:68px}
   .cpanel.dk .bb{width:33px;font-size:9px}.cpanel.dk .bsec > .bt{font-size:10px;letter-spacing:.16em}}
@@ -1681,6 +1742,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
       <div id="fmp" class="cpanel dk dl arc"></div>
       <div id="rmodp" class="cpanel dk dl arc"></div>
       <div id="broogp" class="cpanel dk"></div>
+      <div id="bsawp" class="cpanel dk arc"></div>
       <div id="gold" class="frame" style="display:none"><div class="label">Gold knobs</div><div class="goldgrid"></div></div>
       <div id="sound" class="cpanel dk snd"></div>
       <div id="special" class="frame" style="display:none"><div class="label"></div><div class="sbody"></div></div>
@@ -1726,7 +1788,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v44 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v45 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -2855,6 +2917,10 @@ function panelReadout(kind, p, P) {
   case "smix": k = Math.round(f * 50); return k === 0 ? "DRY" : k === 50 ? "WET" : k === 25 ? "BOTH" : String(k);
   case "rvrate": k = 0.01 * Math.pow(1000, Math.round(f * 50) / 50); return (k < 1 ? k.toFixed(2) : k.toFixed(1)) + "Hz";
   // The 303's Shikaka Piranha knobs, as the firmware maps them
+  // BRIBERSAW: DETUNE in semitones on the outer pair, SHAPE saw to square, SHIFT's sync ratio
+  case "bsdet": k = bsawDetune(f); return "±" + (k < 10 ? k.toFixed(2) : k.toFixed(1)) + "st";
+  case "bshape": k = Math.round(f * 50); return k === 0 ? "SAW" : k === 50 ? "SQR" : String(k);
+  case "bsshift": return p === 0 ? "OFF" : "x" + bsawShift(f).toFixed(2);
   case "tbacc": k = Math.pow(2, 6 * (f - 0.5)); return k < 1 ? "1/" + (1 / k).toFixed(k < 0.25 ? 0 : 1) : "x" + k.toFixed(k < 2 ? 2 : 1);
   case "tbatk": return p === 0 ? "OFF" : (0.3 * Math.pow(2, 6.6438562 * f)).toFixed(f < 0.5 ? 1 : 0) + "ms";
   case "tbtrk": k = 2 * f - 1; k = Math.round((k > 0 ? 150 : 100) * k); return (k > 0 ? "+" : "") + k + "%";
@@ -4275,6 +4341,80 @@ pBroog.voice = function (m) { pBroog.voiceText = (m.name || "").trim(); broogLcd
 DRUM_PANEL_LIST.push(pBroog);
 wirePanelTouch(pBroog, pBroog.kind);
 
+/* BRIBERSAW: the hypersaw synth, a rave flyer with a saw blade along the top */
+// DETUNE on the outer pair, in semitones, and SHIFT's sync ratio, as the firmware works them out (bribersaw.cpp)
+function bsawDetune(f) { return 2 * f * (0.3 + 0.7 * f * f) + 10 * Math.pow(f, 8); }
+function bsawShift(f) { return Math.pow(2, 3 * f); }
+var BSAW_OFFSETS = [0, -0.236, 0.214, -0.471, 0.441, -0.741, 0.709, -1, 0.966];
+var pBs = new DrumPanel({
+  root: $("bsawp"), kind: 17, n: 39,
+  head: '<div class="shead"><div><div class="sword">BRIBERSAW</div><div class="ssub"><b>HYPER</b>Nine saw stack synth</div></div>' +
+    '<div class="sscope"><svg viewBox="0 0 300 112" preserveAspectRatio="none"><g class="sscan"><g class="sgrid"></g><g class="swaves"></g></g></svg><div class="slcd"></div></div></div>',
+  hint: "DETUNE fans the saws out (unison to a wall), SHAPE squares them, SHIFT syncs every saw up to three octaves. DENSITY, WIDTH and SUB are the stack itself. The gold knobs on the last two mod buttons hold DETUNE, SHIFT and SHAPE.",
+  sections: [
+    { t: "Hyper 1", cls: "hyper", row: 1, c: [pK(0, "Detune", "bsdet", { big: true }), pK(1, "Shape", "bshape"), pK(2, "Shift", "bsshift"),
+      pS(3, "Density", ["1", "2", "3", "4", "5", "6", "7", "8", "9"]), pK(4, "Width", "std"), pK(5, "Sub", "std"), pB(6, "Sub wave", ["saw", "pulse"]),
+      pK(7, "Tune", "tune"), pK(8, "Level", "std")] },
+    { t: "Hyper 2", red: true, row: 1, c: [pT(9, "ON"), pK(10, "Detune", "bsdet"), pK(15, "Shape", "bshape"), pK(11, "Shift", "bsshift"),
+      pS(12, "Density", ["1", "2", "3", "4", "5", "6", "7", "8", "9"]), pK(13, "Tune", "tune"), pK(14, "Level", "std")] },
+    { t: "Filter", row: 2, c: [pK(16, "Cutoff", "std", { big: true }), pK(17, "Res", "std"), pK(18, "Drive", "std"), pK(19, "Env amt", "env"), pK(20, "HPF", "std")] },
+    { t: "Filter env", red: true, row: 2, c: [pK(25, "A", "std"), pK(26, "D", "std"), pK(27, "S", "std"), pK(28, "R", "std")] },
+    { t: "Amp", row: 2, c: [pK(21, "A", "std"), pK(22, "D", "std"), pK(23, "S", "std"), pK(24, "R", "std")] },
+    { t: "Motion", cls: "acidy", row: 3, c: [pK(29, "LFO 2", "std"), pK(30, "> Detune", "std")] },
+    { t: "FX", red: true, row: 3, c: [pS(31, "Mod FX", DL_MODFX), pK(32, "Depth", "std"), pK(33, "Delay", "std"), pK(34, "Time", "std"), pK(35, "Reverb", "std")] },
+    { t: "Master", row: 3, c: [pK(36, "Level", "std"), pK(37, "Glide", "std"), pB(38, "Voice", ["AUTO", "POLY", "MONO", "LEGA"])] }
+  ]
+});
+// The scope (scrolling one centre cycle, 100 units, at a time): each saw of the stack across four cycles of the centre one, fanned out by its detune (stretched
+// so a chorus still shows), pulled up for the left and down for the right by WIDTH, squared by SHAPE, synced by SHIFT;
+// the sub under them
+pBs.drawScope = function () {
+  var R = pBs.root, v = pBs.v; if (!R.querySelector(".swaves")) return;
+  var f = function (i) { return Math.max(0, v[i]) / PANEL_MAX; };
+  var det = bsawDetune(f(0)), shape = f(1), shiftF = f(2), dens = Math.min(9, Math.max(0, v[3]) + 1), width = f(4), sub = f(5), sq = v[6] > 0;
+  var ratio = bsawShift(shiftF), W = 400, H = 112, g = "";
+  var spread = Math.pow(Math.min(1, det / 1.5), 0.6);
+  var saw = function (t) { t -= Math.floor(t); return 1 - 2 * t; };
+  for (var k = dens - 1; k >= 0; k--) {
+    var off = BSAW_OFFSETS[k], cyc = 4 * (1 + off * 0.2 * spread), d = "";
+    var lane = (k === 0 ? 0 : ((k % 4 === 1 || k % 4 === 0) ? -1 : 1)) * width * 18;
+    for (var x = 0; x <= W; x += 2) {
+      var t = x / W * cyc + off * 0.37 * spread, y;
+      if (shiftF > 0.002) { var m = t - Math.floor(t); y = saw(m * ratio); y -= shape * saw(m * ratio + 0.5); }
+      else { y = saw(t) - shape * saw(t + 0.5); }
+      d += (x ? "L" : "M") + x + " " + (48 + lane - y * 22 / (1 + shape * 0.6)).toFixed(1);
+    }
+    var c = k === 0 ? "#19ffe0" : (k % 2 ? "#ff1fd6" : "#c77dff");
+    g += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (k === 0 ? 2 : 1.3) + '" opacity="' + (k === 0 ? 1 : (0.85 - k * 0.06)).toFixed(2) + '" style="filter:drop-shadow(0 0 3px ' + c + ')"/>';
+  }
+  if (sub > 0.01) {
+    var sd = "";
+    for (var sx = 0; sx <= W; sx += 2) { var st = sx / W * 2; st -= Math.floor(st); var sy = sq ? (st < 0.5 ? 1 : -1) : 1 - 2 * st;
+      sd += (sx ? "L" : "M") + sx + " " + (90 - sy * 8 * sub).toFixed(1); }
+    g += '<path d="' + sd + '" fill="none" stroke="#e6ff2a" stroke-width="1.6" opacity=".9" style="filter:drop-shadow(0 0 3px #e6ff2a)"/>';
+  }
+  R.querySelector(".swaves").innerHTML = g;
+  if (!R.querySelector(".sgrid").innerHTML) {
+    var gr = ""; for (var gx = 0; gx <= W; gx += 25) gr += '<path d="M' + gx + ' 0V' + H + '" stroke="rgba(25,255,224,.10)"/>';
+    for (var gy = 14; gy < H; gy += 24) gr += '<path d="M0 ' + gy + 'H' + W + '" stroke="rgba(255,31,214,.12)"/>';
+    R.querySelector(".sgrid").innerHTML = gr;
+  }
+  var lcd = R.querySelector(".slcd");
+  lcd.textContent = pBs.voiceName("BRIBERSAW").toUpperCase() + " · " + dens + " SAW" + (dens > 1 ? "S" : "") + " · ±" + det.toFixed(2) + "ST" +
+    (shiftF > 0.002 ? " · SYNC x" + ratio.toFixed(2) : "") + (sub > 0.01 ? " · SUB" : "");
+};
+pBs.afterDraw = function (id) {
+  if (!pBs.built) return;
+  if (!pBs.root.querySelector(".acid")) {
+    // The 303's stamp, with its own ids so both panels can be on the page at once
+    pBs.root.insertAdjacentHTML("beforeend", TB_ACID.replace(/tb(SprayText|Spray|HaloArc|Face)/g, "bs$1"));
+  }
+  if (id === undefined || id <= 6) pBs.drawScope();
+};
+pBs.voice = function () { pBs.drawScope(); };
+DRUM_PANEL_LIST.push(pBs);
+wirePanelTouch(pBs, pBs.kind);
+
 // ==== v34: every setting of the sound below the panels (SOUND 0x5B), the OSC PICKER and the effect type tiles ====
 // SOUND brings each setting of the synth or kit row being played (14-bit, a stepped one its choice) and which of them
 // this sound has. A move here goes back as 03 1B <id> <hi> <lo>. 03 1C <which> opens a setting on the Deluge (0 SYNTH
@@ -5528,8 +5668,8 @@ function parse(d) {
   if (kind === 0x54) return { kind: "diag", text: readName(d, 8).text };
   if (kind === 0x56) {
     // Which panel: 0 none, 1 BRUNO106, 2 BROPHET, 3 WAVE, 4 TRIBE, 5 CYC, 6 LXR, 7 GIN, 8 ULTRAKIK, 9 XIA, 10 BRIBERING,
-    // 11 303, 12 DX7, 13 SUBTRACTIVE, 14 FM, 15 RINGMOD, 16 BROOG
-    var bp = { kind: "panel", which: d[8], open: d[8] >= 1 && d[8] <= 16, v: [] };
+    // 11 303, 12 DX7, 13 SUBTRACTIVE, 14 FM, 15 RINGMOD, 16 BROOG, 17 BRIBERSAW
+    var bp = { kind: "panel", which: d[8], open: d[8] >= 1 && d[8] <= 17, v: [] };
     if (!bp.open) return bp;
     for (var bq = 0, bn = d[9]; bq < bn && 11 + bq * 2 < d.length; bq++) bp.v.push((d[10 + bq * 2] << 7) | d[11 + bq * 2]);
     var bj = 10 + bp.v.length * 2;
