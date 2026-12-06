@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual · BRIBELUGE v1.59 · BRIBERY</title>
+<title>Manual · BRIBELUGE v1.60 · BRIBERY</title>
 <meta name="description" content="The full Bribeluge manual: every feature of the Deluge Bribes firmware, with controls, install steps and quick reference.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="BRIBELUGE manual">
@@ -95,7 +95,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <body class="bx" data-bx-page="bribeluge" data-bx-foot>
 <div id="top"></div>
 <header class="m-hero">
-  <p class="bx-kicker">Bribeluge v1.59 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
+  <p class="bx-kicker">Bribeluge v1.60 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
   <h1 class="bx-mega bx-glitch" data-text="MANUAL" data-fit><span class="bx-fit">MANUAL</span></h1>
   <div class="bx-ctas">
     <a class="bx-btn bx-solid" href="#download" data-bx-download>Download</a>
@@ -173,7 +173,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Bribeluge is an unofficial modified firmware for the Synthstrom Deluge, rebased on the latest official community firmware release (CFW v1.3.0, Derbyshire) from <a href="https://delugecommunity.com/" target="_blank" rel="noopener">delugecommunity.com</a>, with thanks to <a href="https://github.com/SynthstromAudible/DelugeFirmware/graphs/contributors" target="_blank" rel="noopener">everyone who has contributed to it</a>.</p>
 <p>I build Bribeluge for those who want more wonk, more destruction options, more speed, and a "studio in a box" mentality. I could not have done any of this without the incredible work of the original Deluge creators, Rohan Hill and <a href="https://synthstrom.com/" target="_blank" rel="noopener">Synthstrom Audible</a>, and the tireless work of the community firmware team ever since the Deluge was open sourced.</p>
 <p><strong>Built on the community firmware:</strong> Bribeluge is a set of additions. The firmware underneath is the work of Rohan Hill and Synthstrom Audible, who made the Deluge and open sourced its firmware, and of the volunteers who have built the <a href="https://delugecommunity.com/" target="_blank" rel="noopener">Deluge Community Firmware</a> since. Anything Bribeluge does that isn't in the numbered list below is theirs, not mine: see the community firmware's own <a href="https://github.com/SynthstromAudible/DelugeFirmware/blob/v1.3.0/docs/community_features.md" target="_blank" rel="noopener">feature list</a>. More in <a href="#design-and-credit">Design and credit</a>.</p>
-<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.59" target="_blank" rel="noopener"><code>bribes-v1.59</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.59" target="_blank" rel="noopener">v1.59 release</a>. See <a href="#source-code">Source code</a>.</p>
+<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.60" target="_blank" rel="noopener"><code>bribes-v1.60</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.60" target="_blank" rel="noopener">v1.60 release</a>. See <a href="#source-code">Source code</a>.</p>
 <p>What Bribeluge adds:</p>
 <ol>
 <li><strong><a href="#1-stumble-swing">Stumble swing</a>:</strong> Four extra swing styles (HOPP, DEEP, SQEZ, FOLD), seven levels each, on SHIFT + TEMPO. New songs start on Stumble SQEZ.</li>
@@ -186,7 +186,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><strong><a href="#8-sample-start-offset">Sample start offset</a>:</strong> Move where a sample starts, per step: draw it, lock it, modulate it.</li>
 <li><strong><a href="#9-303-synth">303 synth</a>:</strong> A TB-303 voice from Open303 with accent and slide from the mono sequencer, three filters (303, LP18, DIRT), an overdrive after them, and Shikaka Piranha: nine more controls after the classic 303 mods, from accent decay and filter FM to a self-oscillating filter. Oversampling 2x or 1x for less CPU.</li>
 <li><strong><a href="#10-delay-feedback-and-tone">Delay feedback and tone</a>:</strong> Delay amount and feedback on separate controls, plus a DJ filter in the loop, one SHIFT layer down.</li>
-<li><strong><a href="#11-affect-all">Affect all</a>:</strong> SHIFT + AFFECT ENTIRE snapshots any kit: every knob moves all its sound rows (drum synths, samples and synths), and it snaps back on the next bar.</li>
+<li><strong><a href="#11-affect-all">Affect all</a>:</strong> SHIFT + AFFECT ENTIRE takes a snapshot you can wreck and then drop back in time. In any clip (kit, synth, MIDI, CV, audio) it covers that track, and a kit's knobs move all its sound rows at once. In song view it covers the whole song, and every knob moves that control on every track together.</li>
 <li><strong><a href="#12-pad-guides">Pad Guides</a>:</strong> SHIFT makes a drum synth's setting pads pulse pink (purple on BRINGS, BROPHET, BRUNO106, BROOG, BRIBERSAW and the 303, whose Shikaka Piranha pads and BRIBERSAW's stack settings pulse Bribery pink), with the Shortcut Overlay on or off, gold knob buttons flash theirs, shortcut pads blink their gold knob's button, and a held shortcut pad scrolls its name on the 7-segment display.</li>
 <li><strong><a href="#13-synth-browser">Synth browser</a>:</strong> SHIFT + SYNTH: pick a type (SUBT, FM, WAVE, RING, BRINGS, DX7, BROPHET, BRUNO106, 303, BROOG, BRIBERSAW, INIT), then a category, then play through the presets. The audition pads play each type's init synth (or your own patch) the whole way. 99 wavetable, 288 DX7, 37 BRINGS, 536 BROPHET, 212 BRUNO106, 22 BROOG and 32 BRIBERSAW presets included.</li>
 <li><strong><a href="#14-instrument-picker">Instrument Picker</a>:</strong> The kit and synth type every new track starts as, on its top preset.</li>
@@ -224,8 +224,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Names in <strong>bold capitals</strong> in brackets are what the 7-segment display shows.</p>
 <h2 id="download"><a class="m-anchor" href="#download" aria-hidden="true" tabindex="-1">#</a>Download</h2>
 <p><strong>Everything in one zip:</strong> the firmware, every preset below and the steps for putting them on the SD card download together from <a href="/bribeluge/#download">thisisbribery.com/bribeluge</a>. The files here are the same ones, piece by piece.</p>
-<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.59.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.59.bin</code></a></p>
-<p>SHA-256: <code>bba7981edcaafca9bf84d04aac01dfec9aa5ad49a19d287d3ca132f7a0cbeb86</code></p>
+<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.60.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.60.bin</code></a></p>
+<p>SHA-256: <code>fa2b23b9df9795add1a3a79ddd8c57093bb0abe27b1c68c07bcd2824ce099bc2</code></p>
 <p>Presets (optional), copied to the same place on the SD card:</p>
 <ul>
 <li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/CYCLES" target="_blank" rel="noopener"><code>presets/KITS/CYCLES</code></a> and <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/LXR" target="_blank" rel="noopener"><code>presets/KITS/LXR</code></a> to <code>KITS/CYCLES</code> and <code>KITS/LXR</code> (42 LXR kits). The GIN and TRIBE kits are built into the firmware.</li>
@@ -253,7 +253,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="install"><a class="m-anchor" href="#install" aria-hidden="true" tabindex="-1">#</a>Install</h2>
 <ol>
-<li>Copy <code>deluge-bribes-v1.59.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
+<li>Copy <code>deluge-bribes-v1.60.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
 <li>Turn the Deluge off.</li>
 <li>Hold <strong>SHIFT</strong> and switch the Deluge on. Let go once it starts loading the new firmware.</li>
 </ol>
@@ -1605,26 +1605,62 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 </details>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="11-affect-all"><a class="m-anchor" href="#11-affect-all" aria-hidden="true" tabindex="-1">#</a>11. Affect all</h2>
-<p>A performance snapshot for any kit: push every row around at once, then drop back to where you started on the next bar.</p>
-<h3 id="using-it-5"><a class="m-anchor" href="#using-it-5" aria-hidden="true" tabindex="-1">#</a>Using it</h3>
+<p>A performance snapshot: push the sound around, then drop back to where you started, in time. In a clip it covers that track. In song view it covers the whole song, and every knob moves all the tracks at once.</p>
+<p><strong>SHIFT + AFFECT ENTIRE</strong> takes the snapshot and <strong>AFFECT ENTIRE</strong> flashes. <strong>SHIFT + AFFECT ENTIRE</strong> again puts everything back.</p>
+<h3 id="in-a-synth-midi-cv-or-audio-clip"><a class="m-anchor" href="#in-a-synth-midi-cv-or-audio-clip" aria-hidden="true" tabindex="-1">#</a>In a synth, MIDI, CV or audio clip</h3>
 <ol>
-<li>In the kit's clip, press <strong>SHIFT + AFFECT ENTIRE</strong>. The kit is snapshotted and <strong>AFFECT ENTIRE</strong> flashes (<strong>ALL</strong>). You start in <strong>All voices</strong>.</li>
+<li>In the clip, press <strong>SHIFT + AFFECT ENTIRE</strong>. <strong>AFFECT ENTIRE</strong> flashes (<strong>SNAP</strong>).</li>
+<li>Wreck it. Gold knobs, settings on the shortcut pads, <a href="#27-bribeluge-glass">Glass</a>, learned MIDI knobs: everything you change on that clip is remembered.</li>
+<li>Press <strong>SHIFT + AFFECT ENTIRE</strong> again. <strong>AFFECT ENTIRE</strong> flashes twice as fast (<strong>BACK</strong>) and it all goes back in time (see <a href="#going-back">Going back</a>). When stopped, it goes back straight away (<strong>DONE</strong>).</li>
+</ol>
+<h3 id="in-a-kit-clip"><a class="m-anchor" href="#in-a-kit-clip" aria-hidden="true" tabindex="-1">#</a>In a kit clip</h3>
+<ol>
+<li>In the kit's clip, press <strong>SHIFT + AFFECT ENTIRE</strong>. <strong>AFFECT ENTIRE</strong> flashes (<strong>ALL</strong>). You start in <strong>All voices</strong>.</li>
 <li><strong>All voices:</strong> turn any gold knob, or press <strong>SHIFT</strong> + a shortcut pad and turn <strong>SELECT</strong>, and every sound row moves by the same amount, each from where it was. Turn Sweep and every drum's sweep goes up; turn CUSTOM 1 and the whole kit retunes, staying in tune with itself.</li>
 <li><strong>Kit FX:</strong> press <strong>AFFECT ENTIRE</strong> on its own to swap to the kit's FX (<strong>FX</strong>), as AFFECT ENTIRE normally does, and again to go back to <strong>All voices</strong>. Swap as often as you like: the snapshot holds both.</li>
-<li>Press <strong>SHIFT + AFFECT ENTIRE</strong> again. <strong>AFFECT ENTIRE</strong> flashes twice as fast (<strong>BACK</strong>), and on the next bar every drum and the kit's FX go back to the snapshot, before that bar's first hits. When stopped, it goes back straight away (<strong>DONE</strong>).</li>
+<li>Press <strong>SHIFT + AFFECT ENTIRE</strong> again (<strong>BACK</strong>), and every drum and the kit's FX go back.</li>
 </ol>
+<h3 id="the-whole-song"><a class="m-anchor" href="#the-whole-song" aria-hidden="true" tabindex="-1">#</a>The whole song</h3>
+<ol>
+<li>In song view or the arranger, press <strong>SHIFT + AFFECT ENTIRE</strong>. <strong>AFFECT ENTIRE</strong> flashes (<strong>SONG</strong>).</li>
+<li>Turn a gold knob and that control moves on <strong>every track at once</strong>, by the same amount, each from where it was. The display shows how far you've turned (<strong>12</strong>, <strong>-5</strong>).
+<ul>
+<li>A synth moves its own setting for that knob: its own filter for the filter knobs, its own delay for the delay knobs, and so on.</li>
+<li>A kit and an audio track move their own FX.</li>
+<li>A MIDI track moves whatever CC sits on that same knob in its clip.</li>
+<li>A CV track moves with <a href="#17-cv2-lock">CV2 lock</a> on.</li>
+<li>The song's own master FX stay where they are.</li>
+</ul>
+</li>
+<li>Go into any clip and change things there too. Those changes are part of the same snapshot.</li>
+<li>Press <strong>SHIFT + AFFECT ENTIRE</strong> again, in song view or in any clip, and the whole song goes back.</li>
+</ol>
+<p>Each track moves on the clip it is playing, or last played. Song view's <strong>AFFECT ENTIRE</strong> is turned on for the snapshot if it was off, as its knobs do nothing without it, and put back after.</p>
+<h3 id="going-back"><a class="m-anchor" href="#going-back" aria-hidden="true" tabindex="-1">#</a>Going back</h3>
+<p>Everything goes back where a launch would land, before that moment's first notes:</p>
+<ul>
+<li><strong>A clip's snapshot:</strong> where launching that clip would start it.</li>
+<li><strong>A song's snapshot:</strong> at the end of the longest playing clip.</li>
+<li><strong>In the arranger, or with no clip playing:</strong> on the next bar.</li>
+<li><strong>Stopped:</strong> straight away (<strong>DONE</strong>).</li>
+</ul>
 <h3 id="good-to-know-6"><a class="m-anchor" href="#good-to-know-6" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
 <ul>
-<li>Every sound row moves: drum synths, samples and synths. A drum engine's own controls (a decay, a sweep) move on the other drum synth rows only, each on its own engine's control for that knob or pad; settings every sound has, like the filters and envelopes, move on every row. MIDI and gate rows are left alone.</li>
-<li>A drum pushed to the end of a setting keeps its place against the others when you turn back.</li>
-<li>Nothing you do in affect all is recorded as automation, so the snapshot always puts the kit back exactly. Holding notes and turning a knob still parameter locks that row, as normal.</li>
-<li>Choices (waves, modes, filter type), patch cable amounts and transpose stay on the one row.</li>
-<li>The snapshot is held in memory only. It isn't saved with the song, and loading another song drops it.</li>
-<li>On a kit with no sound rows (only MIDI or gate rows), <strong>SHIFT + AFFECT ENTIRE</strong> shows <strong>CANT</strong>.</li>
+<li><strong>One snapshot at a time.</strong> <strong>SHIFT + AFFECT ENTIRE</strong> in song view while a clip's snapshot is on widens it to the whole song: nothing goes back yet, and it all goes back together. Taking a snapshot in another clip puts the first one back straight away.</li>
+<li>It costs nothing until you use it. Nothing is copied when the snapshot is taken: a setting is remembered the first time something changes it.</li>
+<li>Nothing you do with the gold knobs in a snapshot is recorded as automation, so it always goes back exactly. Holding notes and turning a knob still parameter locks, as normal, and those locks stay.</li>
+<li>A track or drum pushed to the end of a setting keeps its place against the others when you turn back.</li>
+<li><strong>In a kit,</strong> every sound row moves: drum synths, samples and synths. A drum engine's own controls (a decay, a sweep) move on the other drum synth rows only, each on its own engine's control for that knob or pad; settings every sound has, like the filters and envelopes, move on every row. MIDI and gate rows are left alone. Patch cable amounts stay on the one row. A kit with no sound rows gets a snapshot of its FX.</li>
+<li><strong>MIDI and CV tracks</strong> go back by sending the old values again, for the controls you touched only.</li>
+<li>Choices (waves, modes, filter type) and transpose are not part of the snapshot.</li>
+<li>In song view, the knobs with no song setting behind them (attack and release) do nothing, as before.</li>
+<li>Saving while a snapshot is on saves the song as it was before it. The snapshot itself is held in memory only, and loading another song drops it.</li>
+<li>Deleting a track or clip while a snapshot is on is fine: the rest still goes back.</li>
 </ul>
 <details>
 <summary>Changelog</summary>
 <ul>
+<li><strong>v1.60:</strong> every clip type, and the whole song from song view. Goes back at the launch point (a kit's used to go back on the next bar). Saving during a snapshot saves the values from before it.</li>
 <li><strong>v1.32:</strong> works on any kit, samples and synth rows included.</li>
 <li><strong>v1.15:</strong> affect all, on LXR, Cycles and GIN kits.</li>
 </ul>
@@ -1773,7 +1809,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 </tbody>
 </table></div></markdown-accessiblity-table>
 <p>Every type's folder holds four categories, in this order: <strong>LEAD</strong>, <strong>BASS</strong>, <strong>PAD</strong> and <strong>MISC</strong>. DX7 has six: <strong>LEAD</strong>, <strong>BASS</strong>, <strong>PAD</strong>, <strong>KEYS</strong>, <strong>BELL</strong> and <strong>MISC</strong>. BRIBERSAW has six too: <strong>LEAD</strong>, <strong>PAD</strong>, <strong>STAB</strong>, <strong>PLUK</strong>, <strong>BASS</strong> and <strong>MISC</strong>. BROPHET's follow Pro-53 instead: <strong>BNK1</strong> to <strong>BNK8</strong>, then <strong>BRIB</strong>.</p>
-<h3 id="using-it-6"><a class="m-anchor" href="#using-it-6" aria-hidden="true" tabindex="-1">#</a>Using it</h3>
+<h3 id="using-it-5"><a class="m-anchor" href="#using-it-5" aria-hidden="true" tabindex="-1">#</a>Using it</h3>
 <ol>
 <li>Press <strong>SHIFT + SYNTH</strong>. The <strong>Instrument</strong> (<strong>INST</strong>) list opens on the type the track plays. On a track with no synth yet (MIDI, CV or an empty kit), it opens on your default synth type (see <a href="#14-instrument-picker">Instrument Picker</a>), or SUBT.</li>
 <li><strong>SHIFT + SYNTH</strong> again, or turn <strong>SELECT</strong>, to move on. <strong>SELECT</strong> or <strong>SYNTH</strong> opens it.</li>
@@ -2785,7 +2821,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <p>TRIBE, CYC, LXR and GIN kit rows (and synths in those SYNTH MODEs) each get a panel of their own, and so do ULTRAKIK, XIA, BRIBERING, the 303, DX7 and the Deluge's own SUBTRACTIVE, FM and RINGMOD. Touching a control on any panel lights the mod button whose gold knobs turn it, and <strong>SHORTCUT</strong> opens its setting on the Deluge. See <a href="#33-engine-panels">Engine panels</a>.</p>
 <h3 id="usb-audio"><a class="m-anchor" href="#usb-audio" aria-hidden="true" tabindex="-1">#</a>USB audio</h3>
 <p>At the bottom of the track and song views: the USB audio mode, whether the computer is recording the Deluge or playing into it, a map of the eight channels with the tracks on each, and every track's SEND and MAIN to tap. See <a href="#37-usb-multitrack-audio">USB multitrack audio</a>.</p>
-<h3 id="using-it-7"><a class="m-anchor" href="#using-it-7" aria-hidden="true" tabindex="-1">#</a>Using it</h3>
+<h3 id="using-it-6"><a class="m-anchor" href="#using-it-6" aria-hidden="true" tabindex="-1">#</a>Using it</h3>
 <ol>
 <li>Connect the phone or tablet to the Deluge's USB port (with a USB-C or OTG cable).</li>
 <li>Open the page in Chrome and allow MIDI when asked. It finds the Deluge by itself.</li>
@@ -3544,13 +3580,13 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li>Bribeluge keeps its USB AUDIO settings in a different place in the Deluge's memory from the community firmware's, so they don't carry over if you go back and forth.</li>
 <li>Kits are routed as a whole, not row by row.</li>
 <li><strong>Windows:</strong> since v1.56 MULTITRACK describes its channels the way Windows 11's built-in driver expects (eight out as 7.1, four in as quad); before, it could fail to load the device in that mode. The Windows side hasn't been confirmed on a Windows machine yet: reports welcome in <a href="https://github.com/thisisbribery/deluge-bribes-v1/issues" target="_blank" rel="noopener">Issues</a>.</li>
-<li>The full details, including sending a track out through an effect on the computer and back, are on the <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes-v1.59/website/src/content/docs/features/usb_audio.mdx" target="_blank" rel="noopener">USB audio page</a> in the source.</li>
+<li>The full details, including sending a track out through an effect on the computer and back, are on the <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes-v1.60/website/src/content/docs/features/usb_audio.mdx" target="_blank" rel="noopener">USB audio page</a> in the source.</li>
 </ul>
 <p>USB audio is the community firmware's, by m-m-adams, merged after v1.3.0 and in Bribeluge ahead of a community release. The multitrack mode is sticknobills' <a href="https://github.com/sticknobills/DelugeFirmware/releases/tag/USB-Multitrack-Audio" target="_blank" rel="noopener">USB Multitrack Audio 2.0</a>. See <a href="#design-and-credit">Design and credit</a>.</p>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="38-boot-smiley"><a class="m-anchor" href="#38-boot-smiley" aria-hidden="true" tabindex="-1">#</a>38. Boot smiley</h2>
 <p>A pink acid smiley on the pads. When the Deluge starts, it fades up, holds, and blows apart in pink and purple debris, about a second and a half. As a screensaver, it comes back slow and dim while the Deluge sits stopped: the face forms, explodes, rests in pieces and drifts back together, over and over.</p>
-<h3 id="using-it-8"><a class="m-anchor" href="#using-it-8" aria-hidden="true" tabindex="-1">#</a>Using it</h3>
+<h3 id="using-it-7"><a class="m-anchor" href="#using-it-7" aria-hidden="true" tabindex="-1">#</a>Using it</h3>
 <ul>
 <li><strong>At boot:</strong> on from the start. To turn it off: <strong>SHIFT + press SELECT</strong> to open Settings, go to <strong>Community Features</strong> (<strong>FEAT</strong>) and set <strong>Boot smiley</strong> (<strong>BOOT</strong>) to <strong>OFF</strong>.</li>
 <li><strong>As a screensaver:</strong> <strong>SETTINGS &gt; DEFAULTS &gt; SCREENSAVER</strong> (<strong>SAVR</strong>). <strong>MODE</strong> picks what shows, <strong>TIMEOUT</strong> (<strong>TIME</strong>) how many minutes without a touch, 1 to 60 (5 to start).
@@ -3594,7 +3630,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 </ul>
 <h3 id="good-to-know-25"><a class="m-anchor" href="#good-to-know-25" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
 <ul>
-<li>Not linked: parameter locks on held notes, kit affect all, MPE expression, and undo and redo (each clip gets its own state back from the undo).</li>
+<li>Not linked: parameter locks on held notes, <a href="#11-affect-all">affect all</a> snapshots, MPE expression, and undo and redo (each clip gets its own state back from the undo).</li>
 <li>A knob turned over automation in the clip you're in only lasts to the next automation point, so it isn't passed on.</li>
 <li>Settings that aren't knobs, such as SYNTH MODE and oscillator types, were already the same in every clip of a track, LINK or not.</li>
 </ul>
@@ -3994,16 +4030,20 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <td>Delay tone. The pad blinks yellow; press again to go back to Rate (Delay feedback and tone)</td>
 </tr>
 <tr>
-<td><strong>SHIFT + AFFECT ENTIRE on a kit</strong></td>
-<td>Snapshot the kit and move every row at once. AFFECT ENTIRE flashes (Affect all)</td>
+<td><strong>SHIFT + AFFECT ENTIRE in a clip</strong></td>
+<td>Snapshot that track (<strong>SNAP</strong>). On a kit (<strong>ALL</strong>) every knob also moves all its sound rows at once. AFFECT ENTIRE flashes (Affect all)</td>
 </tr>
 <tr>
-<td><strong>AFFECT ENTIRE during the snapshot</strong></td>
+<td><strong>SHIFT + AFFECT ENTIRE in song view or the arranger</strong></td>
+<td>Snapshot the whole song (<strong>SONG</strong>): a gold knob moves that control on every track together (Affect all)</td>
+</tr>
+<tr>
+<td><strong>AFFECT ENTIRE during a kit's snapshot</strong></td>
 <td>Swap between All voices (ALL) and the kit's FX (FX), keeping the snapshot (Affect all)</td>
 </tr>
 <tr>
 <td><strong>SHIFT + AFFECT ENTIRE again</strong></td>
-<td>Put the snapshot back on the next bar. AFFECT ENTIRE flashes twice as fast until then (Affect all)</td>
+<td>Put the snapshot back where a launch would land, or straight away when stopped. AFFECT ENTIRE flashes twice as fast until then (Affect all)</td>
 </tr>
 <tr>
 <td><strong>Hold AFFECT ENTIRE + press CLIP</strong></td>
@@ -4048,6 +4088,9 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <h2 id="changelog"><a class="m-anchor" href="#changelog" aria-hidden="true" tabindex="-1">#</a>Changelog</h2>
 <p>Newest first: what changed in each release, why, and what it taught me.</p>
 <ul>
+<li>
+<p><strong>v1.60: Snapshots everywhere.</strong> <a href="#11-affect-all">Affect all</a> used to be a kit trick. Now <strong>SHIFT + AFFECT ENTIRE</strong> takes a snapshot in any clip (synth, MIDI, CV and audio as well as kits), and in song view it takes one of the whole song: turn a gold knob and that control moves on every track together, each from where it was, while the master stays put. <strong>SHIFT + AFFECT ENTIRE</strong> again and it all drops back where a launch would land. A clip's snapshot can be widened to the song, changes made inside clips during a song snapshot go back too, and saving in the middle of one saves the song as it was before. A kit's snapshot now goes back at the launch point, not the next bar. <em>Why:</em> the kit snapshot is the thing I reach for most when playing live: wreck it, then drop back on the one. It stopped at kits, and the best use of it is the whole song at once. <em>What it taught me:</em> "the same knob on every track" isn't one setting. A song view knob turns the song's master FX, a synth keeps its own version of that control somewhere else, and a MIDI track has whatever CC you put on that knob. So each kind of track is asked what that knob means to it. And the kit version only watched the gold knobs and the menu. To cover a song, the snapshot now listens at the one place every hand-made change passes through, so Glass and learned MIDI knobs are caught too.</p>
+</li>
 <li>
 <p><strong>v1.59: BRIBERSAW.</strong> A hypersaw oscillator, <a href="#41-bribersaw">BRIBERSAW</a>: up to nine detuned saws in one oscillator, with SHAPE to square them, SHIFT to sync the whole stack up to three octaves, WIDTH to spread it in stereo and a sub. A BRIBERSAW synth type with 32 presets, its extra settings on pads with Pad Guides, and a rave flyer panel on <a href="#27-bribeluge-glass">Glass</a>, which also gets it in the oscillator picker. <em>Why:</em> the Deluge has every classic wave but not the one trance and rave are built on, and stacking unison saws for it costs a voice per saw. I wanted the whole stack in one oscillator, for about the CPU of one. <em>What it taught me:</em> the first full build was twice as slow on the Deluge as the test that came before it, though it checked out on the Mac. The code was written to keep three saws at a time in the processor's registers, and on the Mac it did, but the firmware's compiler settings left those loops rolled up, so every saw went out to memory and back, every four samples. Telling the compiler to unroll them fixed most of it. The rest was setup: the Deluge renders a voice a few samples at a time, often under ten, and working out the saws' pitches and gains every time cost as much as the saws themselves. Now that work only happens when a knob moves. The lesson: look at what the compiler actually built, not what I meant it to build.</p>
 </li>
@@ -4293,7 +4336,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li><strong>BRIBERING MODE's</strong> resonators, exciters and models are ported from the open source firmware of <a href="https://github.com/pichenettes/eurorack" target="_blank" rel="noopener">Mutable Instruments Rings</a> by Emilie Gillet (MIT licence), with its copyright and licence notice kept in the source. The port runs one Rings voice per Deluge voice at 44.1 kHz, rewritten on NEON for the Deluge's CPU. Its Deluge integration, controls, Bow and Poly were designed for this build.</li>
 <li><strong>MIDI kits, CV2 lock, Elektron P-locks and the song view track types</strong> are original designs for this build. MKIT rows are the Deluge's own MIDI rows; Elektron P-locks keep locks to their steps using the Deluge's own automation. Elektron is named for the behaviour only; no Elektron code or data is used.</li>
 <li><strong>The sample start offset</strong> is ported from the open source <a href="https://github.com/owlet-labs/DelugeFirmware" target="_blank" rel="noopener">Owlet Deluge firmware</a> (GPL-3.0). This build adds saving the offset with songs and presets, the 7-segment menus, automation view support and the pulse width pad shortcut, and leaves out Owlet's other sampler features.</li>
-<li><strong>Affect all</strong> is an original design: a temporary snapshot of a kit that every drum moves through together, put back on the bar line.</li>
+<li><strong>Affect all</strong> is an original design: a temporary snapshot of a clip, a kit that every drum moves through together, or a whole song that every track moves through together, put back in time.</li>
 <li><strong>Pad Guides, the standard drum pad layout and the synth browser</strong> are original designs for this build. The browser reuses the Deluge's own preset browsing.</li>
 <li><strong>Feedback</strong> is an original design for this build, inside the Deluge's own filters.</li>
 <li><strong>BROPHET's</strong> oscillators, poly mod, mixer and filter are ported from <a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/Pro54" target="_blank" rel="noopener">Pro-54</a> by Cmajor Software (GPL-3.0), which opened up Native Instruments' Pro-53; its copyright and licence notice are kept in the source. The 512 programs come from the preset bank Pro-54 ships, converted for the Deluge. The Deluge integration, controls, drive and the 24 BRIB presets were made for this build.</li>
