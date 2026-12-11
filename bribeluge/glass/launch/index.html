@@ -1558,6 +1558,17 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 #sound .sdd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sound .sdd i{font-style:normal;color:#ff1fd6;font-size:10px}
 #sound .sdd:hover,#sound .sdd.tapped{border-color:#ff1fd6;box-shadow:0 0 10px rgba(255,31,214,.35)}
+/* v47: an oscillator's Type box on the engine panels a type opens (WAVE, BRIBERSAW), so the type can be changed back there */
+.cpanel .ddcol{width:auto;min-width:76px}
+.cpanel .otype{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:76px;max-width:150px;height:30px;margin-top:14px;padding:0 8px;
+  background:#1b1b1f;border:1px solid #3a3a40;border-radius:6px;color:#f2f0ea;font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.cpanel .otype span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpanel .otype i{font-style:normal;color:#ff1fd6;font-size:10px}
+.cpanel .otype:hover,.cpanel .otype.tapped{border-color:#ff1fd6;box-shadow:0 0 10px rgba(255,31,214,.35)}
+/* v47: an oscillator set to WAVETABLE with no table loaded plays nothing: say why */
+.wtwarn{margin:10px 0;padding:12px 14px;border:1px solid #ff9a3c;border-left-width:4px;border-radius:6px;background:rgba(255,154,60,.08);color:#f2f0ea;font-size:13.5px;line-height:1.45}
+.wtwarn b{color:#ff9a3c;font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.wtwarn a{color:#ff1fd6}
 .sddpop{position:absolute;z-index:60;display:flex;flex-direction:column;min-width:150px;max-height:60vh;overflow-y:auto;background:#0d0d0f;border:1px solid #ff1fd6;
   border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.6);padding:4px}
 .sddpop button{background:none;border:0;border-radius:5px;color:#f2f0ea;text-align:left;padding:9px 12px;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
@@ -1726,6 +1737,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
           <div id="rowname"></div>
         </div>
       </div>
+      <div id="wtwarn" class="wtwarn" role="status" style="display:none"></div>
       <div id="bruno" class="cpanel"></div>
       <div id="brophet" class="cpanel p8"></div>
       <div id="wavet" class="cpanel"></div>
@@ -1788,7 +1800,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v46 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v47 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -3000,6 +3012,23 @@ Panel.prototype.column = function (c, wide) {
   col.querySelector(".bl").textContent = c.n || "";
   return col;
 };
+// v47: an oscillator's Type box (c.osc 1 or 2). It opens the OSC PICKER through the Deluge's own setting, as the
+// SOUND list's Type box does (03 1C), so no panel needs its own type control in the firmware. Its text is the SOUND
+// list's value for that oscillator (drawOscBits).
+Panel.prototype.oscType = function (c) {
+  var col = this.column(c, true);
+  col.classList.add("ddcol");
+  var b = document.createElement("button"); b.type = "button"; b.className = "otype";
+  b.setAttribute("data-osc", c.osc); b.setAttribute("aria-label", "Oscillator " + c.osc + " type");
+  b.innerHTML = "<span>OSC " + c.osc + "</span><i>&#9662;</i>";
+  b.onclick = function (e) {
+    e.stopPropagation();
+    b.classList.add("tapped"); setTimeout(function () { b.classList.remove("tapped"); }, 400);
+    tx([0x03, 0x1C, c.osc]);
+  };
+  col.querySelector(".bw").appendChild(b);
+  return col;
+};
 Panel.prototype.slider = function (c) {
   var col = this.column(c), steps = c.k === "hpf" ? 3 : 0;
   var s = document.createElement("div"); s.className = "bs" + (steps ? " steps" : "");
@@ -3074,7 +3103,7 @@ Panel.prototype.build = function () {
     el.querySelector(".bt").textContent = sec.t.toUpperCase();
     var items = el.querySelector(".bitems");
     sec.c.forEach(function (c) {
-      items.appendChild(c.k === "sw" ? P.slide(c) : c.b ? P.buttons(c) : c.knob ? P.knob(c) : P.slider(c));
+      items.appendChild(c.osc ? P.oscType(c) : c.k === "sw" ? P.slide(c) : c.b ? P.buttons(c) : c.knob ? P.knob(c) : P.slider(c));
     });
     if (P.grow) el.style.flexGrow = sec.c.length;
     rowEls[(sec.row || 1) - 1].appendChild(el);
@@ -3219,9 +3248,9 @@ var wavet = new Panel({
     '</div><div class="wtside"></div></div>',
   hint: "Drag up and down on a table to move through it. The bright frame is the knob, the lines are the notes playing.",
   sections: [
-    { t: "Osc A", c: [{ id: 0, n: "Pos", k: "wpos", knob: KN }, { id: 1, n: "Env 2", k: "bip", knob: KN },
+    { t: "Osc A", c: [pOsc(1), { id: 0, n: "Pos", k: "wpos", knob: KN }, { id: 1, n: "Env 2", k: "bip", knob: KN },
       { id: 2, n: "LFO 1", k: "bip", knob: KN }, { id: 3, n: "Level", k: "std", knob: KN }, { id: 4, n: "Pitch", k: "semis", knob: KN }] },
-    { t: "Osc B", red: true, c: [{ id: 5, n: "Pos", k: "wpos", knob: KN }, { id: 6, n: "Env 2", k: "bip", knob: KN },
+    { t: "Osc B", red: true, c: [pOsc(2), { id: 5, n: "Pos", k: "wpos", knob: KN }, { id: 6, n: "Env 2", k: "bip", knob: KN },
       { id: 7, n: "LFO 1", k: "bip", knob: KN }, { id: 8, n: "Level", k: "std", knob: KN }, { id: 9, n: "Pitch", k: "semis", knob: KN }] },
     { t: "LFO 1", row: 2, c: [{ id: 10, n: "Rate", k: "std", knob: KN }] },
     { t: "Env 2", red: true, row: 2, c: [{ id: 11, n: "A", k: "std", knob: KN }, { id: 12, n: "D", k: "std", knob: KN },
@@ -3472,7 +3501,7 @@ DrumPanel.prototype.build = function () {
     if (sec.key) P.secEls[sec.key] = el.querySelector(".bt");
     var items = el.querySelector(".bitems");
     sec.c.forEach(function (c) {
-      items.appendChild(c.k === "sw" ? P.slide(c) : c.b ? P.buttons(c) : c.knob ? P.knob(c) : P.slider(c));
+      items.appendChild(c.osc ? P.oscType(c) : c.k === "sw" ? P.slide(c) : c.b ? P.buttons(c) : c.knob ? P.knob(c) : P.slider(c));
     });
     P.root.querySelector('[data-row="' + (sec.row || 1) + '"]').appendChild(el);
   });
@@ -3892,6 +3921,7 @@ panelReadout = function (kind, p, P) {
 function pK(id, n, k, o) { var c = { id: id, n: n, k: k || "ctl", knob: true }; for (var x in o || {}) c[x] = o[x]; return c; }
 function pS(id, n, names) { return pK(id, n, "ctl", { steps: names.length - 1, names: names }); }
 function pB(id, n, labels) { return { id: id, n: n, b: labels.map(function (l) { return WAVE_SVG[l] ? { w: l, a: l } : { l: l }; }), mode: "radio", vals: labels.map(function (_, i) { return i; }) }; }
+function pOsc(osc) { return { n: "Type", osc: osc }; }
 function pT(id, label) { return { n: "", b: [{ id: id, l: label }], mode: "toggle" }; }
 function pOut6(a) { return [pK(a, "Level", "std"), pK(a + 1, "Pan", "pan"), pK(a + 2, "LPF", "std"), pK(a + 3, "HPF", "std"), pK(a + 4, "Delay", "std"), pK(a + 5, "Reverb", "std")]; }
 
@@ -4382,10 +4412,10 @@ var pBs = new DrumPanel({
     '<div class="sscope"><svg viewBox="0 0 300 112" preserveAspectRatio="none"><g class="sscan"><g class="sgrid"></g><g class="swaves"></g></g></svg><div class="slcd"></div></div></div>',
   hint: "DETUNE fans the saws out (unison to a wall), SHAPE squares them, SHIFT syncs every saw up to three octaves. DENSITY, WIDTH and SUB are the stack itself. The gold knobs on the last two mod buttons hold DETUNE, SHIFT and SHAPE.",
   sections: [
-    { t: "Hyper 1", cls: "hyper", row: 1, c: [pK(0, "Detune", "bsdet", { big: true }), pK(1, "Shape", "bshape"), pK(2, "Shift", "bsshift"),
+    { t: "Hyper 1", cls: "hyper", row: 1, c: [pOsc(1), pK(0, "Detune", "bsdet", { big: true }), pK(1, "Shape", "bshape"), pK(2, "Shift", "bsshift"),
       pS(3, "Density", ["1", "2", "3", "4", "5", "6", "7", "8", "9"]), pK(4, "Width", "std"), pK(5, "Sub", "std"), pB(6, "Sub wave", ["saw", "pulse"]),
       pK(7, "Tune", "tune"), pK(8, "Level", "std")] },
-    { t: "Hyper 2", red: true, row: 1, c: [pT(9, "ON"), pK(10, "Detune", "bsdet"), pK(15, "Shape", "bshape"), pK(11, "Shift", "bsshift"),
+    { t: "Hyper 2", red: true, row: 1, c: [pT(9, "ON"), pOsc(2), pK(10, "Detune", "bsdet"), pK(15, "Shape", "bshape"), pK(11, "Shift", "bsshift"),
       pS(12, "Density", ["1", "2", "3", "4", "5", "6", "7", "8", "9"]), pK(13, "Tune", "tune"), pK(14, "Level", "std")] },
     { t: "Filter", row: 2, c: [pK(16, "Cutoff", "std", { big: true }), pK(17, "Res", "std"), pK(18, "Drive", "std"), pK(19, "Env amt", "env"), pK(20, "HPF", "std")] },
     { t: "Filter env", red: true, row: 2, c: [pK(25, "A", "std"), pK(26, "D", "std"), pK(27, "S", "std"), pK(28, "R", "std")] },
@@ -4858,7 +4888,33 @@ var soundP = new SoundPanel({
 });
 function showSound(m) {
   soundP.show(m.open ? m : null);
+  drawOscBits();
   navSoon();
+}
+// v47: the engine panels' Type boxes show each oscillator's type, from the SOUND list; and an oscillator on WAVETABLE
+// with no table loaded gets a notice. The firmware opens the WAVE panel only for a loaded table, so with WAVE shut a
+// WAVETABLE oscillator has none (a WAVE preset without the BVKER pack on the card, or a table file that's gone).
+var lastPanelWhich = 0;
+function drawOscBits() {
+  var on = soundP.open, t1 = on ? soundP.v[0] : -1, t2 = on ? soundP.v[6] : -1;
+  Array.prototype.forEach.call(document.querySelectorAll(".otype"), function (b) {
+    var osc = +b.getAttribute("data-osc"), t = osc === 1 ? t1 : t2;
+    b.querySelector("span").textContent = t >= 0 && SND_OSC[t] !== undefined ? SND_OSC[t] : "OSC " + osc;
+  });
+  var WT = SND_OSC.indexOf("WAVETABLE"), box = $("wtwarn");
+  var fm = on && soundP.mask[0] === false; // No oscillator types to speak of (FM, 303, DX7, the drum engines)
+  var empty = [];
+  if (on && !fm && lastPanelWhich !== 3) {
+    if (t1 === WT && soundP.mask[0] !== false) empty.push(1);
+    if (t2 === WT && soundP.mask[6] !== false) empty.push(2);
+  }
+  if (!empty.length) { box.style.display = "none"; return; }
+  var two = empty.length > 1;
+  box.innerHTML = "<b>No wavetable loaded</b> Osc " + empty.join(" and ") + (two ? " are" : " is") +
+    " set to WAVETABLE but " + (two ? "have no table, so they play" : "has no table, so it plays") + " nothing. The WAVE presets need the free BVKER wavetable pack in " +
+    "SAMPLES/WAVETABLES on the card (<a href=\"/bribeluge/#install\" target=\"_blank\" rel=\"noopener\">see Install</a>). " +
+    "Or load one on the Deluge, in the oscillator's File browser setting, or change " + (two ? "their" : "its") + " Type.";
+  box.style.display = "";
 }
 document.addEventListener("pointerdown", function (e) {
   var pop = document.querySelector(".sddpop");
@@ -4886,6 +4942,8 @@ function showPanel(m) {
   if (wavet.open) wtDraw();
   showDrumPanels(m);
   panelExtras();
+  lastPanelWhich = m.open ? m.which : 0;
+  drawOscBits();
   $("track").classList.toggle("panel-on", allPanels().some(function (P) { return P.open; }));
 }
 
