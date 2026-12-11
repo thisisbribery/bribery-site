@@ -1,9 +1,9 @@
 {
-  "version": "beta 4.8",
-  "file": "/kali/download/KaliSmash-phase4-test8.zip",
-  "name": "KaliSmash-phase4-test8.zip",
-  "bytes": 198672,
-  "sha256": "4433cc87f7993bff731ae106a4d77499b2f602fc32c3aa17d70aa88f4409e9e3",
-  "app": "KaliSmash-phase4-test8.bin",
-  "app_sha256": "aa9be6166f6411ff2bbac909b9710ed6d86885d8024a183da5cc9655228c6b37"
+  "version": "beta 4.10",
+  "file": "/kali/download/KaliSmash-phase4-test10.zip",
+  "name": "KaliSmash-phase4-test10.zip",
+  "bytes": 198944,
+  "sha256": "b53cb2a05b6c978d3a2b0192cf0629c8d225cb6fa83e86ae12ed2e065a3b1869",
+  "app": "KaliSmash-phase4-test10.bin",
+  "app_sha256": "2abec977808966fe6501b17fcebe6dbe14965272259b807ae4641ed71dc50a9f"
 }
