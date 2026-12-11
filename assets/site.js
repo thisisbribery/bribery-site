@@ -315,6 +315,7 @@
     openGate({ product: key, lede: "Free. Tell me who you are and which mods you're after. Your download starts straight after.",
       onDone: function () {
         if (direct) return startDownload(direct);
+        delete latests[key]; // a tab left open across a release must not hand out the old file
         getLatest(key).then(function (info) { startDownload(filesOf(info)[0]); }).catch(function () {});
       } });
   }

@@ -9,7 +9,9 @@ folder and the preset folders in presets/, and writes into bribeluge/download/:
   deluge-bribes-v<version>.bin  the firmware on its own, for updates
   latest.json                   what the gate reads: the zip first (it downloads after the form), then the .bin
 
-Older bins and zips there are removed. Run it on every release, and whenever the presets change, then push.
+The last KEEP versions' bins and zips stay, so a link from an open tab or a shared post still works; older
+ones are removed (vercel.json sends those to /bribeluge/download/replaced/). Run it on every release, and
+whenever the presets change, then push.
 The zip is built the same way each time, so a rerun with nothing changed leaves no diff.
 """
 import hashlib, json, os, pathlib, re, sys, time, zipfile
@@ -133,8 +135,13 @@ out = SITE / "bribeluge" / "download"
 out.mkdir(parents=True, exist_ok=True)
 folder = f"Bribeluge-v{version}"
 zname = f"{folder}.zip"
+KEEP = 3                                      # this version and the two before it
+def vkey(f):
+    m = re.search(r"v(\d+(?:\.\d+)+)", f.name)
+    return tuple(int(x) for x in m.group(1).split(".")) if m else ()
+kept = sorted({vkey(f) for f in out.glob("*-v*.*") if f.suffix in (".bin", ".zip")} | {vkey(src)}, reverse=True)[:KEEP]
 for old in list(out.glob("*.bin")) + list(out.glob("*.zip")):
-    if old.name not in (src.name, zname):
+    if vkey(old) not in kept:
         old.unlink()
 (out / src.name).write_bytes(data)
 

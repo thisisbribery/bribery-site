@@ -50,6 +50,14 @@
     {
       "source": "/bribeluge/companion/launch/:path*",
       "destination": "/bribeluge/glass/launch/:path*"
+    },
+    {
+      "source": "/bribeluge/download/:file(deluge-bribes-v[0-9.]+\\.bin)",
+      "destination": "/bribeluge/download/replaced/"
+    },
+    {
+      "source": "/bribeluge/download/:file(Bribeluge-v[0-9.]+\\.zip)",
+      "destination": "/bribeluge/download/replaced/"
     }
   ]
 }

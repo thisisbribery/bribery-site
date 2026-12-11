@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newer Bribeluge out · BRIBERY</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<script src="/assets/site.js"></script>
+</head>
+<!-- Old Bribeluge download links land here (vercel.json rewrites any deluge-bribes-v*.bin or Bribeluge-v*.zip that is
+     no longer in /bribeluge/download/). The address bar keeps the old link, so the version asked for is read from it. -->
+<body class="bx" data-bx-page="bribeluge" data-bx-foot>
+<main>
+  <section class="bx-hero">
+    <p class="bx-kicker">Bribeluge <span>/</span> Download</p>
+    <h1 class="bx-mega" data-fit><span class="bx-fit">NEWER VERSION OUT</span></h1>
+    <div class="bx-hero-grid">
+      <div>
+        <p class="bx-lede" id="rpLede">That download has been replaced by a newer Bribeluge.</p>
+        <p class="bx-prose" id="rpNote">The current version comes with the presets in one zip.</p>
+        <div class="bx-ctas">
+          <a class="bx-btn bx-solid" href="#" id="rpZip" data-bx-download="bribeluge">Download the latest</a>
+          <a class="bx-btn" href="#" id="rpBin" data-bx-download="bribeluge">.bin only</a>
+          <a class="bx-btn" href="/bribeluge/#install">Install guide</a>
+          <a class="bx-btn" href="https://github.com/thisisbribery/deluge-bribes-v1/releases" target="_blank" rel="noopener">All releases &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var m = location.pathname.match(/v(\d+(?:\.\d+)+)\.(bin|zip)$/i), asked = m ? m[1] : "";
+  if (m) document.getElementById("rpLede").textContent = "Bribeluge v" + asked + " has been replaced by a newer version.";
+  fetch("/bribeluge/download/latest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
+    document.getElementById("rpNote").textContent = "The current version is v" + j.version +
+      ". Older bins stay on the GitHub releases page if you need one.";
+    var z = document.getElementById("rpZip"), b = document.getElementById("rpBin");
+    z.textContent = "Download v" + j.version; z.href = j.zip.file; z.setAttribute("download", j.zip.name);
+    b.href = j.file; b.setAttribute("download", j.name);
+  }).catch(function () {
+    var z = document.getElementById("rpZip"); z.removeAttribute("data-bx-download"); z.href = "/bribeluge/"; z.textContent = "Go to Bribeluge";
+    document.getElementById("rpBin").style.display = "none";
+  });
+})();
+</script>
+</body>
+</html>
