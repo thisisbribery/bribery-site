@@ -1856,7 +1856,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v50 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v51 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -1892,7 +1892,7 @@ var FAMILY_NAME = {
 };
 var OUTPUT_TYPES = ["SYNTH", "KIT", "MIDI", "CV", "AUDIO"];
 var SYNTH_MODES = ["Subtractive", "Fm", "Ringmod", "303"];
-var OSC_TYPES = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW", "WAVETABLE", "BRIBERSAW", "SAMPLE", "DX7",
+var OSC_TYPES = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW", "WAVETABLE", "BRIBERSAW", "CHIP", "SAMPLE", "DX7",
   "DRUM SYNTH", "INPUT L", "INPUT R", "INPUT STEREO"];
 var RINGS_MODELS = ["modal", "sympathetic", "string", "FM", "chord"];
 
@@ -4209,10 +4209,10 @@ pDx.afterDraw = function () {
 pDx.voice = function (m) { pDx.voiceText = (m.name || "").trim() || "DX7"; pDx.afterDraw(); };
 
 /* The Deluge's own synth modes: aluminium, dark sections, one accent each */
-var DL_OSC = ["SINE", "TRI", "SQR", "ASQR", "SAW", "ASAW", "WAVE", "BSAW", "SMPL"];
+var DL_OSC = ["SINE", "TRI", "SQR", "ASQR", "SAW", "ASAW", "WAVE", "BSAW", "CHIP", "SMPL"];
 var DL_LFO = ["SINE", "TRI", "SQR", "SAW", "S&H", "RAND", "WRBL"];
 var DL_MODFX = ["OFF", "FLNG", "CHRS", "PHSR", "STCH", "WRBL", "DIMN", "GRAN", "BRNO", "SHFT"];
-var DL_LPF = ["12DB", "24DB", "DRIVE", "BROP", "BRUNO", "BROOG", "SVF-B", "SVF-N", "OFF"];
+var DL_LPF = ["12DB", "24DB", "DRIVE", "BROP", "BRUNO", "BROOG", "CHIP", "SVF-B", "SVF-N", "OFF"];
 var DL_HPF = ["SVF-B", "SVF-N", "LADDR", "OFF"];
 function dlAdsr(t, a, row) { return { t: t, row: row, c: [pK(a, "A", "std"), pK(a + 1, "D", "std"), pK(a + 2, "S", "std"), pK(a + 3, "R", "std")] }; }
 function dlHead(name, sub, extra) {
@@ -4722,9 +4722,9 @@ wirePanelTouch(pCh, pCh.kind);
 // MODE, 1 and 2 the oscillators' types); while it is open the page shows it as picture tiles, and a tap turns the
 // select knob to it (03 1A) and leaves the menu (03 19 127).
 var PANEL_IMG = "/assets/panels/";
-var SND_OSC = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW", "WAVETABLE", "BRIBERSAW", "SAMPLE", "DX7", "DRUM SYNTH",
+var SND_OSC = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW", "WAVETABLE", "BRIBERSAW", "CHIP", "SAMPLE", "DX7", "DRUM SYNTH",
   "INPUT L", "INPUT R", "INPUT ST"];
-var SND_LPF = ["12 dB", "24 dB", "DRIVE", "BROPHET", "BRUNO106", "BROOG", "SVF BAND", "SVF NOTCH", "OFF"];
+var SND_LPF = ["12 dB", "24 dB", "DRIVE", "BROPHET", "BRUNO106", "BROOG", "CHIP", "SVF BAND", "SVF NOTCH", "OFF"];
 var SND_HPF = ["SVF BAND", "SVF NOTCH", "LADDER", "OFF"];
 var SND_LFO = ["SINE", "TRIANGLE", "SQUARE", "SAW", "S&H", "RANDOM", "WARBLER"];
 var SND_REVERB = ["FREEVERB", "MUTABLE", "DIGITAL", "VOID"];
