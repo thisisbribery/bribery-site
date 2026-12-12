@@ -1856,7 +1856,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v49 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v50 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -2995,6 +2995,9 @@ function panelReadout(kind, p, P) {
   case "chduty1": k = chipDuty(P ? P.v[3] | 0 : 0, f); return (k * 100).toFixed(k < 0.1 ? 1 : 0) + "%";
   case "chduty2": k = chipDuty(P ? P.v[13] | 0 : 0, f); return (k * 100).toFixed(k < 0.1 ? 1 : 0) + "%";
   case "chsync": return p === 0 ? "OFF" : "x" + chipSync(f).toFixed(2);
+  // The CHIP filter's MORPH: its mode, low > band > high > low + high (notch)
+  case "chfmode": k = f * 3; return k < 0.15 ? "LP" : k < 0.85 ? "LP+BP" : k < 1.15 ? "BP" : k < 1.85 ? "BP+HP" : k < 2.15 ? "HP" : k < 2.85 ? "HP+LP" : "NOTCH";
+  case "chspeed": return chipSpeedHz(p) + "Hz";
   case "tbacc": k = Math.pow(2, 6 * (f - 0.5)); return k < 1 ? "1/" + (1 / k).toFixed(k < 0.25 ? 0 : 1) : "x" + k.toFixed(k < 2 ? 2 : 1);
   case "tbatk": return p === 0 ? "OFF" : (0.3 * Math.pow(2, 6.6438562 * f)).toFixed(f < 0.5 ? 1 : 0) + "ms";
   case "tbtrk": k = 2 * f - 1; k = Math.round((k > 0 ? 150 : 100) * k); return (k > 0 ? "+" : "") + k + "%";
@@ -4567,7 +4570,8 @@ var CHIP_WAVES = [
   ["TRI", "SAWU", "SAW", "SQR", "SQSW", "NOIS"]
 ];
 var CHIP_MACROS = ["OFF", "OCT", "5TH", "POW", "MAJ", "MIN", "SUS", "MAJ7", "MIN7", "DIM", "KICK", "SNAR", "ZAP"];
-var CHIP_SPEEDS = ["25", "50", "60", "100"];
+// SPEED, 0 to 50: 6.25 Hz to 400 Hz, 25 = 50 Hz (chip.cpp speedHz)
+function chipSpeedHz(p) { return Math.round(6.25 * Math.pow(2, Math.max(0, Math.min(50, p)) * 6 / 50)); }
 // As the firmware works them out (chip.cpp): the wave a WAVE position picks, the pulse's duty, SYNC's ratio
 function chipWave(model, f) { var n = CHIP_WAVES[model] ? CHIP_WAVES[model].length : 1; return Math.min(n - 1, Math.floor(f * n)); }
 function chipDuty(model, f) {
@@ -4635,18 +4639,18 @@ function chipSample(model, wave, duty, t, c) {
   return 0.5;
 }
 var pCh = new DrumPanel({
-  root: $("chipp"), kind: 18, n: 38,
+  root: $("chipp"), kind: 18, n: 39,
   head: '<div class="chead"><div><div class="cdip"><span class="notch"></span><svg class="cword" viewBox="0 0 70 21"></svg></div>' +
     '<div class="csub"><b>8 BIT</b>Old sound chips synth</div></div>' +
     '<div class="cscreen"><svg viewBox="0 0 300 112" preserveAspectRatio="none"><g class="cgrid"></g><g class="cpix"></g></svg><div class="clcd"></div></div></div>',
-  hint: "MODEL picks the chip, WAVE its wave, DUTY narrows the pulse, SYNC packs a hidden synced osc in, up to eight times the pitch. MACRO plays tracker arps and drum hits a frame at a time, at SPEED; VOL STEPS moves the level in tracker steps. The gold knobs on the last two mod buttons hold WAVE, SYNC and DUTY.",
+  hint: "MODEL picks the chip, WAVE its wave, DUTY narrows the pulse, SYNC packs a hidden synced osc in, up to eight times the pitch. MACRO plays tracker arps and drum hits a frame at a time, SPEED fast (a chord) to slow (an arp); with the CHIP filter, MODE sweeps low, band, high and notch; VOL STEPS moves the level in tracker steps. The gold knobs on the last two mod buttons hold WAVE, SYNC and DUTY.",
   sections: [
     { t: "Chip 1", cls: "voice", row: 1, c: [pK(0, "Wave", "chwave1", { big: true }), pK(1, "Duty", "chduty1"), pK(2, "Sync", "chsync"),
-      pS(3, "Model", CHIP_MODELS), pS(4, "Macro", CHIP_MACROS), pS(5, "Speed", CHIP_SPEEDS), pB(6, "Vol steps", ["OFF", "ON"]),
+      pS(3, "Model", CHIP_MODELS), pS(4, "Macro", CHIP_MACROS), pK(5, "Speed", "chspeed", { steps: 50 }), pB(6, "Vol steps", ["OFF", "ON"]),
       pK(7, "Tune", "tune"), pK(8, "Level", "std")] },
     { t: "Chip 2", red: true, row: 1, c: [pT(9, "ON"), pK(10, "Wave", "chwave2"), pK(11, "Duty", "chduty2"), pK(12, "Sync", "chsync"),
       pS(13, "Model", CHIP_MODELS), pK(14, "Tune", "tune"), pK(15, "Level", "std")] },
-    { t: "Filter", row: 2, c: [pK(16, "Noise", "std"), pK(17, "Cutoff", "std", { big: true }), pK(18, "Res", "std"), pK(19, "Env amt", "env"), pK(20, "HPF", "std")] },
+    { t: "Filter", row: 2, c: [pK(16, "Noise", "std"), pK(17, "Cutoff", "std", { big: true }), pK(18, "Res", "std"), pK(38, "Mode", "chfmode"), pK(19, "Env amt", "env"), pK(20, "HPF", "std")] },
     { t: "Filter env", red: true, row: 2, c: [pK(25, "A", "std"), pK(26, "D", "std"), pK(27, "S", "std"), pK(28, "R", "std")] },
     { t: "Amp", row: 2, c: [pK(21, "A", "std"), pK(22, "D", "std"), pK(23, "S", "std"), pK(24, "R", "std")] },
     { t: "Motion", cls: "acidy", row: 3, c: [pK(29, "LFO 2", "std"), pK(30, "> Duty", "std"), pK(31, "Env > Sync", "std")] },
@@ -4692,7 +4696,7 @@ pCh.drawScope = function () {
   var name = (CHIP_WAVES[model] || [])[wave] || "", macro = CHIP_MACROS[v[4] | 0] || "OFF";
   R.querySelector(".clcd").textContent = pCh.voiceName("CHIP").toUpperCase() + " · " + CHIP_MODELS[model] + " " + name +
     (/PULS|P&|PTS|SQR|SQSW/.test(name) ? " · " + (duty * 100).toFixed(duty < 0.1 ? 1 : 0) + "%" : "") +
-    (ratio > 1.002 ? " · SYNC x" + ratio.toFixed(2) : "") + (macro !== "OFF" ? " · " + macro + " " + (CHIP_SPEEDS[v[5] | 0] || "50") + "HZ" : "") +
+    (ratio > 1.002 ? " · SYNC x" + ratio.toFixed(2) : "") + (macro !== "OFF" ? " · " + macro + " " + chipSpeedHz(v[5] | 0) + "HZ" : "") +
     (v[6] > 0 ? " · STEPS" : "");
 };
 pCh.afterDraw = function (id) {
