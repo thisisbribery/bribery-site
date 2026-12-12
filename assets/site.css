@@ -121,6 +121,9 @@ html[data-mode="new"] .bx-classic-only,html:not([data-mode]) .bx-classic-only{di
 .bx-dl-note{margin:6px 0 0!important;font-size:13px!important;color:var(--bx-orange)!important}
 .bx-status a{color:var(--bx-pink)}
 .bx-btn:disabled{opacity:.6;cursor:wait}
+.bx-gate-ask{margin:14px 0 4px;padding:16px;border:1.5px solid var(--bx-pink);background:#0b0809}
+.bx-dialog .bx-gate-ask .bx-gate-q{margin:0;color:var(--bx-ink);font-weight:700;font-size:17px}
+.bx-dialog .bx-gate-ask .bx-ctas{margin-top:14px}
 .bx-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
 @media (max-width:860px){

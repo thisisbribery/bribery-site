@@ -216,6 +216,11 @@
       '<form class="bx-dialog" novalidate>' +
       '<button type="button" class="bx-close" aria-label="Close">&times;</button>' +
       '<h3 id="bxGateTitle">Get the firmware</h3>' +
+      // Bribeluge downloads ask first, so people who already signed up skip the form (no duplicate contacts)
+      '<div class="bx-gate-ask"><p class="bx-gate-q">Have you already downloaded a version of Bribeluge?</p>' +
+      '<div class="bx-ctas"><button type="button" class="bx-btn bx-solid" data-bx-ans="yes">Yes</button>' +
+      '<button type="button" class="bx-btn" data-bx-ans="no">No, first time</button></div></div>' +
+      '<div class="bx-gate-fields">' +
       '<p class="bx-gate-lede">Free. Tell me who you are and which mods you\'re after.</p>' +
       '<label for="bxGName">Name</label><input id="bxGName" name="name" autocomplete="name" required>' +
       '<label for="bxGEmail">Email</label><input id="bxGEmail" name="email" type="email" autocomplete="email" required>' +
@@ -225,7 +230,7 @@
       '<input type="checkbox" name="botcheck" class="bx-hp" tabindex="-1" autocomplete="off">' +
       '<p class="bx-dl-promise">I\'ll only ever contact you about updates to these mods and other creative projects or tech builds.</p>' +
       '<p class="bx-dl-note">Unofficial firmware: use it at your own risk and back up first.</p>' +
-      '<div class="bx-ctas"><button class="bx-btn bx-solid" type="submit">Continue</button></div>' +
+      '<div class="bx-ctas"><button class="bx-btn bx-solid" type="submit">Continue</button></div></div>' +
       '<div class="bx-status" role="status"></div></form>');
     document.body.appendChild(gate);
     var form = gate.querySelector("form"), status = gate.querySelector(".bx-status"), go = form.querySelector("button[type=submit]");
@@ -235,7 +240,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 
     function chosen() { return Array.prototype.filter.call(form.querySelectorAll("input[name=mods]"), function (c) { return c.checked; }).map(function (c) { return c.value; }); }
-    function done(sent, mods) {
+    function done(sent, mods, head) {
       var ctx = gateCtx || {};
       status.className = "bx-status bx-ok";
       var rows = mods.map(function (k) {
@@ -243,7 +248,7 @@
         return '<li id="' + id + '"><b>' + P.name + '</b> <span class="bx-got-act">' +
           (P.json ? "&hellip;" : (location.pathname.indexOf(P.page) === 0 ? "you're on its page" : '<a href="' + P.page + '">' + P.open + ' &rarr;</a>')) + '</span></li>';
       }).join("");
-      status.innerHTML = (sent ? "Thanks, you're on the list!" : "You're in.") + (ctx.message ? " " + ctx.message : "") + '<ul class="bx-got">' + rows + '</ul>';
+      status.innerHTML = (head || (sent ? "Thanks, you're on the list!" : "You're in.")) + (ctx.message ? " " + ctx.message : "") + '<ul class="bx-got">' + rows + '</ul>';
       mods.forEach(function (k) {
         var P = PRODUCTS[k]; if (!P.json) return;
         getLatest(k).then(function (info) {
@@ -257,6 +262,18 @@
       go.disabled = false;
       if (ctx.onDone) { try { ctx.onDone(); } catch (e) {} }
     }
+    var ask = gate.querySelector(".bx-gate-ask"), fields = gate.querySelector(".bx-gate-fields");
+    ask.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-bx-ans]"); if (!b) return;
+      ask.style.display = "none";
+      if (b.getAttribute("data-bx-ans") === "yes") {
+        // straight to the current download: no form, nothing sent
+        fields.style.display = "none";
+        done(false, [gateCtx.product], "Welcome back. Here's the latest build.");
+      } else {
+        form.querySelector("input[name=name]").focus();
+      }
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       status.className = "bx-status";
@@ -304,8 +321,11 @@
     });
     gate.querySelector(".bx-gate-lede").textContent = gateCtx.lede || "Free. Tell me who you are and which mods you're after.";
     var st = gate.querySelector(".bx-status"); st.className = "bx-status"; st.textContent = "";
+    var asking = gateCtx.product === "bribeluge";
+    gate.querySelector(".bx-gate-ask").style.display = asking ? "" : "none";
+    gate.querySelector(".bx-gate-fields").style.display = "";
     gate.classList.add("bx-open");
-    setTimeout(function () { form.querySelector("input[name=name]").focus(); }, 30);
+    setTimeout(function () { (asking ? gate.querySelector("[data-bx-ans=yes]") : form.querySelector("input[name=name]")).focus(); }, 30);
   }
   // download buttons: the form, then that product's file (or the file the button points at)
   function openDownload(key, el) {
