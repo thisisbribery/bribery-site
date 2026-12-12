@@ -247,6 +247,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <details>
 <summary>Changelog</summary>
 <ul>
+<li><strong>2026-12-13:</strong> LXR kit levels fixed (no new firmware): copy <code>presets/KITS/LXR</code> over <code>KITS/LXR</code> again.</li>
 <li><strong>v1.59:</strong> BRIBERSAW presets.</li>
 <li><strong>v1.40:</strong> every Cycles and LXR kit preset has eight rows.</li>
 <li><strong>v1.36:</strong> WAVE presets' <strong>CUSTOM 3</strong> sets LFO 1's sweep of the wavetable position (it was Feedback). 9 DX7 voices and 128 BROPHET programs that played off C are retuned.</li>
@@ -582,7 +583,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>The list is <strong>Default</strong> (the rows as SHIFT + KIT makes them) and then the presets in name order. On a GIN kit, Default is replaced by GIN's sixteen built in kits (on a TRIBE kit, TRIBE's eleven), so there's nothing to copy to the card. It opens on the preset the kit is on (kept with the kit when you save), or <strong>Current</strong> if it's on none of them.</p>
 <ul>
 <li><strong>Cycles presets:</strong> sixteen kits of my own, bank E of my Model:Cycles kits, converted for the Cyc engines: copy <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/CYCLES" target="_blank" rel="noopener"><code>presets/KITS/CYCLES</code></a> to <code>KITS/CYCLES</code> on the card. Each has eight rows: the six from the Cycles, then a <strong>CLAP</strong> and a <strong>PERC2</strong> of its own.</li>
-<li><strong>LXR presets:</strong> sixteen kits by <strong>Hrtl</strong> from the free <a href="https://www.ericasynths.lv/news/fresh-kits-and-patterns-lxr-02-hrtl/" target="_blank" rel="noopener">LXR-02 pack Erica Synths released in 2022</a>, converted for the drum synth: copy <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/LXR" target="_blank" rel="noopener"><code>presets/KITS/LXR</code></a> to <code>KITS/LXR</code> on the card. Close to the originals rather than identical (see the folder's README). Each has an eighth row, <strong>PERC</strong>: the kit's own high tom voice a fifth up and shorter.</li>
+<li><strong>LXR presets:</strong> sixteen kits by <strong>Hrtl</strong> from the free <a href="https://www.ericasynths.lv/news/fresh-kits-and-patterns-lxr-02-hrtl/" target="_blank" rel="noopener">LXR-02 pack Erica Synths released in 2022</a>, converted for the drum synth: copy <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/LXR" target="_blank" rel="noopener"><code>presets/KITS/LXR</code></a> to <code>KITS/LXR</code> on the card. Close to the originals rather than identical (see the folder's README). Each has an eighth row, <strong>PERC</strong>: the kit's own high tom voice a fifth up and shorter. Every row sits between 15 dB under its kit's kick and the kick (levels fixed 2026-12-13: re-copy the folder if your card's kits are older).</li>
 <li><strong>Presets with fewer rows:</strong> a preset saved with six or seven rows still loads. The kit's rows above those keep the sounds they had.</li>
 <li><strong>Making presets:</strong> a preset is an ordinary kit file. Set the kit up, press <strong>SAVE</strong>, go into <code>KITS/LXR</code>, <code>KITS/CYCLES</code>, <code>KITS/GIN</code> or <code>KITS/TRIBE</code> (made the first time you open the list) and save, over an existing preset or under a new name. Only the preset rows are read back. <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/tools/lxr_to_deluge.py" target="_blank" rel="noopener"><code>tools/lxr_to_deluge.py</code></a> converts LXR-02 .SND kits.</li>
 <li><strong>The kit takes the preset's name:</strong> keeping a preset renames the kit after it, so the name stays on the display (and in Glass) after the next audition instead of going back to <strong>KIT 0xx</strong>. <strong>Default</strong> on an LXR or Cycles kit keeps the kit's own name. The renamed kit is the song's own until you save it as a kit.</li>
@@ -1280,6 +1281,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <details>
 <summary>Changelog</summary>
 <ul>
+<li><strong>Presets update, 2026-12-13:</strong> LXR kit levels fixed: quiet and silent hats, cymbals and toms brought up, every row within 15 dB of its kick.</li>
 <li><strong>v1.56:</strong> every drum engine 12 dB louder, level with sample rows.</li>
 <li><strong>v1.49:</strong> a drum engine kit row plays one voice and retriggers it.</li>
 <li><strong>v1.45.1:</strong> keeping a kit preset renames the kit after it.</li>
@@ -4307,6 +4309,9 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <h2 id="changelog"><a class="m-anchor" href="#changelog" aria-hidden="true" tabindex="-1">#</a>Changelog</h2>
 <p>Newest first: what changed in each release, why, and what it taught me.</p>
 <ul>
+<li>
+<p><strong>LXR kits, levels fixed (presets update, 2026-12-13, firmware still v1.66.1).</strong> Every <a href="#6-drum-synth">LXR kit</a> row can now be heard: re-copy <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/LXR" target="_blank" rel="noopener"><code>presets/KITS/LXR</code></a> to <code>KITS/LXR</code> on the card. Hats and cymbals in many kits were near silent and some rows sat 20 to 30 dB under the kick; now every row is between 15 dB under its kit's kick and the kick. Only row volumes and high pass cutoffs change. Songs you already saved keep their old values, so load the kits fresh. Thanks to thejesiah on Reddit for the report. <em>Why:</em> a kit where you can't hear the hats looks broken, and turning the row up didn't bring them back. <em>Learned:</em> the converter that made the kits from LXR-02 files guessed two of the Deluge's curves and got both wrong. The Deluge squares its volume setting, so every level gap in a source kit doubled. And its high pass filter shuts completely from 40 up, where the converter thought 50 was 20 kHz, so hats meant to be filtered at 5 to 9 kHz were set to 42 to 45: shut. I measured the real filter by running the firmware's own code on the Mac. A preset kit now gets every row rendered and checked before it ships.</p>
+</li>
 <li>
 <p><strong>v1.66.1: CHIP's Glass panel works.</strong> Turning a knob on the <a href="#43-chip">CHIP</a> panel in Glass (Hollow Tracker) now changes the sound and stays put. In v1.66 the panel showed the move, but the Deluge ignored it, so the knob jumped back about two seconds later; touching a control didn't light its gold knob pair either. Thanks to bushradio for the report. <em>Why:</em> a panel you can't turn is just a picture. <em>Learned:</em> the Deluge only accepted Glass moves for panels up to the one before CHIP. Each new panel has to be let through, and that was missed for CHIP, so the firmware now refuses to build if a new panel isn't.</p>
 </li>
