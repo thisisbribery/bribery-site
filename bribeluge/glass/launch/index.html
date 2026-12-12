@@ -1433,6 +1433,61 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #bsawp .bhint{color:#c9a6dd}
 @media (max-width:1180px){#bsawp .sword{font-size:48px} #bsawp .bctl.big{--kw:66px;--ks:56px;--bh:76px} #bsawp .acid{width:122px;height:128px}}
 
+/* ---- CHIP: a circuit board, the name on a DIP chip, a phosphor screen ---- */
+#chipp{position:relative;border:0;border-radius:6px;color:#e9f5e4;margin-top:22px;padding:16px 16px 10px;overflow:visible;
+  --sec:rgba(2,20,12,.62);--secb:rgba(217,180,90,.45);--tbar:transparent;--ink2:#fff;--lab:#d9f2cf;--val:#7dff6a;
+  --acc1:#d9b45a;--acc2:#7dff6a;--arc:#7dff6a;--arcoff:rgba(217,180,90,.18);--hot:#ffb000;--glow:rgba(125,255,106,.6);
+  --pointer:#ffb000;--knob:radial-gradient(circle at 38% 32%,#4b4f4a 0 8%,#1d201d 30% 66%,#070807 70%);
+  background:
+    radial-gradient(circle,rgba(217,180,90,.55) 1.6px,rgba(0,0,0,.5) 2.2px,transparent 2.8px) 9px 9px/58px 58px,
+    repeating-linear-gradient(90deg,transparent 0 46px,rgba(217,180,90,.20) 46px 48px,transparent 48px 116px),
+    repeating-linear-gradient(0deg,transparent 0 70px,rgba(217,180,90,.16) 70px 72px,transparent 72px 150px),
+    radial-gradient(90% 120% at 100% 0,#11573a,transparent 60%),
+    linear-gradient(160deg,#0e4a31,#062a1b 60%,#0a3624);
+  box-shadow:inset 0 0 0 1px rgba(217,180,90,.6),inset 0 0 50px rgba(0,0,0,.45),0 0 0 3px #04140c,0 0 22px rgba(125,255,106,.18),
+    0 16px 34px rgba(0,0,0,.7)}
+#chipp > *{position:relative;z-index:1}
+#chipp .chead{display:flex;align-items:center;gap:22px;margin:4px 4px 12px;min-height:118px;padding-right:132px}
+/* The DIP chip: black body, a notch, silver legs top and bottom */
+#chipp .cdip{position:relative;flex:0 0 auto;background:linear-gradient(180deg,#1b1c1e,#0b0b0c);border-radius:5px;padding:14px 22px 12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 14px rgba(0,0,0,.6)}
+#chipp .cdip::before,#chipp .cdip::after{content:"";position:absolute;left:10px;right:10px;height:9px;
+  background:repeating-linear-gradient(90deg,#c9ced6 0 8px,transparent 8px 16px);filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+#chipp .cdip::before{top:-9px;border-radius:2px 2px 0 0}
+#chipp .cdip::after{bottom:-9px;border-radius:0 0 2px 2px}
+#chipp .cdip .notch{position:absolute;left:-1px;top:50%;width:9px;height:16px;margin-top:-8px;border-radius:0 9px 9px 0;background:#062a1b}
+#chipp .cdip svg.cword{display:block;height:46px}
+#chipp .csub{font:800 10px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:#d9b45a;margin-top:18px;white-space:nowrap}
+#chipp .csub b{color:#062a1b;background:#7dff6a;padding:1px 6px;margin-right:8px;letter-spacing:.2em}
+#chipp .cscreen{flex:1 1 260px;min-width:220px;max-width:430px;height:112px;border-radius:10px;position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 50% 50%,#0d2410,#020803);
+  box-shadow:inset 0 0 0 2px #1b1c1e,inset 0 0 0 5px #3a3d38,inset 0 0 26px rgba(125,255,106,.16)}
+#chipp .cscreen svg{position:absolute;inset:0;width:100%;height:100%}
+#chipp .cscreen::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
+#chipp .cscreen .clcd{position:absolute;left:10px;right:10px;bottom:6px;font:700 10px var(--mono);letter-spacing:.12em;color:#7dff6a;
+  text-shadow:0 0 6px rgba(125,255,106,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chipp .acid{position:absolute;right:10px;top:-30px;width:150px;height:158px;transform:rotate(-12deg);pointer-events:none;z-index:3;
+  filter:drop-shadow(0 0 10px rgba(255,31,214,.5))}
+/* Sections: chip labels, black with a notch */
+#chipp .bsec{border-radius:3px;border:1px solid var(--secb);background:var(--sec)}
+#chipp .bsec > .bt{color:#e9f5e4;font-weight:800;letter-spacing:.24em;border:0;border-radius:2px;margin:0 -4px 6px;
+  background:linear-gradient(180deg,#232527,#0c0d0e);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);position:relative;padding-left:18px}
+#chipp .bsec > .bt::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#062a1b;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+#chipp .bsec.red > .bt{color:#ffb000}
+#chipp .bsec.acidy > .bt{color:#7dff6a}
+#chipp .bsec.voice{border-color:rgba(125,255,106,.55);box-shadow:0 0 16px rgba(125,255,106,.14)}
+#chipp .bctl.big{--kw:76px;--ks:66px;--bh:88px}
+#chipp .bctl.big .bk .dial i{height:14px;width:3px;margin-left:-1.5px}
+#chipp .bl{color:#d9f2cf}
+#chipp .bv{color:#7dff6a;text-shadow:0 0 5px rgba(125,255,106,.6)}
+#chipp .bctl.drag .bv{color:#ffb000}
+#chipp .bb i{background:#1d201d;border-color:#d9b45a}
+#chipp .bb.on i{background:#7dff6a;border-color:#fff;box-shadow:0 0 9px #7dff6a}
+#chipp .bhint{color:#b8cfae}
+@media (max-width:1180px){#chipp .cdip svg.cword{height:36px} #chipp .bctl.big{--kw:66px;--ks:56px;--bh:76px} #chipp .acid{width:122px;height:128px}}
+
 /* Narrower pages (the NAV rail): a touch smaller again so every table built panel keeps its rows */
 @media (max-width:1060px){.cpanel.dk{--kw:40px;--ks:35px}.cpanel.dk .bl,.cpanel.dk .bv{font-size:9.5px}.cpanel.dk .bctl.big{--kw:64px;--ks:54px;--bh:68px}
   .cpanel.dk .bb{width:33px;font-size:9px}.cpanel.dk .bsec > .bt{font-size:10px;letter-spacing:.16em}}
@@ -1755,6 +1810,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
       <div id="rmodp" class="cpanel dk dl arc"></div>
       <div id="broogp" class="cpanel dk"></div>
       <div id="bsawp" class="cpanel dk arc"></div>
+      <div id="chipp" class="cpanel dk arc"></div>
       <div id="gold" class="frame" style="display:none"><div class="label">Gold knobs</div><div class="goldgrid"></div></div>
       <div id="sound" class="cpanel dk snd"></div>
       <div id="special" class="frame" style="display:none"><div class="label"></div><div class="sbody"></div></div>
@@ -1800,7 +1856,7 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v48 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v49 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -2933,6 +2989,12 @@ function panelReadout(kind, p, P) {
   case "bsdet": k = bsawDetune(f); return "±" + (k < 10 ? k.toFixed(2) : k.toFixed(1)) + "st";
   case "bshape": k = Math.round(f * 50); return k === 0 ? "SAW" : k === 50 ? "SQR" : String(k);
   case "bsshift": return p === 0 ? "OFF" : "x" + bsawShift(f).toFixed(2);
+  // CHIP: the wave WAVE picks (osc 1's or osc 2's MODEL), the pulse's duty, SYNC's ratio
+  case "chwave1": return (CHIP_WAVES[P ? P.v[3] | 0 : 0] || CHIP_WAVES[0])[chipWave(P ? P.v[3] | 0 : 0, f)];
+  case "chwave2": return (CHIP_WAVES[P ? P.v[13] | 0 : 0] || CHIP_WAVES[0])[chipWave(P ? P.v[13] | 0 : 0, f)];
+  case "chduty1": k = chipDuty(P ? P.v[3] | 0 : 0, f); return (k * 100).toFixed(k < 0.1 ? 1 : 0) + "%";
+  case "chduty2": k = chipDuty(P ? P.v[13] | 0 : 0, f); return (k * 100).toFixed(k < 0.1 ? 1 : 0) + "%";
+  case "chsync": return p === 0 ? "OFF" : "x" + chipSync(f).toFixed(2);
   case "tbacc": k = Math.pow(2, 6 * (f - 0.5)); return k < 1 ? "1/" + (1 / k).toFixed(k < 0.25 ? 0 : 1) : "x" + k.toFixed(k < 2 ? 2 : 1);
   case "tbatk": return p === 0 ? "OFF" : (0.3 * Math.pow(2, 6.6438562 * f)).toFixed(f < 0.5 ? 1 : 0) + "ms";
   case "tbtrk": k = 2 * f - 1; k = Math.round((k > 0 ? 150 : 100) * k); return (k > 0 ? "+" : "") + k + "%";
@@ -3836,6 +3898,26 @@ ART.bribersaw = function () {
   return s + R(4, 84, 152, 3, "#e6ff2a", 0, ' opacity=".85"');
 };
 
+// CHIP in the picker (SHIFT + SYNTH): its circuit board panel, small. Green board, gold traces, the chip, a pixel wave
+OPTION_ART.chip = "chip";
+ART.chip = function () {
+  var s = R(4, 12, 152, 78, "#0b3d28", 6, ' stroke="#d9b45a" stroke-width="1.2"');
+  for (var tx = 18; tx < 150; tx += 26) s += R(tx, 12, 1.4, 78, "#d9b45a", 0, ' opacity=".28"');
+  s += R(10, 20, 64, 26, "#111213", 3);
+  for (var lx = 14; lx < 72; lx += 7) s += R(lx, 16, 3.5, 4, "#c9ced6", 0) + R(lx, 46, 3.5, 4, "#c9ced6", 0);
+  s += chipWord("CHIP", 2.2, "#e9f5e4").replace(/x="([\d.]+)" y="([\d.]+)"/g, function (_, x, y) {
+    return 'x="' + (16 + parseFloat(x)).toFixed(1) + '" y="' + (25 + parseFloat(y)).toFixed(1) + '"'; });
+  s += R(84, 20, 64, 56, "#041207", 5, ' stroke="#3a3d38" stroke-width="1.5"');
+  var d = "", lv = [0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1];
+  for (var i = 0; i < 12; i++) s += R(88 + i * 4.8, lv[i] ? 34 : 58, 4.6, 3, "#7dff6a");
+  return s + R(10, 58, 64, 22, "#0e4a31", 2, ' stroke="#d9b45a" stroke-width=".8"') + R(4, 84, 152, 3, "#7dff6a", 0, ' opacity=".8"');
+};
+function chipOscArt() {
+  var s = '<rect x="2" y="6" width="156" height="88" rx="6" fill="#041207" stroke="#26262b"/>', lv = [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0];
+  for (var i = 0; i < lv.length; i++) s += '<rect x="' + (12 + i * 8.5) + '" y="' + (lv[i] ? 26 : 66) + '" width="8.3" height="5" fill="#7dff6a"/>';
+  return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + "</svg>";
+}
+
 // A value arc around a knob: f of the way from the bottom left, clockwise
 function arcPath(cx, cy, r, f) {
   var a0 = (-150 - 90) * Math.PI / 180, a1 = a0 + Math.max(0.02, f) * 300 * Math.PI / 180;
@@ -4475,6 +4557,161 @@ pBs.voice = function () { pBs.drawScope(); };
 DRUM_PANEL_LIST.push(pBs);
 wirePanelTouch(pBs, pBs.kind);
 
+/* CHIP: the old sound chips, on a circuit board */
+var CHIP_MODELS = ["COMBO", "STEP", "WAVE", "POLY", "BUZZ"];
+var CHIP_WAVES = [
+  ["TRI", "SAW", "T&S", "P&T", "PULS", "P&S", "PTS", "RING", "NOIS"],
+  ["TRI", "METL", "PULS", "NOIS"],
+  ["BITE", "VOX", "BELL", "HOLW", "ORGN", "SINE", "HALF", "SAW", "METL", "NOIS"],
+  ["PL4", "PL54", "PL5", "PURE", "PL9", "NOIS", "P517"],
+  ["TRI", "SAWU", "SAW", "SQR", "SQSW", "NOIS"]
+];
+var CHIP_MACROS = ["OFF", "OCT", "5TH", "POW", "MAJ", "MIN", "SUS", "MAJ7", "MIN7", "DIM", "KICK", "SNAR", "ZAP"];
+var CHIP_SPEEDS = ["25", "50", "60", "100"];
+// As the firmware works them out (chip.cpp): the wave a WAVE position picks, the pulse's duty, SYNC's ratio
+function chipWave(model, f) { var n = CHIP_WAVES[model] ? CHIP_WAVES[model].length : 1; return Math.min(n - 1, Math.floor(f * n)); }
+function chipDuty(model, f) {
+  if (model === 1) return f < 1 / 3 ? 0.5 : f < 2 / 3 ? 0.25 : 0.125;
+  return 0.5 - Math.min(1, f) * (0.5 - 1 / 64);
+}
+function chipSync(f) { return Math.pow(2, 3 * Math.min(1, Math.max(0, f))); }
+var CHIP_AY = [0, 0.0100, 0.0145, 0.0211, 0.0307, 0.0455, 0.0645, 0.1074, 0.1266, 0.2050, 0.2922, 0.3728, 0.4925, 0.6353, 0.8056, 1];
+// WAVE's eight 4-bit waves, as chip.cpp builds them
+var CHIP_WT = (function () {
+  var H = [[0], [1, .5, .9, .8, .3, .2, .1, .05], [1, 0, 0, 0, .7, 0, 0, 0], [1, 0, .333, 0, .2, 0, .143, 0], [1, .5, 0, .25, 0, 0, 0, .125],
+    [1], [0], [1, .5, .333, .25, .2, .167, .143, .125]], out = [];
+  for (var w = 0; w < 8; w++) {
+    var sh = [], lo = 1e9, hi = -1e9;
+    for (var k = 0; k < 32; k++) {
+      var x = (k + 0.5) * 2 * Math.PI / 32, v = 0;
+      if (w === 0) v = ((k * 5) ^ (k >> 1)) & 15;
+      else if (w === 6) v = Math.max(0, Math.sin(x));
+      else for (var h = 0; h < H[w].length; h++) v += H[w][h] * Math.sin(x * (h + 1));
+      sh.push(v); lo = Math.min(lo, v); hi = Math.max(hi, v);
+    }
+    out.push(sh.map(function (v) { return Math.round((v - lo) / (hi - lo) * 15) / 15; }));
+  }
+  return out;
+})();
+function chipRand(n) { var x = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); }
+// One cycle of a wave, 0 to 1 at phase t (0 to 1), stepped as the chip steps it; c counts cycles (for the noises)
+function chipSample(model, wave, duty, t, c) {
+  var name = (CHIP_WAVES[model] || [])[wave] || "", tri = t < 0.5 ? t * 2 : 2 - t * 2, pulse = t >= 1 - duty ? 1 : 0;
+  var q = function (v, n) { return Math.round(v * n) / n; };
+  if (name === "NOIS") return chipRand(Math.floor((c + t) * (model === 0 ? 16 : 32))) > 0.5 ? 1 : (model === 0 ? chipRand(Math.floor((c + t) * 16) + 7) : 0);
+  if (name === "METL") return chipRand(Math.floor(t * (model === 1 ? 31 : 21)) + 3) > 0.5 ? 1 : 0;
+  switch (model) {
+  case 0: {
+    var tr = Math.round(tri * 255), sw = Math.round(t * 255);
+    switch (name) {
+    case "TRI": return q(tri, 63);
+    case "SAW": return q(t, 63);
+    case "T&S": return (tr & sw) / 255;
+    case "P&T": return pulse ? (tr & 0xF0) / 255 : 0;
+    case "PULS": return pulse;
+    case "P&S": return pulse ? (sw & 0xE0) / 255 : 0;
+    case "PTS": return pulse ? (tr & sw & 0xF0) / 255 : 0;
+    case "RING": return q(t < 0.5 ? tri : 1 - tri, 63);
+    }
+    break;
+  }
+  case 1: return name === "TRI" ? q(Math.floor(tri * 15.99) / 15, 15) : pulse;
+  case 2: { var w = CHIP_WT[wave] || CHIP_WT[5]; return w[Math.min(31, Math.floor(t * 32))]; }
+  case 3: {
+    // POLY: the square, some of its edges swallowed by the counters
+    var e = Math.floor(t * 2), on = (e % 2) === 0, keep = [0.75, 0.55, 0.65, 1, 0.5, 0.5, 0.45][wave];
+    if (keep < 1 && chipRand(Math.floor((c + t) * 8) * 3 + wave) > keep) on = !on;
+    return on ? 1 : 0;
+  }
+  case 4: {
+    var k16 = Math.min(15, Math.floor(t * 16));
+    if (name === "TRI") { var k32 = Math.min(31, Math.floor(t * 32)); return CHIP_AY[k32 < 16 ? 15 - k32 : k32 - 16]; }
+    if (name === "SAWU") return CHIP_AY[k16];
+    if (name === "SAW") return CHIP_AY[15 - k16];
+    if (name === "SQR") return pulse;
+    if (name === "SQSW") return pulse ? CHIP_AY[15 - k16] : 0;
+  }
+  }
+  return 0.5;
+}
+var pCh = new DrumPanel({
+  root: $("chipp"), kind: 18, n: 38,
+  head: '<div class="chead"><div><div class="cdip"><span class="notch"></span><svg class="cword" viewBox="0 0 70 21"></svg></div>' +
+    '<div class="csub"><b>8 BIT</b>Old sound chips synth</div></div>' +
+    '<div class="cscreen"><svg viewBox="0 0 300 112" preserveAspectRatio="none"><g class="cgrid"></g><g class="cpix"></g></svg><div class="clcd"></div></div></div>',
+  hint: "MODEL picks the chip, WAVE its wave, DUTY narrows the pulse, SYNC packs a hidden synced osc in, up to eight times the pitch. MACRO plays tracker arps and drum hits a frame at a time, at SPEED; VOL STEPS moves the level in tracker steps. The gold knobs on the last two mod buttons hold WAVE, SYNC and DUTY.",
+  sections: [
+    { t: "Chip 1", cls: "voice", row: 1, c: [pK(0, "Wave", "chwave1", { big: true }), pK(1, "Duty", "chduty1"), pK(2, "Sync", "chsync"),
+      pS(3, "Model", CHIP_MODELS), pS(4, "Macro", CHIP_MACROS), pS(5, "Speed", CHIP_SPEEDS), pB(6, "Vol steps", ["OFF", "ON"]),
+      pK(7, "Tune", "tune"), pK(8, "Level", "std")] },
+    { t: "Chip 2", red: true, row: 1, c: [pT(9, "ON"), pK(10, "Wave", "chwave2"), pK(11, "Duty", "chduty2"), pK(12, "Sync", "chsync"),
+      pS(13, "Model", CHIP_MODELS), pK(14, "Tune", "tune"), pK(15, "Level", "std")] },
+    { t: "Filter", row: 2, c: [pK(16, "Noise", "std"), pK(17, "Cutoff", "std", { big: true }), pK(18, "Res", "std"), pK(19, "Env amt", "env"), pK(20, "HPF", "std")] },
+    { t: "Filter env", red: true, row: 2, c: [pK(25, "A", "std"), pK(26, "D", "std"), pK(27, "S", "std"), pK(28, "R", "std")] },
+    { t: "Amp", row: 2, c: [pK(21, "A", "std"), pK(22, "D", "std"), pK(23, "S", "std"), pK(24, "R", "std")] },
+    { t: "Motion", cls: "acidy", row: 3, c: [pK(29, "LFO 2", "std"), pK(30, "> Duty", "std"), pK(31, "Env > Sync", "std")] },
+    { t: "FX", red: true, row: 3, c: [pK(32, "Delay", "std"), pK(33, "Time", "std"), pK(34, "Reverb", "std")] },
+    { t: "Master", row: 3, c: [pK(35, "Level", "std"), pK(36, "Glide", "std"), pB(37, "Voice", ["AUTO", "POLY", "MONO", "LEGA"])] }
+  ]
+});
+// The name in pixels, 5 by 7 letters
+var CHIP_FONT = { C: ["01110", "10001", "10000", "10000", "10000", "10001", "01110"], H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+  I: ["11111", "00100", "00100", "00100", "00100", "00100", "11111"], P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"] };
+function chipWord(word, px, fill) {
+  var s = "", x0 = 0;
+  for (var i = 0; i < word.length; i++) {
+    var g = CHIP_FONT[word[i]];
+    for (var r = 0; r < 7; r++) for (var c = 0; c < 5; c++) if (g[r][c] === "1") s += '<rect x="' + (x0 + c) * px + '" y="' + r * px + '" width="' + (px - 0.3) + '" height="' + (px - 0.3) + '" fill="' + fill + '"/>';
+    x0 += 6;
+  }
+  return s;
+}
+// The screen: two cycles of osc 1's wave as the chip steps it, synced cycles packed in, drawn as phosphor pixels
+pCh.drawScope = function () {
+  var R = pCh.root, v = pCh.v; if (!R.querySelector(".cpix")) return;
+  var f = function (i) { return Math.max(0, v[i]) / PANEL_MAX; };
+  var model = Math.max(0, Math.min(4, v[3] | 0)), wave = chipWave(model, f(0)), duty = chipDuty(model, f(1)), ratio = chipSync(f(2));
+  var W = 300, H = 112, cols = 100, px = W / cols, g = "", last = null;
+  for (var x = 0; x < cols; x++) {
+    var m = x / cols * 2, c = Math.floor(m), t = m - c;
+    var s = ratio > 1.002 ? t * ratio : t, cyc = Math.floor(s);
+    var y = chipSample(model, wave, duty, s - cyc, c * 8 + cyc);
+    var yy = Math.round(84 - y * 64);
+    g += '<rect x="' + (x * px).toFixed(1) + '" y="' + yy + '" width="' + (px + 0.2).toFixed(1) + '" height="3" fill="#7dff6a"/>';
+    if (last !== null && Math.abs(last - yy) > 3) {
+      g += '<rect x="' + (x * px).toFixed(1) + '" y="' + Math.min(last, yy) + '" width="1.4" height="' + Math.abs(last - yy) + '" fill="#7dff6a" opacity=".55"/>';
+    }
+    last = yy;
+  }
+  R.querySelector(".cpix").innerHTML = '<g style="filter:drop-shadow(0 0 3px rgba(125,255,106,.9))">' + g + "</g>";
+  if (!R.querySelector(".cgrid").innerHTML) {
+    var gr = ""; for (var gx = 0; gx <= W; gx += 25) gr += '<path d="M' + gx + ' 0V' + H + '" stroke="rgba(125,255,106,.08)"/>';
+    for (var gy = 12; gy < H; gy += 20) gr += '<path d="M0 ' + gy + 'H' + W + '" stroke="rgba(125,255,106,.08)"/>';
+    R.querySelector(".cgrid").innerHTML = gr;
+  }
+  var name = (CHIP_WAVES[model] || [])[wave] || "", macro = CHIP_MACROS[v[4] | 0] || "OFF";
+  R.querySelector(".clcd").textContent = pCh.voiceName("CHIP").toUpperCase() + " · " + CHIP_MODELS[model] + " " + name +
+    (/PULS|P&|PTS|SQR|SQSW/.test(name) ? " · " + (duty * 100).toFixed(duty < 0.1 ? 1 : 0) + "%" : "") +
+    (ratio > 1.002 ? " · SYNC x" + ratio.toFixed(2) : "") + (macro !== "OFF" ? " · " + macro + " " + (CHIP_SPEEDS[v[5] | 0] || "50") + "HZ" : "") +
+    (v[6] > 0 ? " · STEPS" : "");
+};
+pCh.afterDraw = function (id) {
+  if (!pCh.built) return;
+  var word = pCh.root.querySelector(".cword");
+  if (word && !word.innerHTML) word.innerHTML = chipWord("CHIP", 3, "#e9f5e4");
+  if (!pCh.root.querySelector(".acid")) {
+    // The 303's stamp, with its own ids so every panel can be on the page at once
+    pCh.root.insertAdjacentHTML("beforeend", TB_ACID.replace(/tb(SprayText|Spray|HaloArc|Face)/g, "ch$1"));
+  }
+  // A MODEL change renames its WAVE and DUTY readouts
+  if (id === 3) { pCh.draw(0); pCh.draw(1); }
+  if (id === 13) { pCh.draw(10); pCh.draw(11); }
+  if (id === undefined || id <= 6) pCh.drawScope();
+};
+pCh.voice = function () { pCh.drawScope(); };
+DRUM_PANEL_LIST.push(pCh);
+wirePanelTouch(pCh, pCh.kind);
+
 // ==== v34: every setting of the sound below the panels (SOUND 0x5B), the OSC PICKER and the effect type tiles ====
 // SOUND brings each setting of the synth or kit row being played (14-bit, a stepped one its choice) and which of them
 // this sound has. A move here goes back as 03 1B <id> <hi> <lo>. 03 1C <which> opens a setting on the Deluge (0 SYNTH
@@ -4580,12 +4817,14 @@ function bsawOscArt() {
 function oscArtFor(name, i, names) {
   var n = String(name).toLowerCase().trim();
   if (n.indexOf("brib") === 0 || n === "bsaw") return bsawOscArt();
-  var at = -1;
-  for (var q = 0; q < (names || []).length; q++) {
+  if (n === "chip") return chipOscArt();
+  // The stock types' art by their place, BRIBERSAW and CHIP (where the firmware has them) skipped
+  var skip = 0;
+  for (var q = 0; q < Math.min(i, (names || []).length); q++) {
     var m = String(names[q]).toLowerCase().trim();
-    if (m.indexOf("brib") === 0 || m === "bsaw") { at = q; break; }
+    if (m.indexOf("brib") === 0 || m === "bsaw" || m === "chip") skip++;
   }
-  return oscArt(at >= 0 && i > at ? i - 1 : i);
+  return oscArt(i - skip);
 }
 function oscArt(i) {
   var pts = [], k, t, y;
@@ -5782,8 +6021,8 @@ function parse(d) {
   if (kind === 0x54) return { kind: "diag", text: readName(d, 8).text };
   if (kind === 0x56) {
     // Which panel: 0 none, 1 BRUNO106, 2 BROPHET, 3 WAVE, 4 TRIBE, 5 CYC, 6 LXR, 7 GIN, 8 ULTRAKIK, 9 XIA, 10 BRIBERING,
-    // 11 303, 12 DX7, 13 SUBTRACTIVE, 14 FM, 15 RINGMOD, 16 BROOG, 17 BRIBERSAW
-    var bp = { kind: "panel", which: d[8], open: d[8] >= 1 && d[8] <= 17, v: [] };
+    // 11 303, 12 DX7, 13 SUBTRACTIVE, 14 FM, 15 RINGMOD, 16 BROOG, 17 BRIBERSAW, 18 CHIP
+    var bp = { kind: "panel", which: d[8], open: d[8] >= 1 && d[8] <= 18, v: [] };
     if (!bp.open) return bp;
     for (var bq = 0, bn = d[9]; bq < bn && 11 + bq * 2 < d.length; bq++) bp.v.push((d[10 + bq * 2] << 7) | d[11 + bq * 2]);
     var bj = 10 + bp.v.length * 2;
