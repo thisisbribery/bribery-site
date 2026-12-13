@@ -2028,7 +2028,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v61 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v62 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -2041,7 +2041,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 // control, 14 <id> <hi> <lo> a BROPHET one.
 // In: 0x42 STATE, 0x43 KIT_ROWS, 0x44 TEXT, 0x45 PICKER, 0x46 BROWSER, 0x47 BROWSER_SEL, 0x48 WAVEFORM, 0x49 PLAYHEAD,
 // 0x4A PARAMS, 0x4B TRANSPORT, 0x4C OUTPUTS, 0x4D CLIPS, 0x4E ARRANGER, 0x4F ARRANGER_POS, 0x5C USB, 0x56 PANEL (BRUNO106 / BROPHET / WAVE / TRIBE / CYC / LXR / GIN), 0x57 WTABLE, 0x58 WTPOS.
-// Display mirror: 00 <2 keep alive | 3 force | 4 swap 7SEG/OLED> out, 0x41 7-seg digits / 0x40 OLED frame in.
+// Display mirror: 00 <2 keep alive | 3 force | 5 OLED view, hardware display untouched (v1.71+)> out, 0x41 7-seg digits / 0x40 OLED frame in. 4 (swap) is never sent.
 var HDR = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x02];
 
 // drum_synth::Engine numbers (append-only in the firmware) and the special codes above them
@@ -2386,11 +2386,28 @@ function setScreenMode(mode) {
   $("mode7").className = mode === "7seg" ? "on" : "";
   $("modeOled").className = mode === "oled" ? "on" : "";
 }
+// The Deluge's own display never changes: the OLED view asks for display sub-mode 05, where a 7SEG Deluge keeps its
+// 7SEG running and renders an OLED picture for this page only (Bribes v1.71+). Firmware without it sends no OLED frame
+// back, so the page drops back to the 7SEG view.
+var screenPref = "7seg", oledAskedAt = 0, oledSeenAt = 0;
+try { if (localStorage.getItem("glassScreen") === "oled") screenPref = "oled"; } catch (e) {}
 function wantScreen(mode) {
-  if (!output || mode === screenMode) return;
-  output.send(HDR.concat([0x00, 0x04, 0xF7])); // swap the Deluge's display type, as DEx does
+  if (!output) { screenPref = mode; return; }
+  if (mode === screenPref && mode === screenMode) return;
+  screenPref = mode;
+  try { localStorage.setItem("glassScreen", mode); } catch (e) {}
+  if (mode === "oled") oledAskedAt = Date.now();
   setScreenMode(mode);
-  setTimeout(function () { sendDisplay(true); }, 150);
+  sendDisplay(true);
+}
+function oledViewCheck() {
+  if (screenPref !== "oled" || !oledAskedAt || oledSeenAt >= oledAskedAt) return;
+  if (Date.now() - oledAskedAt < 2500) return;
+  screenPref = "7seg"; oledAskedAt = 0;
+  try { localStorage.setItem("glassScreen", "7seg"); } catch (e) {}
+  setScreenMode("7seg");
+  sendDisplay(true);
+  setStatus("OLED view needs Bribeluge v1.71 or later on the Deluge", "bad");
 }
 
 
@@ -6405,6 +6422,12 @@ function log(dir, bytes) {
 
 function sendDisplay(force) {
   if (!output) return;
+  if (screenPref === "oled") {
+    if (force && !oledAskedAt) oledAskedAt = Date.now();
+    output.send(HDR.concat([0x00, 0x05, 0xF7])); // OLED view, the Deluge's display keeps running
+    oledViewCheck();
+    return;
+  }
   output.send(HDR.concat([0x00, force ? 0x03 : 0x02, 0xF7]));
 }
 
@@ -6694,8 +6717,13 @@ function onMessage(ev) {
   lastMessageAt = Date.now();
   // Anything but the display mirror only comes from Bribes firmware
   if (m.kind !== "seg" && m.kind !== "oled" && fwDetected !== "bribes") setDetected("bribes");
-  if (m.kind === "seg") { if (screenMode !== "7seg") setScreenMode("7seg"); showDigits(m.digits); return; }
+  if (m.kind === "seg") {
+    // Right after asking for the OLED view a 7SEG frame or two can still arrive: don't flip back for those
+    if (screenMode !== "7seg" && !(screenPref === "oled" && Date.now() - oledAskedAt < 2500)) setScreenMode("7seg");
+    showDigits(m.digits); return;
+  }
   if (m.kind === "oled") {
+    oledSeenAt = Date.now();
     if (screenMode !== "oled") setScreenMode("oled");
     for (var k = 0; k < m.bytes.length && m.offset + k < 768; k++) oledImage[m.offset + k] = m.bytes[k];
     drawOled();
@@ -7204,8 +7232,6 @@ setFw(fwChosen || "bribes");
 $("heroArt").innerHTML = art("none");
 $("mode7").onclick = function () { wantScreen("7seg"); };
 $("modeOled").onclick = function () { wantScreen("oled"); };
-// Leaving the page in OLED mode would leave the 7-seg frozen: swap back on the way out
-window.addEventListener("pagehide", function () { if (screenMode === "oled" && output) output.send(HDR.concat([0x00, 0x04, 0xF7])); });
 $("port").onchange = function () { if (midi) usePort(); };
 updateStage();
 if (typeof module !== "undefined") module.exports = { parse: parse, art: art, ART: ART };
