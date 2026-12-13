@@ -2028,7 +2028,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v60 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v61 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -4086,6 +4086,18 @@ ART.chip = function () {
   var d = "", lv = [0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1];
   for (var i = 0; i < 12; i++) s += R(88 + i * 4.8, lv[i] ? 34 : 58, 4.6, 3, "#7dff6a");
   return s + R(10, 58, 64, 22, "#0e4a31", 2, ' stroke="#d9b45a" stroke-width=".8"') + R(4, 84, 152, 3, "#7dff6a", 0, ' opacity=".8"');
+};
+// BRASH101 in the picker (SHIFT + SYNTH, SYNTH MODE): engine 27, its panel small. Grey case, red section tabs,
+// a bank of sliders with white caps, the keys
+ENGINES.push(["BRASH101", "brash101"]);
+FAMILY_NAME.brash101 = "One oscillator monosynth";
+OPTION_ART.brash101 = "brash101"; OPTION_ART.bras = "brash101"; OPTION_ART.b101 = "brash101";
+ART.brash101 = function () {
+  var s = R(4, 14, 152, 74, "#8f918c", 5) + R(10, 20, 140, 40, "#1d1e20", 2) +
+    R(10, 20, 22, 5, "#e8372b") + R(36, 20, 44, 5, "#e8372b") + R(84, 20, 66, 5, "#e8372b");
+  var xs = [16, 24, 42, 50, 58, 66, 74, 90, 98, 106, 114, 122, 130, 138, 146], ys = [44, 38, 50, 34, 42, 46, 36, 40, 32, 48, 44, 38, 52, 36, 42];
+  for (var i = 0; i < xs.length; i++) s += R(xs[i] - 0.9, 29, 1.8, 27, "#000") + R(xs[i] - 2.8, ys[i] - 2, 5.6, 4, "#f2f2ee", 0.8);
+  return s + keys(10, 64, 140, 20, 19, "#f4f4f0", "#1d1e20");
 };
 function chipOscArt() {
   var s = '<rect x="2" y="6" width="156" height="88" rx="6" fill="#041207" stroke="#26262b"/>', lv = [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0];
