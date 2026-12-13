@@ -1516,11 +1516,13 @@ html[data-mode="classic"] main{padding-bottom:72px}
 /* Levers: a dark slot, a white paddle at the picked position, the positions beside it with a red LED on the one picked */
 #brashp .bctl.lv{width:auto;min-width:46px}
 #brashp .lvw{display:flex;align-items:stretch;gap:8px;height:var(--bh);padding:8px 0}
-#brashp .lvt{position:relative;width:12px;border-radius:6px;background:var(--well);box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.14)}
+#brashp .lvt{position:relative;touch-action:none;cursor:ns-resize;width:12px;border-radius:6px;background:var(--well);box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.14)}
 #brashp .lvh{position:absolute;left:-6px;width:24px;height:16px;margin-top:-8px;border-radius:3px;
   background:linear-gradient(#ffffff,#d9d9d3 55%,#a9aaa4);box-shadow:0 3px 4px rgba(0,0,0,.8),inset 0 -2px 0 rgba(0,0,0,.18);
   top:var(--y,50%);transition:top .1s cubic-bezier(.3,1.4,.6,1);display:none}
 #brashp .lv.set .lvh{display:block}
+#brashp .lvt::before{content:"";position:absolute;top:-8px;bottom:-8px;left:-14px;right:-8px}
+#brashp .lv.drag .lvh{background:linear-gradient(#fff,#ececE6 55%,#c4c5bf);box-shadow:0 0 12px rgba(255,106,61,.7),0 3px 4px rgba(0,0,0,.8)}
 #brashp .lvo{display:flex;flex-direction:column;justify-content:space-between}
 #brashp .lvo button{position:relative;background:none;border:0;padding:0 2px 0 12px;font:800 9px var(--mono);letter-spacing:.03em;color:var(--sub);text-align:left;cursor:pointer;
   min-height:18px;line-height:18px;white-space:nowrap;touch-action:manipulation}
@@ -2026,7 +2028,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v58 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v59 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -4971,6 +4973,33 @@ pBr.slider = function (c) {
     b.onclick = function () { if (c.get(P) < -1 || P.v[0] < 0) return; c.put(P, i); pBr.drawLevers(); };
     opts.appendChild(b); btns.push(b);
   });
+  // v59: the lever drags too: grab the paddle or its slot and slide, it clicks into the nearest position on the way
+  var track = w.querySelector(".lvt"), drag = null;
+  function at(e) {
+    var r = track.getBoundingClientRect();
+    return Math.max(0, Math.min(c.labels.length - 1, Math.floor((e.clientY - r.top) / r.height * c.labels.length)));
+  }
+  track.addEventListener("pointerdown", function (e) {
+    if (c.get(P) < -1 || P.v[0] < 0) return;
+    e.preventDefault();
+    try { track.setPointerCapture(e.pointerId); } catch (err) { /* Moves outside the slot still reach it */ }
+    drag = -1;
+    col.classList.add("drag");
+    move(e);
+  });
+  function move(e) {
+    if (drag === null) return;
+    var i = at(e);
+    if (i === drag) return;
+    drag = i;
+    if (c.get(P) !== i) c.put(P, i);
+    pBr.drawLevers();
+  }
+  function up() { if (drag === null) return; drag = null; col.classList.remove("drag"); pBr.drawLevers(); }
+  track.addEventListener("pointermove", move);
+  track.addEventListener("pointerup", up);
+  track.addEventListener("pointercancel", up);
+  track.addEventListener("lostpointercapture", up);
   P.levers.push({ c: c, col: col, btns: btns, h: w.querySelector(".lvh") });
   if (c.id >= 0 && !P.els[c.id]) P.els[c.id] = { type: "lever", col: col };
   return col;
