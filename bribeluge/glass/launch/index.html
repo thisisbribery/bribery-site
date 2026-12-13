@@ -1461,6 +1461,65 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #bsawp .bhint{color:#c9a6dd}
 @media (max-width:1180px){#bsawp .sword{font-size:48px} #bsawp .bctl.big{--kw:66px;--ks:56px;--bh:76px} #bsawp .acid{width:122px;height:128px}}
 
+/* ---- BRASH101 ---- */
+#brashp{--body:#4a4d51;--body2:#35373a;--plate:#2a2c2f;--line:#e6e6e2;--txt:#f4f4f0;--sub:#b9bcbf;--lab:#eeeeea;--val:#cfd2d4;
+  --stripe:#9aa0a6;--acc1:#e9e9e4;--acc2:#ff5a3c;
+  position:relative;border:0;border-radius:6px;color:var(--txt);margin-top:22px;padding:14px 14px 10px;overflow:visible;
+  background:linear-gradient(180deg,var(--body) 0,var(--body2) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 -2px 0 rgba(0,0,0,.35) inset,0 10px 24px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.6)}
+#brashp.red{--body:#b3261e;--body2:#7e1914;--plate:#3a1311;--stripe:#f0b2a8}
+#brashp.blue{--body:#2a5a9c;--body2:#1b3d6c;--plate:#132640;--stripe:#a9c4ea}
+#brashp::before{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;opacity:.22;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 0,rgba(255,255,255,.18),transparent 60%)}
+#brashp > *{position:relative;z-index:1}
+#brashp .shead{display:flex;align-items:center;gap:16px;margin:0 4px 10px}
+#brashp .sword{font:900 italic 28px/1 var(--sans);letter-spacing:.02em;color:var(--txt);text-shadow:0 1px 1px rgba(0,0,0,.7)}
+#brashp .sword i{font-style:normal;font-weight:300;letter-spacing:.06em}
+#brashp .ssub{font:700 9.5px var(--mono);letter-spacing:.24em;color:var(--sub);text-transform:uppercase;line-height:1.5}
+#brashp .ssub b{display:block;color:var(--txt);font-size:11px;letter-spacing:.3em}
+#brashp .sskin{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+#brashp .sskin button{font:800 10px var(--mono);letter-spacing:.08em;padding:4px 10px;border-radius:0;background:none;color:var(--sub)}
+#brashp .sskin button.on{background:var(--txt);color:#1c1b19}
+#brashp .bsecs{gap:0;align-items:stretch;flex-wrap:wrap;background:var(--plate);border-radius:3px;padding:2px 0;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+#brashp .bsecs + .bsecs{margin-top:8px}
+#brashp .bsec{flex:0 0 auto;border:0;border-left:1.5px solid rgba(255,255,255,.22);border-radius:0;box-shadow:none;background:none;
+  padding:4px 6px 4px;display:flex;flex-direction:column}
+#brashp .bsecs{justify-content:flex-start;row-gap:6px}
+#brashp .bsec > .bitems{justify-content:flex-start;gap:2px}
+#brashp .bsecs > .bsec:first-child{border-left:0}
+#brashp .bsec > .bt{order:-1;margin:0 0 6px;background:none;border:0;border-bottom:2px solid var(--stripe);color:var(--txt);
+  font:800 11.5px var(--sans);letter-spacing:.1em;text-align:center;padding-bottom:3px}
+#brashp .bsec.red > .bt{border-bottom-color:var(--acc2)}
+#brashp .bsec > .bt:empty{display:none}
+#brashp .bsec > .bitems{flex:1 1 auto;align-items:flex-end}
+#brashp .bl{font:800 9.5px var(--sans);letter-spacing:.04em;color:var(--lab);text-shadow:0 1px 1px rgba(0,0,0,.8)}
+#brashp .bv{font:700 9.5px var(--mono);color:var(--val);opacity:.85}
+#brashp .bhint{color:var(--sub)}
+#brashp .bctl{width:46px;--bh:132px}
+/* Sliders: the 101's black caps with a white line, a 0 to 10 scale beside the slot */
+#brashp .bs .slot{background:#0b0b0c;box-shadow:0 0 0 1px #111,0 1px 0 rgba(255,255,255,.12)}
+#brashp .bs .scale{background:repeating-linear-gradient(to bottom,rgba(255,255,255,.55) 0 1px,transparent 1px calc((100% - 1px) / 10))}
+#brashp .bs .cap{width:26px;margin-left:-13px;height:18px;border-radius:2px;background:linear-gradient(#3b3c3f,#141416);
+  box-shadow:0 2px 3px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.18)}
+#brashp .bs .cap::after{top:8px;height:2px;left:2px;right:2px;background:#f2f2ee}
+#brashp .bctl.drag .cap{background:linear-gradient(#55575b,#1d1e21);box-shadow:0 0 10px rgba(255,90,60,.6),0 2px 3px rgba(0,0,0,.8)}
+#brashp .bctl.alt{display:none}
+#brashp .bctl.alt.on{display:flex}
+/* Levers: a short throw switch, its positions printed beside it, the handle at the one picked */
+#brashp .bctl.lv{width:auto;min-width:44px}
+#brashp .lvw{display:flex;align-items:stretch;gap:9px;padding-left:5px;height:var(--bh);padding:6px 0}
+#brashp .lvt{position:relative;width:10px;border-radius:5px;background:#0b0b0c;box-shadow:0 0 0 1px #111,0 1px 0 rgba(255,255,255,.12)}
+#brashp .lvh{position:absolute;left:-5px;width:20px;height:14px;margin-top:-7px;border-radius:3px;background:linear-gradient(#e9e9e4,#a9aaa6);
+  box-shadow:0 2px 3px rgba(0,0,0,.8);top:var(--y,50%);transition:top .08s;display:none}
+#brashp .lv.set .lvh{display:block}
+#brashp .lvo{display:flex;flex-direction:column;justify-content:space-between}
+#brashp .lvo button{background:none;border:0;padding:0 2px;font:800 9px var(--mono);letter-spacing:.02em;color:var(--sub);text-align:left;cursor:pointer;
+  min-height:16px;line-height:16px;white-space:nowrap;touch-action:manipulation}
+#brashp .lvo button.on{color:var(--txt);text-shadow:0 0 6px rgba(255,255,255,.35)}
+#brashp .adsr{min-width:140px;--ac:#f4f4f0}
+#brashp .bsec.env{min-width:200px}
+
 /* ---- CHIP: a circuit board, the name on a DIP chip, a phosphor screen ---- */
 #chipp{position:relative;border:0;border-radius:6px;color:#e9f5e4;margin-top:22px;padding:16px 16px 10px;overflow:visible;
   --sec:rgba(2,20,12,.62);--secb:rgba(217,180,90,.45);--tbar:transparent;--ink2:#fff;--lab:#d9f2cf;--val:#7dff6a;
@@ -1901,6 +1960,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
       <div id="broogp" class="cpanel dk"></div>
       <div id="bsawp" class="cpanel dk arc"></div>
       <div id="chipp" class="cpanel dk arc"></div>
+      <div id="brashp" class="cpanel dk"></div>
       <div id="gold" class="frame" style="display:none"><div class="label">Gold knobs</div><div class="goldgrid"></div></div>
       <div id="sound" class="cpanel dk snd"></div>
       <div id="special" class="frame" style="display:none"><div class="label"></div><div class="sbody"></div></div>
@@ -1946,7 +2006,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v54 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v55 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -4806,6 +4866,138 @@ pCh.voice = function () { pCh.drawScope(); };
 DRUM_PANEL_LIST.push(pCh);
 wirePanelTouch(pCh, pCh.kind);
 
+/* BRASH101: the SH-101 style monosynth, its panel left to right as the instrument: CONTROLLER, MODULATOR, VCO, SOURCE
+   MIXER, VCF, VCA, ENV, then the bender, the Bribe mods and the output. The levers stand for Deluge settings: PWM moves
+   the PULSE WIDTH slider between the width and the LFO or envelope cables, VCA GATE sets the amp envelope to a gate,
+   VCA ENV makes it follow ENV, PORTA AUTO is legato glide, TRIG GATE is legato. */
+var BR_SKIN_KEY = "bribeluge-brash-skin";
+function brSemis(p) { return Math.round(p / PANEL_MAX * 96) - 48; }
+function brPos(s) { return Math.round((s + 48) / 96 * PANEL_MAX); }
+// A lever: labels top to bottom; get(P) the position shown (-1 none), put(P, i) what picking a position does
+function lv(n, labels, get, put, id) { return { lv: true, n: n, labels: labels, get: get, put: put, id: id === undefined ? -100 - labels.length * 7 - n.length : id }; }
+function brVal(P, id) { return P.v[id]; }
+// A lever that sets one control to one of a few values
+function lvIs(id, n, labels, vals) {
+  return lv(n, labels, function (P) { return vals.indexOf(brVal(P, id)); }, function (P, i) { P.set(id, vals[i], 600); }, id);
+}
+// The transpose levers: semitones on the tune scale, the nearest within a semitone
+function lvSemis(id, n, labels, semis) {
+  return lv(n, labels, function (P) { var v = brVal(P, id); if (v < 0) return -1; var s = brSemis(v); return semis.indexOf(s); },
+    function (P, i) { P.set(id, brPos(semis[i]), 600); }, id);
+}
+function brPwmMode(P) { return P.v[8] > 0 ? 0 : P.v[9] > 0 ? 2 : 1; } // 0 LFO, 1 MAN, 2 ENV
+function brGate(P) { return P.v[20] === 0 && P.v[22] >= PANEL_MAX - 1; }
+var pBr = new DrumPanel({
+  root: $("brashp"), kind: 19, n: 35,
+  head: '<div class="shead"><div class="sword">BRASH<i>101</i></div><div class="ssub"><b>MONOPHONIC</b>Synthesizer</div>' +
+    '<span class="sskin" role="group" aria-label="Panel look"><button type="button" data-s="grey">GREY</button>' +
+    '<button type="button" data-s="red">RED</button><button type="button" data-s="blue">BLUE</button></span></div>',
+  hint: "One VCO: pulse, saw, the sub (one or two octaves down, or two as a thin pulse) and noise on the SOURCE MIXER, into the 101 filter. VCA ENV: the loudness follows ENV; GATE: organ on / off. PORTA AUTO and TRIG GATE glide and hold the envelope on legato notes. The PULSE WIDTH slider is the width (MAN) or how far the LFO or ENV sweeps it.",
+  sections: [
+    { t: "Controller", row: 1, c: [{ id: 0, n: "Volume", k: "std" }, { id: 1, n: "Porta", k: "bten" },
+      lv("Mode", ["AUTO", "ON", "OFF"], function (P) { return P.v[1] < 0 ? -1 : P.v[1] === 0 ? 2 : P.v[28] === 3 ? 0 : 1; },
+        function (P, i) {
+          if (i === 2) { if (P.v[1] > 0) P.portaKept = P.v[1]; P.set(1, 0, 600); return; }
+          if (P.v[1] === 0) P.set(1, P.portaKept || Math.round(PANEL_MAX * 0.3), 600);
+          P.set(28, i === 0 ? 3 : 2, 600);
+        }),
+      lvSemis(2, "Transpose", ["H", "M", "L"], [12, 0, -12])] },
+    { t: "Modulator", row: 1, c: [{ id: 3, n: "Rate", k: "bten" }, lvIs(4, "Wave", ["TRI", "SQR", "S&H", "RND"], [1, 2, 4, 5])] },
+    { t: "VCO", row: 1, c: [{ id: 5, n: "Mod", k: "bten" }, lvSemis(6, "Range", ["2'", "4'", "8'", "16'"], [24, 12, 0, -12]),
+      { id: 7, n: "Pulse W", k: "bten", alt: 1 }, { id: 8, n: "Pulse W", k: "bten", alt: 0 }, { id: 9, n: "Pulse W", k: "bten", alt: 2 },
+      lv("PWM", ["LFO", "MAN", "ENV"], function (P) { return P.v[7] < 0 ? -1 : brPwmMode(P); },
+        function (P, i) {
+          var m = brPwmMode(P), now = Math.max(0, P.v[m === 0 ? 8 : m === 2 ? 9 : 7]);
+          if (i === m) return;
+          // The slider keeps its place: it becomes the width, or how far the LFO (around the middle) or ENV sweeps it
+          P.set(8, i === 0 ? Math.max(1, now) : 0, 600);
+          P.set(9, i === 2 ? Math.max(1, now) : 0, 600);
+          P.set(7, i === 1 ? now : i === 0 ? Math.round(now / 2) : 0, 600);
+        })] },
+    { t: "Source mixer", row: 1, c: [{ id: 10, n: "Pulse", k: "bten" }, { id: 11, n: "Saw", k: "bten" }, { id: 12, n: "Sub", k: "bten" },
+      { id: 13, n: "Noise", k: "bten" }, lvIs(14, "Sub osc", ["-1 OCT", "-2 OCT", "-2 THIN"], [0, 1, 2])] },
+    { t: "VCF", row: 1, c: [{ id: 15, n: "Freq", k: "bten" }, { id: 16, n: "Res", k: "bten" }, { id: 17, n: "Env", k: "bten" },
+      { id: 18, n: "Mod", k: "bten" }, { id: 19, n: "Kybd", k: "bten" }] },
+    { t: "VCA", row: 1, c: [lv("VCA", ["ENV", "GATE"], function (P) { return P.v[20] < 0 ? -1 : brGate(P) ? 1 : 0; },
+      function (P, i) {
+        if (i === 1) { P.set(20, 0, 600); P.set(21, 0, 600); P.set(22, PANEL_MAX, 600); P.set(23, Math.round(PANEL_MAX * 0.06), 600); return; }
+        for (var k = 0; k < 4; k++) if (P.v[24 + k] >= 0) P.set(20 + k, P.v[24 + k], 600);
+      })] },
+    { t: "Env", row: 1, cls: "env", c: [lv("Trig", ["G+T", "GATE"], function (P) { return P.v[28] === 2 ? 0 : P.v[28] === 3 ? 1 : -1; },
+      function (P, i) { P.set(28, i === 0 ? 2 : 3, 600); }),
+      { id: 24, n: "A", k: "bten" }, { id: 25, n: "D", k: "bten" }, { id: 26, n: "S", k: "bten" }, { id: 27, n: "R", k: "bten" }] },
+    { t: "Bender", red: true, row: 1, c: [{ id: 29, n: "VCF", k: "bten" }] },
+    { t: "Bribe mods", red: true, row: 1, c: [{ id: 30, n: "Slop", k: "ctl" }, { id: 31, n: "Drive", k: "std" },
+      lvIs(32, "Filter", ["101", "106"], [7, 4])] },
+    { t: "Output", row: 1, c: [{ id: 33, n: "Delay", k: "std" }, { id: 34, n: "Reverb", k: "std" }] }
+  ]
+});
+pBr.levers = [];
+// Sliders; the PULSE WIDTH sliders share a place, the one the PWM lever picks shown; levers where a slider would be
+pBr.slider = function (c) {
+  if (!c.lv) {
+    var col0 = DrumPanel.prototype.slider.call(this, c);
+    if (c.alt !== undefined) { col0.classList.add("alt"); col0.setAttribute("data-alt", c.alt); }
+    return col0;
+  }
+  var P = this, col = P.column(c);
+  col.classList.add("lv");
+  var w = col.querySelector(".bw");
+  w.innerHTML = '<div class="lvw"><div class="lvt"><span class="lvh"></span></div><div class="lvo"></div></div>';
+  var opts = w.querySelector(".lvo"), btns = [];
+  c.labels.forEach(function (l, i) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = l;
+    b.onclick = function () { if (c.get(P) < -1 || P.v[0] < 0) return; c.put(P, i); pBr.drawLevers(); };
+    opts.appendChild(b); btns.push(b);
+  });
+  P.levers.push({ c: c, col: col, btns: btns, h: w.querySelector(".lvh") });
+  if (c.id >= 0 && !P.els[c.id]) P.els[c.id] = { type: "lever", col: col };
+  return col;
+};
+pBr.drawLevers = function () {
+  var P = this;
+  if (P !== pBr) return; // The VOICE SPREAD row's stand-in
+  P.levers.forEach(function (L) {
+    var i = L.c.get(P), n = L.btns.length;
+    L.col.classList.toggle("set", i >= 0);
+    L.btns.forEach(function (b, k) { b.classList.toggle("on", k === i); });
+    if (i >= 0) L.h.style.setProperty("--y", ((i + 0.5) / n * 100).toFixed(1) + "%");
+  });
+  var m = P.v[7] < 0 ? 1 : brPwmMode(P);
+  Array.prototype.forEach.call(P.root.querySelectorAll(".bctl.alt"), function (el) { el.classList.toggle("on", +el.getAttribute("data-alt") === m); });
+};
+// Levers read several controls each (PORTA reads glide and the voice): any move redraws them all
+pBr.draw = function (id) {
+  var e = this.els[id];
+  if (!(e && e.type === "lever")) DrumPanel.prototype.draw.call(this, id);
+  if (this === pBr && this.built) this.drawLevers();
+};
+// VCA ENV: the loudness follows ENV, so a move on ENV (its sliders or its graph) moves the amp envelope too
+pBr.set = function (id, p, holdMs) {
+  var gateNow = this.v[20] >= 0 && brGate(this);
+  DrumPanel.prototype.set.call(this, id, p, holdMs);
+  if (id >= 24 && id <= 27 && !gateNow) DrumPanel.prototype.set.call(this, id - 4, p, holdMs);
+};
+pBr.afterDraw = function () {
+  if (!pBr.built) return;
+  if (!pBr.skinned) { pBr.skinned = true; setBrashSkin(brashSkin()); }
+  pBr.drawLevers();
+};
+function brashSkin() { try { return localStorage.getItem(BR_SKIN_KEY) || "grey"; } catch (e) { return "grey"; } }
+function setBrashSkin(s) {
+  try { localStorage.setItem(BR_SKIN_KEY, s); } catch (e) { /* Private window: just this visit */ }
+  pBr.root.classList.toggle("red", s === "red");
+  pBr.root.classList.toggle("blue", s === "blue");
+  Array.prototype.forEach.call(pBr.root.querySelectorAll(".sskin button"), function (b) { b.classList.toggle("on", b.getAttribute("data-s") === s); });
+}
+pBr.root.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".sskin button");
+  if (b) setBrashSkin(b.getAttribute("data-s"));
+});
+pBr.voice = function () { pBr.drawLevers(); };
+DRUM_PANEL_LIST.push(pBr);
+wirePanelTouch(pBr, pBr.kind);
+
 // ==== v34: every setting of the sound below the panels (SOUND 0x5B), the OSC PICKER and the effect type tiles ====
 // SOUND brings each setting of the synth or kit row being played (14-bit, a stepped one its choice) and which of them
 // this sound has. A move here goes back as 03 1B <id> <hi> <lo>. 03 1C <which> opens a setting on the Deluge (0 SYNTH
@@ -5239,7 +5431,7 @@ function spreadAttach(P) {
   var sec = document.createElement("div"); sec.className = "bsec spr";
   sec.innerHTML = '<div class="bt">VOICE SPREAD</div><div class="bitems"></div><div class="sprnote">POLY ONLY</div>';
   var items = sec.querySelector(".bitems");
-  items.appendChild(P === bruno ? S.slider({ id: 0, n: "Amount", k: "std" }) : S.knob({ id: 0, n: "Amount", k: "std", knob: true }));
+  items.appendChild(P === bruno || P === pBr ? S.slider({ id: 0, n: "Amount", k: "std" }) : S.knob({ id: 0, n: "Amount", k: "std", knob: true }));
   items.appendChild(S.buttons({ id: 1, n: "Mode", b: SPREAD_MODES.map(function (l) { return { l: l }; }), mode: "radio", vals: [0, 1, 2, 3] }));
   row.appendChild(sec);
   hint.parentNode.insertBefore(row, hint);
@@ -5278,6 +5470,7 @@ var ENV_PANELS = [
   [pBroog, [envSpec(24, 25, 26, -1, 30), envSpec(27, 28, 29, -1, 30)]],
   [pBs, [envAdsr(25), envAdsr(21)]],
   [pCh, [envAdsr(25), envAdsr(21)]],
+  [pBr, [envAdsr(24)]],
   [pRings, [envSpec(15, -1, -1, 9)]],
   [soundP, [envAdsr(30), envAdsr(34), envAdsr(38), envAdsr(42)]]
 ];
@@ -5391,7 +5584,7 @@ function envWire(gr) {
 }
 // Each panel: its envelopes (re)drawn on every knob move, here or on the Deluge; both added again after a rebuild
 ENV_PANELS.forEach(function (pe) { pe[0].envSpecs = pe[1]; });
-[bruno, brophet, wavet, pRings, pDx, pSubt, pFm, pRmod, pBroog, pBs, pCh, soundP].forEach(function (P) {
+[bruno, brophet, wavet, pRings, pDx, pSubt, pFm, pRmod, pBroog, pBs, pCh, pBr, soundP].forEach(function (P) {
   var build = P.build, draw = P.draw, synth = P !== soundP;
   P.build = function () {
     build.apply(this, arguments);
@@ -6302,8 +6495,8 @@ function parse(d) {
   if (kind === 0x54) return { kind: "diag", text: readName(d, 8).text };
   if (kind === 0x56) {
     // Which panel: 0 none, 1 BRUNO106, 2 BROPHET, 3 WAVE, 4 TRIBE, 5 CYC, 6 LXR, 7 GIN, 8 ULTRAKIK, 9 XIA, 10 BRIBERING,
-    // 11 303, 12 DX7, 13 SUBTRACTIVE, 14 FM, 15 RINGMOD, 16 BROOG, 17 BRIBERSAW, 18 CHIP
-    var bp = { kind: "panel", which: d[8], open: d[8] >= 1 && d[8] <= 18, v: [] };
+    // 11 303, 12 DX7, 13 SUBTRACTIVE, 14 FM, 15 RINGMOD, 16 BROOG, 17 BRIBERSAW, 18 CHIP, 19 BRASH101
+    var bp = { kind: "panel", which: d[8], open: d[8] >= 1 && d[8] <= 19, v: [] };
     if (!bp.open) return bp;
     for (var bq = 0, bn = d[9]; bq < bn && 11 + bq * 2 < d.length; bq++) bp.v.push((d[10 + bq * 2] << 7) | d[11 + bq * 2]);
     var bj = 10 + bp.v.length * 2;
