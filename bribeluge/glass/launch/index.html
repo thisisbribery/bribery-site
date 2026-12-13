@@ -1462,63 +1462,75 @@ html[data-mode="classic"] main{padding-bottom:72px}
 @media (max-width:1180px){#bsawp .sword{font-size:48px} #bsawp .bctl.big{--kw:66px;--ks:56px;--bh:76px} #bsawp .acid{width:122px;height:128px}}
 
 /* ---- BRASH101 ---- */
-#brashp{--body:#4a4d51;--body2:#35373a;--plate:#2a2c2f;--line:#e6e6e2;--txt:#f4f4f0;--sub:#b9bcbf;--lab:#eeeeea;--val:#cfd2d4;
-  --stripe:#9aa0a6;--acc1:#e9e9e4;--acc2:#ff5a3c;
-  position:relative;border:0;border-radius:6px;color:var(--txt);margin-top:22px;padding:14px 14px 10px;overflow:visible;
-  background:linear-gradient(180deg,var(--body) 0,var(--body2) 100%);
-  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 -2px 0 rgba(0,0,0,.35) inset,0 10px 24px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.6)}
-#brashp.red{--body:#b3261e;--body2:#7e1914;--plate:#3a1311;--stripe:#f0b2a8}
-#brashp.blue{--body:#2a5a9c;--body2:#1b3d6c;--plate:#132640;--stripe:#a9c4ea}
-#brashp::before{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;opacity:.22;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 0,rgba(255,255,255,.18),transparent 60%)}
+/* v56: the 101's printed panel: section names on white tabs over outlined boxes, 0-10 numbered slider scales, black caps,
+   white paddle levers with a red LED at the picked position, a wordmark bezel; Bribe additions on orange tabs */
+#brashp{--body:#4b4e52;--body2:#35373b;--end:#1e1f22;--line:rgba(240,240,234,.42);--tab:#ecece6;--tabt:#202124;--txt:#f4f4f0;
+  --sub:#b6b9bc;--lab:#f0f0ea;--val:#e4e4de;--bribe:#ff6a3d;--led:#ff3b2f;--well:#121315;
+  position:relative;border:0;border-radius:14px;color:var(--txt);margin-top:22px;padding:0 26px 12px;overflow:visible;
+  background:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px) 0 0/4px 4px,linear-gradient(180deg,var(--body) 0,var(--body2) 100%);
+  box-shadow:inset 14px 0 0 var(--end),inset -14px 0 0 var(--end),inset 15px 0 0 rgba(255,255,255,.08),inset -15px 0 0 rgba(255,255,255,.06),
+    0 1px 0 rgba(255,255,255,.14) inset,0 12px 26px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.6)}
+#brashp.red{--body:#c0281f;--body2:#8a1a14;--end:#3a0d0a;--tab:#f6f1ea;--tabt:#7e1813;--bribe:#ffd23c;--well:#2a0907}
+#brashp.blue{--body:#2d63ad;--body2:#1c4178;--end:#0c1a30;--tab:#eef2f8;--tabt:#163563;--well:#0a1526}
 #brashp > *{position:relative;z-index:1}
-#brashp .shead{display:flex;align-items:center;gap:16px;margin:0 4px 10px}
-#brashp .sword{font:900 italic 28px/1 var(--sans);letter-spacing:.02em;color:var(--txt);text-shadow:0 1px 1px rgba(0,0,0,.7)}
-#brashp .sword i{font-style:normal;font-weight:300;letter-spacing:.06em}
-#brashp .ssub{font:700 9.5px var(--mono);letter-spacing:.24em;color:var(--sub);text-transform:uppercase;line-height:1.5}
-#brashp .ssub b{display:block;color:var(--txt);font-size:11px;letter-spacing:.3em}
-#brashp .sskin{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+/* The bezel: wordmark, model line, power LED, looks */
+#brashp .shead{display:flex;align-items:center;gap:14px;margin:0 -12px 12px;padding:10px 14px 9px;border-radius:14px 14px 0 0;
+  background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.12));border-bottom:1px solid rgba(255,255,255,.12)}
+#brashp .sword{font:900 30px/1 var(--sans);letter-spacing:-.01em;color:var(--txt);text-shadow:0 1px 0 rgba(0,0,0,.6);display:flex;align-items:baseline;gap:2px}
+#brashp .sword i{font-style:normal;font-weight:900;font-size:30px;color:var(--txt);padding:0 6px;margin-left:5px;border:2.5px solid var(--txt);border-radius:4px;line-height:1.05}
+#brashp .ssub{font:800 10px var(--mono);letter-spacing:.32em;color:var(--sub);text-transform:uppercase;line-height:1.45}
+#brashp .ssub b{display:block;color:var(--txt);font-size:11px}
+#brashp .spow{display:flex;align-items:center;gap:6px;margin-left:auto;font:800 9px var(--mono);letter-spacing:.2em;color:var(--sub)}
+#brashp .spow i{width:9px;height:9px;border-radius:50%;background:var(--led);box-shadow:0 0 8px var(--led),inset 0 -1px 2px rgba(0,0,0,.4)}
+#brashp .sskin{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 #brashp .sskin button{font:800 10px var(--mono);letter-spacing:.08em;padding:4px 10px;border-radius:0;background:none;color:var(--sub)}
-#brashp .sskin button.on{background:var(--txt);color:#1c1b19}
-#brashp .bsecs{gap:0;align-items:stretch;flex-wrap:wrap;background:var(--plate);border-radius:3px;padding:2px 0;
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
-#brashp .bsecs + .bsecs{margin-top:8px}
-#brashp .bsec{flex:0 0 auto;border:0;border-left:1.5px solid rgba(255,255,255,.22);border-radius:0;box-shadow:none;background:none;
-  padding:4px 6px 4px;display:flex;flex-direction:column}
-#brashp .bsecs{justify-content:flex-start;row-gap:6px}
-#brashp .bsec > .bitems{justify-content:flex-start;gap:2px}
-#brashp .bsecs > .bsec:first-child{border-left:0}
-#brashp .bsec > .bt{order:-1;margin:0 0 6px;background:none;border:0;border-bottom:2px solid var(--stripe);color:var(--txt);
-  font:800 11.5px var(--sans);letter-spacing:.1em;text-align:center;padding-bottom:3px}
-#brashp .bsec.red > .bt{border-bottom-color:var(--acc2)}
+#brashp .sskin button.on{background:var(--tab);color:var(--tabt)}
+/* Sections: a white tab over an outlined box, as printed on the 101 */
+#brashp .bsecs{gap:10px 8px;align-items:stretch;flex-wrap:wrap;justify-content:flex-start;background:none;padding:0}
+#brashp .bsecs + .bsecs{margin-top:10px}
+#brashp .bsec{flex:0 0 auto;background:none;border:1.5px solid var(--line);border-top:0;border-radius:0 0 5px 5px;box-shadow:none;
+  padding:0 6px 6px;display:flex;flex-direction:column}
+#brashp .bsec > .bt{order:-1;margin:0 -7.5px 8px;background:var(--tab);color:var(--tabt);border:0;border-radius:3px 3px 0 0;
+  font:900 11px var(--sans);letter-spacing:.16em;text-align:center;padding:4px 8px 3px;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+#brashp .bsec.red > .bt{background:var(--bribe);color:#1d0b05}
 #brashp .bsec > .bt:empty{display:none}
-#brashp .bsec > .bitems{flex:1 1 auto;align-items:flex-end}
-#brashp .bl{font:800 9.5px var(--sans);letter-spacing:.04em;color:var(--lab);text-shadow:0 1px 1px rgba(0,0,0,.8)}
-#brashp .bv{font:700 9.5px var(--mono);color:var(--val);opacity:.85}
-#brashp .bhint{color:var(--sub)}
-#brashp .bctl{width:46px;--bh:132px}
-/* Sliders: the 101's black caps with a white line, a 0 to 10 scale beside the slot */
-#brashp .bs .slot{background:#0b0b0c;box-shadow:0 0 0 1px #111,0 1px 0 rgba(255,255,255,.12)}
-#brashp .bs .scale{background:repeating-linear-gradient(to bottom,rgba(255,255,255,.55) 0 1px,transparent 1px calc((100% - 1px) / 10))}
-#brashp .bs .cap{width:26px;margin-left:-13px;height:18px;border-radius:2px;background:linear-gradient(#3b3c3f,#141416);
-  box-shadow:0 2px 3px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.18)}
-#brashp .bs .cap::after{top:8px;height:2px;left:2px;right:2px;background:#f2f2ee}
-#brashp .bctl.drag .cap{background:linear-gradient(#55575b,#1d1e21);box-shadow:0 0 10px rgba(255,90,60,.6),0 2px 3px rgba(0,0,0,.8)}
+#brashp .bsec > .bitems{flex:1 1 auto;align-items:flex-end;justify-content:flex-start;gap:3px}
+#brashp .bl{font:900 9.5px var(--sans);letter-spacing:.06em;color:var(--lab);text-shadow:0 1px 1px rgba(0,0,0,.8)}
+#brashp .bv{font:700 9px var(--mono);color:var(--val);background:rgba(0,0,0,.32);border-radius:3px;padding:0 4px;margin-top:3px;min-width:22px;text-align:center;line-height:14px}
+#brashp .bctl.lv .bv{background:none}
+#brashp .bhint{color:var(--sub);margin-top:10px}
+#brashp .bctl{width:48px;--bh:140px}
+/* Sliders: a dark well, numbers 10 / 5 / 0 beside the scale, black caps with a white line */
+#brashp .bs .slot{width:6px;margin-left:-3px;background:var(--well);border-radius:3px;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.14)}
+#brashp .bs .scale{left:4px;width:7px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.6) 0 1px,transparent 1px calc((100% - 1px) / 10))}
+#brashp .bs::before,#brashp .bs::after,#brashp .bs .scale::after{position:absolute;left:-4px;font:700 7.5px/1 var(--mono);color:var(--sub);pointer-events:none}
+#brashp .bs::before{content:"10";top:4px}
+#brashp .bs::after{content:"0";bottom:4px;left:-1px}
+#brashp .bs .scale::after{content:"5";top:50%;margin-top:-4px;left:-6px}
+#brashp .bs .cap{width:28px;margin-left:-14px;height:18px;border-radius:2px;background:linear-gradient(#45464a,#151517 60%,#0c0c0d);
+  box-shadow:0 3px 4px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.6)}
+#brashp .bs .cap::after{top:8px;height:2px;left:3px;right:3px;background:#f4f4ee}
+#brashp .bctl.drag .cap{background:linear-gradient(#5a5c60,#1d1e21);box-shadow:0 0 12px rgba(255,106,61,.7),0 3px 4px rgba(0,0,0,.8)}
 #brashp .bctl.alt{display:none}
 #brashp .bctl.alt.on{display:flex}
-/* Levers: a short throw switch, its positions printed beside it, the handle at the one picked */
-#brashp .bctl.lv{width:auto;min-width:44px}
-#brashp .lvw{display:flex;align-items:stretch;gap:9px;padding-left:5px;height:var(--bh);padding:6px 0}
-#brashp .lvt{position:relative;width:10px;border-radius:5px;background:#0b0b0c;box-shadow:0 0 0 1px #111,0 1px 0 rgba(255,255,255,.12)}
-#brashp .lvh{position:absolute;left:-5px;width:20px;height:14px;margin-top:-7px;border-radius:3px;background:linear-gradient(#e9e9e4,#a9aaa6);
-  box-shadow:0 2px 3px rgba(0,0,0,.8);top:var(--y,50%);transition:top .08s;display:none}
+/* Levers: a dark slot, a white paddle at the picked position, the positions beside it with a red LED on the one picked */
+#brashp .bctl.lv{width:auto;min-width:46px}
+#brashp .lvw{display:flex;align-items:stretch;gap:8px;height:var(--bh);padding:8px 0}
+#brashp .lvt{position:relative;width:12px;border-radius:6px;background:var(--well);box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.14)}
+#brashp .lvh{position:absolute;left:-6px;width:24px;height:16px;margin-top:-8px;border-radius:3px;
+  background:linear-gradient(#ffffff,#d9d9d3 55%,#a9aaa4);box-shadow:0 3px 4px rgba(0,0,0,.8),inset 0 -2px 0 rgba(0,0,0,.18);
+  top:var(--y,50%);transition:top .1s cubic-bezier(.3,1.4,.6,1);display:none}
 #brashp .lv.set .lvh{display:block}
 #brashp .lvo{display:flex;flex-direction:column;justify-content:space-between}
-#brashp .lvo button{background:none;border:0;padding:0 2px;font:800 9px var(--mono);letter-spacing:.02em;color:var(--sub);text-align:left;cursor:pointer;
-  min-height:16px;line-height:16px;white-space:nowrap;touch-action:manipulation}
-#brashp .lvo button.on{color:var(--txt);text-shadow:0 0 6px rgba(255,255,255,.35)}
-#brashp .adsr{min-width:140px;--ac:#f4f4f0}
-#brashp .bsec.env{min-width:200px}
+#brashp .lvo button{position:relative;background:none;border:0;padding:0 2px 0 12px;font:800 9px var(--mono);letter-spacing:.03em;color:var(--sub);text-align:left;cursor:pointer;
+  min-height:18px;line-height:18px;white-space:nowrap;touch-action:manipulation}
+#brashp .lvo button::before{content:"";position:absolute;left:1px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:rgba(0,0,0,.45);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+#brashp .lvo button.on{color:var(--txt)}
+#brashp .lvo button.on::before{background:var(--led);box-shadow:0 0 6px var(--led)}
+#brashp .adsr{min-width:150px;--ac:#f4f4f0}
+#brashp .bsec.env{min-width:210px}
+@media (max-width:1180px){#brashp{padding:0 20px 10px} #brashp .bctl{width:40px} #brashp .bs .cap{width:24px;margin-left:-12px} #brashp .sword,#brashp .sword i{font-size:24px} #brashp .bl{font-size:8px;letter-spacing:0} #brashp .bctl{width:42px}}
 
 /* ---- CHIP: a circuit board, the name on a DIP chip, a phosphor screen ---- */
 #chipp{position:relative;border:0;border-radius:6px;color:#e9f5e4;margin-top:22px;padding:16px 16px 10px;overflow:visible;
@@ -2006,7 +2018,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v55 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v56 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -4888,8 +4900,8 @@ function lvSemis(id, n, labels, semis) {
 function brPwmMode(P) { return P.v[8] > 0 ? 0 : P.v[9] > 0 ? 2 : 1; } // 0 LFO, 1 MAN, 2 ENV
 function brGate(P) { return P.v[20] === 0 && P.v[22] >= PANEL_MAX - 1; }
 var pBr = new DrumPanel({
-  root: $("brashp"), kind: 19, n: 35,
-  head: '<div class="shead"><div class="sword">BRASH<i>101</i></div><div class="ssub"><b>MONOPHONIC</b>Synthesizer</div>' +
+  root: $("brashp"), kind: 19, n: 36,
+  head: '<div class="shead"><div class="sword">BRASH<i>101</i></div><div class="ssub"><b>MONOPHONIC</b>Synthesizer</div><span class="spow"><i></i>POWER</span>' +
     '<span class="sskin" role="group" aria-label="Panel look"><button type="button" data-s="grey">GREY</button>' +
     '<button type="button" data-s="red">RED</button><button type="button" data-s="blue">BLUE</button></span></div>',
   hint: "One VCO: pulse, saw, the sub (one or two octaves down, or two as a thin pulse) and noise on the SOURCE MIXER, into the 101 filter. VCA ENV: the loudness follows ENV; GATE: organ on / off. PORTA AUTO and TRIG GATE glide and hold the envelope on legato notes. The PULSE WIDTH slider is the width (MAN) or how far the LFO or ENV sweeps it.",
@@ -4929,7 +4941,7 @@ var pBr = new DrumPanel({
     { t: "Bender", red: true, row: 1, c: [{ id: 29, n: "VCF", k: "bten" }] },
     { t: "Bribe mods", red: true, row: 1, c: [{ id: 30, n: "Slop", k: "ctl" }, { id: 31, n: "Drive", k: "std" },
       lvIs(32, "Filter", ["101", "106"], [7, 4])] },
-    { t: "Output", row: 1, c: [{ id: 33, n: "Delay", k: "std" }, { id: 34, n: "Reverb", k: "std" }] }
+    { t: "Effects", red: true, row: 1, c: [{ id: 33, n: "Delay", k: "std" }, { id: 35, n: "Fdbk", k: "std" }, { id: 34, n: "Reverb", k: "std" }] }
   ]
 });
 pBr.levers = [];
@@ -5589,7 +5601,7 @@ ENV_PANELS.forEach(function (pe) { pe[0].envSpecs = pe[1]; });
   P.build = function () {
     build.apply(this, arguments);
     envAttach(this);
-    if (synth) spreadAttach(this);
+    if (synth && this !== pBr) spreadAttach(this); // BRASH101 is mono: no voice spread
   };
   P.draw = function (id) {
     draw.call(this, id);
