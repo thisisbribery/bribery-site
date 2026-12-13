@@ -1841,7 +1841,7 @@ body.waiting #hero{display:none}
   color:var(--pink);text-shadow:0 0 18px var(--pink-glow),0 0 2px var(--pink);animation:waitFlash 1.2s steps(1) infinite}
 @keyframes waitSpin{to{transform:rotate(360deg)}}
 @keyframes waitFlash{0%,58%{opacity:1}59%,100%{opacity:.12}}
-@media (prefers-reduced-motion:reduce){#waitc .wface{animation:none}}
+@media (prefers-reduced-motion:reduce){#waitc .wface,#waitc .wtxt,#hello .hface.charge,#hello .htex{animation:none}}
 </style>
 </head>
 <body data-bx-page="companion" data-bx-no-top class="waiting">
@@ -2028,7 +2028,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v62 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v63 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -3713,7 +3713,10 @@ DrumPanel.prototype.send = function (id, p) {
   P.timer = setTimeout(function () {
     P.timer = 0;
     var d = P.dirty; P.dirty = {};
-    Object.keys(d).forEach(function (k) { var q = d[k]; tx([0x03, 0x14, P.kind, +k, (q >> 7) & 0x7F, q & 0x7F]); });
+    Object.keys(d).forEach(function (k) {
+      var q = valueOut(P.kind, +k, d[k]);
+      if (q >= 0) tx([0x03, 0x14, P.kind, +k, (q >> 7) & 0x7F, q & 0x7F]);
+    });
   }, 25);
 };
 // Knobs: c.big, c.steps + c.names (a stepped knob reading out names), and --f on the knob for an LED ring or arc
@@ -5055,7 +5058,19 @@ pBr.draw = function (id) {
 pBr.set = function (id, p, holdMs) {
   var gateNow = this.v[20] >= 0 && brGate(this);
   DrumPanel.prototype.set.call(this, id, p, holdMs);
-  if (id >= 24 && id <= 27 && !gateNow) DrumPanel.prototype.set.call(this, id - 4, p, holdMs);
+  if (id >= 24 && id <= 27 && !gateNow) {
+    (this.mirrored || (this.mirrored = {}))[id - 4] = true;
+    DrumPanel.prototype.set.call(this, id - 4, p, holdMs);
+  }
+};
+// A drag holds ENV until it ends; the amp envelope it was copied to is let go with it, or the Deluge's own values
+// for the amp stage would never show again
+pBr.holdFor = function (id, ms) {
+  DrumPanel.prototype.holdFor.call(this, id, ms);
+  if (id >= 24 && id <= 27 && ms !== Infinity && this.mirrored && this.mirrored[id - 4]) {
+    this.mirrored[id - 4] = false;
+    DrumPanel.prototype.holdFor.call(this, id - 4, ms);
+  }
 };
 pBr.afterDraw = function () {
   if (!pBr.built) return;
@@ -5335,7 +5350,10 @@ SoundPanel.prototype.send = function (id, p) {
   P.timer = setTimeout(function () {
     P.timer = 0;
     var d = P.dirty; P.dirty = {};
-    Object.keys(d).forEach(function (k) { var q = d[k]; tx([0x03, 0x1B, +k, (q >> 7) & 0x7F, q & 0x7F]); });
+    Object.keys(d).forEach(function (k) {
+      var q = valueOut("sound", +k, d[k]);
+      if (q >= 0) tx([0x03, 0x1B, +k, (q >> 7) & 0x7F, q & 0x7F]);
+    });
   }, 25);
 };
 // A dropdown: the setting's name on a button. Effect types open their picture tiles, oscillator types the OSC PICKER
@@ -5362,7 +5380,7 @@ SoundPanel.prototype.popList = function (anchor, c) {
   var pop = document.createElement("div"); pop.className = "sddpop"; pop.forId = c.id;
   var top = c.id === 58 && !P.kit ? 3 : c.dd.length - 1; // CHOKE only on a kit row
   c.dd.forEach(function (name, i) {
-    if (i > top) return;
+    if (i > top || layoutGone("sound", c.id, i)) return; // Not in this firmware (an older one's lists)
     var o = document.createElement("button"); o.type = "button"; o.textContent = name;
     if (i === P.v[c.id]) o.className = "sel";
     o.onclick = function (e) { e.stopPropagation(); P.set(c.id, i, 800); pop.remove(); };
@@ -5630,6 +5648,7 @@ function envWire(gr) {
     if (p !== P.v[id]) P.set(id, p, Infinity);
   }
   gr.svg.addEventListener("pointerdown", function (e) {
+    if (drag) return; // One finger at a time on a graph: a second would take over the first one's hold
     var t = e.target.closest && e.target.closest("[data-k]");
     if (!t || t.classList.contains("fixed") || !gr.L) return;
     var k = t.getAttribute("data-k"), ids = k === "a" ? [sp.a] : k === "d" ? [sp.d, sp.s] : [sp.r];
@@ -6395,6 +6414,7 @@ function setFw(m) {
 }
 function setDetected(m) {
   fwDetected = m;
+  if (m === "stock") { try { helloAnswered(false); } catch (err) { /* Never in the way */ } }
   $("fwStock").classList.toggle("det", m === "stock");
   $("fwBribes").classList.toggle("det", m === "bribes");
   if (!fwChosen && m !== fwMode) setFw(m);
@@ -6443,6 +6463,67 @@ function readName(d, i) {
   for (var k = 0; k < n; k++) s += String.fromCharCode(d[i + 1 + k]);
   return { text: s, next: i + 1 + n };
 }
+
+// ---- The firmware's list layout. The LPF mode and the osc type go back and forth as numbers, and new ones went in
+// the middle: CHIP (osc and LPF) in v1.66, BRASH101 (LPF) in v1.67. The page's lists (DL_LPF, SND_LPF, DL_OSC, SND_OSC)
+// are the newest; for older firmware each number is moved past what it doesn't have.
+// Layout 2: v1.67 and later (everything). 1: v1.66.x (no BRASH101 LPF). 0: v1.65 and before (no CHIP at all).
+// Firmware that sends FEATURES (0x5D) says so with its level (1 and up = layout 2). Before that, Glass works it out:
+// a sample, DX7 or drum engine sound's osc type number says whether CHIP is in the osc list (no = layout 0), and the
+// BRASH101 engine or panel, or the CHIP panel, say it's newer. v1.66.x and v1.67+ look the same until then, so with
+// nothing to go on the page takes layout 2.
+var fwLevel = -1, fwLayout = 2;
+var LAYOUT_GONE = { lpf: [[6, 7], [7], []], osc: [[8], [], []] }; // Page numbers each layout lacks
+var LAYOUT_IDS = { sound: { 0: "osc", 6: "osc", 21: "lpf" }, 13: { 0: "osc", 4: "osc", 13: "lpf" }, 15: { 0: "osc", 3: "osc", 11: "lpf" } };
+// Delay time knobs: the firmware sends the delay's rate, where up is shorter. These show it turned over, as BRASH101's
+// Time (which the firmware turns itself), so up is a longer time on every panel: 303, BRIBERSAW, CHIP
+var FLIP_IDS = { 11: { 23: 1 }, 17: { 34: 1 }, 18: { 33: 1 } };
+function layoutGone(key, id, v) {
+  var l = LAYOUT_IDS[key] && LAYOUT_IDS[key][id];
+  return !!l && LAYOUT_GONE[l][fwLayout].indexOf(v) >= 0;
+}
+// From the firmware's number to the page's
+function valueIn(key, id, v) {
+  if (v < 0) return v;
+  if (FLIP_IDS[key] && FLIP_IDS[key][id]) return PANEL_MAX - Math.min(v, PANEL_MAX);
+  var l = LAYOUT_IDS[key] && LAYOUT_IDS[key][id];
+  if (!l) return v;
+  LAYOUT_GONE[l][fwLayout].forEach(function (g) { if (v >= g) v++; });
+  return v;
+}
+// From the page's number to the firmware's: -1 = this firmware doesn't have it, send nothing
+function valueOut(key, id, v) {
+  if (FLIP_IDS[key] && FLIP_IDS[key][id]) return PANEL_MAX - v;
+  var l = LAYOUT_IDS[key] && LAYOUT_IDS[key][id];
+  if (!l) return v;
+  var gone = LAYOUT_GONE[l][fwLayout];
+  if (gone.indexOf(v) >= 0) return -1;
+  return v - gone.filter(function (g) { return g < v; }).length;
+}
+var lastSoundRaw = null, lastPanelRaw = null;
+function setLayout(n) {
+  if (n === fwLayout) return;
+  fwLayout = n;
+  // Show the last SOUND and PANEL again, read the new way (the Deluge only sends them when something moves)
+  var sr = lastSoundRaw, pr = lastPanelRaw;
+  if (sr) onMessage({ data: sr });
+  if (pr) onMessage({ data: pr });
+}
+// What a message says about the layout, from firmware that doesn't send its level
+function learnLayout(m) {
+  if (fwLevel >= 1) return;
+  if (m.kind === "state" && m.osc0 !== 0x7F) {
+    // Where SAMPLE (9), DX7 (10) and DRUM SYNTH (11) are in the page's list, against what this sound says
+    var at = m.engine === 0x7E ? 9 : m.engine === 0x7C ? 10 : m.engine < 0x7A ? 11 : -1;
+    if (m.engine === 27) setLayout(2); // BRASH101
+    else if (at >= 0 && m.osc0 === at - 1) setLayout(0);
+    else if (at >= 0 && m.osc0 === at && fwLayout === 0) setLayout(2);
+  }
+  if (m.kind === "rows" && m.rows.indexOf(27) >= 0) setLayout(2);
+  if (m.kind === "panel" && (m.which === 19 || (m.which === 18 && fwLayout === 0))) setLayout(2);
+}
+// A new connection: nothing known yet
+function resetLayout() { fwLevel = -1; lastSoundRaw = lastPanelRaw = null; fwLayout = 2; }
 
 // Exposed for offline tests
 function parse(d) {
@@ -6699,6 +6780,7 @@ function parse(d) {
     t.ok = d[j] === 0xF7;
     return t;
   }
+  if (kind === 0x5D) return { kind: "features", version: d[7], level: d[8] }; // Firmware with a feature level (see fwLayout)
   if (kind === 0x43) {
     var count = d[8], list = [];
     for (var r = 0; r < count; r++) list.push(d[9 + r]);
@@ -6716,7 +6798,21 @@ function onMessage(ev) {
   if (!m) return;
   lastMessageAt = Date.now();
   // Anything but the display mirror only comes from Bribes firmware
-  if (m.kind !== "seg" && m.kind !== "oled" && fwDetected !== "bribes") setDetected("bribes");
+  if (m.kind !== "seg" && m.kind !== "oled") {
+    if (fwDetected !== "bribes") setDetected("bribes");
+    try { helloAnswered(true); } catch (err) { /* The animation never holds up a message */ }
+  }
+  // The firmware's numbers to the page's: its list layout, and the delay time knobs turned over
+  learnLayout(m);
+  if (m.kind === "sound") {
+    lastSoundRaw = ev.data;
+    if (m.open) m.v = m.v.map(function (v, id) { return valueIn("sound", id, v); });
+  }
+  if (m.kind === "panel") {
+    lastPanelRaw = ev.data;
+    if (m.open) m.v = m.v.map(function (v, id) { return valueIn(m.which, id, v); });
+  }
+  if (m.kind === "state" && m.osc0 !== 0x7F) m.osc0 = valueIn("sound", 0, m.osc0);
   if (m.kind === "seg") {
     // Right after asking for the OLED view a 7SEG frame or two can still arrive: don't flip back for those
     if (screenMode !== "7seg" && !(screenPref === "oled" && Date.now() - oledAskedAt < 2500)) setScreenMode("7seg");
@@ -6756,6 +6852,10 @@ function onMessage(ev) {
   case "beat": beatAt = { phase: m.phase, time: performance.now() }; return;
   case "kitSamples": showKitSamples(m.rows); return;
   case "kitActive": showKitActive(m.bits); return;
+  case "features":
+    fwLevel = m.level;
+    if (m.level >= 1) setLayout(2); // Level 1 is layout 2; a later level is newer than this page knows: its newest
+    return;
   case "state":
     if (lastSeq >= 0 && m.seq !== ((lastSeq + 1) & 0x7F)) dropped++;
     lastSeq = m.seq; stateCount++;
@@ -6803,8 +6903,12 @@ function usePort() {
     midi.inputs.forEach(function (i) { if (!input && i.name === output.name) input = i; });
     if (!input) midi.inputs.forEach(function (i) { if (!input && /deluge/i.test(i.name)) input = i; });
   }
-  if (!output || !input) { setStatus(output ? "Pick the Deluge port" : noDelugeText(), "bad"); helloFound(null); return; }
-  helloFound(output);
+  if (!output || !input) {
+    setStatus(output ? "Pick the Deluge port" : noDelugeText(), "bad");
+    try { helloFound(null); } catch (err) { helloWaiting(true); }
+    return;
+  }
+  resetLayout();
   input.onmidimessage = onMessage;
   // Clock and MIDI Follow feedback can come out of any Deluge port
   midi.inputs.forEach(function (i) {
@@ -6815,6 +6919,8 @@ function usePort() {
   startDetect();
   sendDisplay(true);
   setStatus("Asked " + output.name + " for state...", "warn");
+  // The hello last, and on its own: nothing in it can stop the connection above
+  try { helloFound(output); } catch (err) { try { helloHide(); } catch (e2) { /* Leave it */ } }
 }
 
 // ---- Hello. No Deluge: the acid smiley from the 303 / BRIBERSAW panels spins in the stage with a blank mouth and no
@@ -6901,6 +7007,7 @@ function helloReset() {
 // Timeline, ms from the start
 var HT = { in: 380, grin: 760, brows: 960, brk: 1280, word: 1360, con: 1750, end: 3500 };
 function helloPlay() {
+  if (reducedMotion()) { helloWaiting(false); helloHide(); return; } // No show: straight to the page
   var h = $("hello"), face = h.querySelector(".hface"), word = h.querySelector(".hword");
   clearTimeout(helloTimer); helloTimer = null; cancelAnimationFrame(helloRaf);
   // Where the waiting face is now (spin included), so the big one can grow out of it
@@ -7145,18 +7252,29 @@ function helloGrains(G, cv, t) {
   G.g.putImageData(G.img, 0, 0);
 }
 
-// Called once the Deluge's ports are matched: play for a newly found Deluge, else just lift the black cover
+// Called once the Deluge's ports are matched. A newly found Deluge port: the waiting face stays until its firmware
+// answers (helloAnswered), as any port named Deluge shows up here, Bribes or not. Else just lift the black cover.
+var helloPending = null;
 function helloFound(port) {
-  if (port && /deluge/i.test(port.name) && port.id !== helloFor) { helloFor = port.id; helloPlay(); }
-  else {
-    if (!port || !/deluge/i.test(port.name)) { helloFor = null; helloWaiting(true); }
-    if (!helloRaf) helloHide();
-  }
+  var deluge = port && /deluge/i.test(port.name);
+  if (deluge && port.id !== helloFor) { helloFor = null; helloPending = port.id; helloWaiting(true); }
+  else if (!deluge) { helloFor = null; helloPending = null; helloWaiting(true); }
+  if (!helloRaf) helloHide();
 }
+// The first reply on that port: BRIBELUGE CONNECTED for Bribes firmware (true), the waiting face just goes for stock
+function helloAnswered(bribes) {
+  if (!helloPending || !output || output.id !== helloPending) return;
+  helloFor = helloPending; helloPending = null;
+  if (bribes) helloPlay();
+  else { helloWaiting(false); helloHide(); }
+}
+function reducedMotion() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 // Port gone: the waiting face comes back and the next time it shows up counts as a new connection
 function helloPortChange(e) {
   var p = e && e.port;
-  if (p && p.type === "output" && p.state === "disconnected" && p.id === helloFor) { helloFor = null; helloWaiting(true); }
+  if (p && p.type === "output" && p.state === "disconnected" && (p.id === helloFor || p.id === helloPending)) {
+    helloFor = null; helloPending = null; helloWaiting(true);
+  }
 }
 $("hello").onclick = helloHide;
 
