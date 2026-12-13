@@ -44,7 +44,8 @@ sub("New style, site shell and both-modes rules",
     r'\n<style data-bx="new">.*?</style>\n<link rel="stylesheet" href="/assets/site\.css">\n'
     r'<script src="/assets/site\.js"></script>\n<style>\n/\* Both modes:.*?</style>\n',
     "\n", flags=re.S)
-sub("body attributes", r'<body data-bx-page="companion" data-bx-no-top>', "<body>")
+# The page's own body class (waiting, v54+) stays; only the site's data attributes go
+sub("body attributes", r'<body data-bx-page="companion" data-bx-no-top( class="[^"]*")?>', r"<body\1>")
 # The coin is in the repo's own assets/
 sub("coin images", r'src="/assets/coin-(front|back)\.png"', r'src="assets/coin-\1.png"', count=2)
 # Top bar: the Help link (a site page) becomes the firmware link

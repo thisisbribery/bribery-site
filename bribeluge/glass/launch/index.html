@@ -1716,6 +1716,13 @@ html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04
 #hello.play .hglow{opacity:1}
 #hello .hword{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --bx-teal:#19ffe0;--bx-ink:#f4f1ec;--bx-pink:#ff1fd6;--bx-pink-glow:rgba(255,31,214,.45)}
+/* The site's wordmark (.bx-mega + .bx-glitch), here too so the repo copy without the site shell matches */
+#hello .hword{font-weight:900;line-height:.8;letter-spacing:-.045em;color:#ff1fd6;white-space:nowrap;text-transform:uppercase;
+  text-shadow:0 0 40px rgba(255,31,214,.45);pointer-events:none}
+#hello .hword::before,#hello .hword::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+  pointer-events:none;text-shadow:none;clip-path:inset(100% 0 0 0)}
+#hello .hword::before{color:#19ffe0;mix-blend-mode:screen}
+#hello .hword::after{color:#f4f1ec;mix-blend-mode:difference}
 #hello .hword.on{opacity:1;animation:helloIn .5s steps(1) both}
 #hello .hword.on::before{animation:helloSlice1 1.1s steps(1) 2 forwards}
 #hello .hword.on::after{animation:helloSlice2 1.1s steps(1) 2 forwards}
