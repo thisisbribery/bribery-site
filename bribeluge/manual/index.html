@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual · BRIBELUGE v1.74 · BRIBERY</title>
+<title>Manual · BRIBELUGE v1.75 · BRIBERY</title>
 <meta name="description" content="The full Bribeluge manual: every feature of the Deluge Bribes firmware, with controls, install steps and quick reference.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="BRIBELUGE manual">
@@ -95,7 +95,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <body class="bx" data-bx-page="bribeluge" data-bx-foot>
 <div id="top"></div>
 <header class="m-hero">
-  <p class="bx-kicker">Bribeluge v1.74 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
+  <p class="bx-kicker">Bribeluge v1.75 <span>/</span> Deluge firmware <span>/</span> Full manual</p>
   <h1 class="bx-mega bx-glitch" data-text="MANUAL" data-fit><span class="bx-fit">MANUAL</span></h1>
   <div class="bx-ctas">
     <a class="bx-btn bx-solid" href="#download" data-bx-download>Download</a>
@@ -159,6 +159,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><a href="#43-chip"><span>43</span>CHIP</a></li>
 <li><a href="#44-brash101"><span>44</span>BRASH101</a></li>
 <li><a href="#45-chop"><span>45</span>CHOP</a></li>
+<li><a href="#46-autoslice"><span>46</span>AUTOSLICE</a></li>
 <li><a href="#quick-reference"><span></span>Quick reference</a></li>
 <li><a href="#about"><span></span>About</a></li>
 <li><a href="#changelog"><span></span>Changelog</a></li>
@@ -177,7 +178,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Bribeluge is an unofficial modified firmware for the Synthstrom Deluge, rebased on the latest official community firmware release (CFW v1.3.0, Derbyshire) from <a href="https://delugecommunity.com/" target="_blank" rel="noopener">delugecommunity.com</a>, with thanks to <a href="https://github.com/SynthstromAudible/DelugeFirmware/graphs/contributors" target="_blank" rel="noopener">everyone who has contributed to it</a>.</p>
 <p>I build Bribeluge for those who want more wonk, more destruction options, more speed, and a "studio in a box" mentality. I could not have done any of this without the incredible work of the original Deluge creators, Rohan Hill and <a href="https://synthstrom.com/" target="_blank" rel="noopener">Synthstrom Audible</a>, and the tireless work of the community firmware team ever since the Deluge was open sourced.</p>
 <p><strong>Built on the community firmware:</strong> Bribeluge is a set of additions. The firmware underneath is the work of Rohan Hill and Synthstrom Audible, who made the Deluge and open sourced its firmware, and of the volunteers who have built the <a href="https://delugecommunity.com/" target="_blank" rel="noopener">Deluge Community Firmware</a> since. Anything Bribeluge does that isn't in the numbered list below is theirs, not mine: see the community firmware's own <a href="https://github.com/SynthstromAudible/DelugeFirmware/blob/v1.3.0/docs/community_features.md" target="_blank" rel="noopener">feature list</a>. More in <a href="#design-and-credit">Design and credit</a>.</p>
-<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.74" target="_blank" rel="noopener"><code>bribes-v1.74</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.74" target="_blank" rel="noopener">v1.74 release</a>. See <a href="#source-code">Source code</a>.</p>
+<p><strong>Source code (GPL-3.0):</strong> the complete source, with the community firmware's full history and contributors, is at <a href="https://github.com/thisisbribery/DelugeFirmware" target="_blank" rel="noopener">thisisbribery/DelugeFirmware</a>, a fork of the community firmware. This release is tag <a href="https://github.com/thisisbribery/DelugeFirmware/tree/bribes-v1.75" target="_blank" rel="noopener"><code>bribes-v1.75</code></a>, the exact commit the bin was built from, and a full source download on the <a href="https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v1.75" target="_blank" rel="noopener">v1.75 release</a>. See <a href="#source-code">Source code</a>.</p>
 <p>What Bribeluge adds:</p>
 <ol>
 <li><strong><a href="#1-stumble-swing">Stumble swing</a>:</strong> Four extra swing styles (HOPP, DEEP, SQEZ, FOLD), seven levels each, on SHIFT + TEMPO. New songs start on Stumble SQEZ.</li>
@@ -225,6 +226,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><strong><a href="#43-chip">CHIP</a>:</strong> A chiptune synth: one oscillator with five families of old sound chips (SID-style combined waves and ring mod, NES-style stepped triangle and noises, 4-bit wavetables, POKEY-style polynomial squares, AY-style buzz), tracker arps and drum macros at a frame rate you set, stepped volume, a CHIP filter mode after the SID's that sweeps low, band, high pass and notch, 32 presets and a Glass panel. Cheaper than a BRIBERSAW voice.</li>
 <li><strong><a href="#44-brash101">BRASH101</a>:</strong> A one oscillator monosynth after the SH-101: pulse, saw, a sub locked to it (one or two octaves down, or a thin pulse) and noise on a source mixer, into the SH-101's filter voicing, which sings over the note as the resonance comes up. Everything else is the Deluge's own LFO, envelopes and glide, and its Glass panel is laid out as the instrument, levers and all. About 4% of the CPU per track.</li>
 <li><strong><a href="#45-chop">CHOP</a>:</strong> An old-sampler time stretch for samples and audio clips: instead of hiding the stretch, it repeats or skips a fixed slice, so slowed loops chatter and sped-up ones stutter. A third PITCH/SPEED setting, with the slice length on the same pad.</li>
+<li><strong><a href="#46-autoslice">AUTOSLICE</a>:</strong> Slice a sample into even pieces inside one kit row, while it plays, and pick the slice per step with a gold knob. The other two custom knobs move each slice's start and set the pitch in semitones. Nothing is cut or saved to the card.</li>
 </ol>
 <p><strong>On the web:</strong> <a href="/bribeluge/">feature overview</a> and this <a href="/bribeluge/manual/">manual</a> at thisisbribery.com.</p>
 <p><strong>Support:</strong> find it useful? <a href="https://ko-fi.com/thisisbribery" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a>.</p>
@@ -232,8 +234,8 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p>Names in <strong>bold capitals</strong> in brackets are what the 7-segment display shows.</p>
 <h2 id="download"><a class="m-anchor" href="#download" aria-hidden="true" tabindex="-1">#</a>Download</h2>
 <p><strong>Everything in one zip:</strong> the firmware, every preset below and the steps for putting them on the SD card download together from <a href="/bribeluge/#download">thisisbribery.com/bribeluge</a>. The files here are the same ones, piece by piece.</p>
-<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.74.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.74.bin</code></a></p>
-<p>SHA-256: <code>03307a00b3f6d4748f1739485175eaf6ba74abd854835263eae2ca684084a76e</code></p>
+<p><a href="https://github.com/thisisbribery/deluge-bribes-v1/raw/main/firmware/deluge-bribes-v1.75.bin" target="_blank" rel="noopener"><code>firmware/deluge-bribes-v1.75.bin</code></a></p>
+<p>SHA-256: <code>6667d385f40765a095b5e96a73cfea0fbd40b04733d78e9ce2d53323242f366c</code></p>
 <p>Presets (optional), copied to the same place on the SD card:</p>
 <ul>
 <li><a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/CYCLES" target="_blank" rel="noopener"><code>presets/KITS/CYCLES</code></a> and <a href="https://github.com/thisisbribery/deluge-bribes-v1/blob/main/presets/KITS/LXR" target="_blank" rel="noopener"><code>presets/KITS/LXR</code></a> to <code>KITS/CYCLES</code> and <code>KITS/LXR</code> (42 LXR kits). The GIN and TRIBE kits are built into the firmware.</li>
@@ -265,7 +267,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="install"><a class="m-anchor" href="#install" aria-hidden="true" tabindex="-1">#</a>Install</h2>
 <ol>
-<li>Copy <code>deluge-bribes-v1.74.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
+<li>Copy <code>deluge-bribes-v1.75.bin</code> to the top level of the Deluge's SD card. Remove any other <code>.bin</code> files from the top level.</li>
 <li>Turn the Deluge off.</li>
 <li>Hold <strong>SHIFT</strong> and switch the Deluge on. Let go once it starts loading the new firmware.</li>
 </ol>
@@ -3647,7 +3649,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li>Bribeluge keeps its USB AUDIO settings in a different place in the Deluge's memory from the community firmware's, so they don't carry over if you go back and forth.</li>
 <li>Kits are routed as a whole, not row by row.</li>
 <li><strong>Windows:</strong> since v1.56 MULTITRACK describes its channels the way Windows 11's built-in driver expects (eight out as 7.1, four in as quad); before, it could fail to load the device in that mode. The Windows side hasn't been confirmed on a Windows machine yet: reports welcome in <a href="https://github.com/thisisbribery/deluge-bribes-v1/issues" target="_blank" rel="noopener">Issues</a>.</li>
-<li>The full details, including sending a track out through an effect on the computer and back, are on the <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes-v1.74/website/src/content/docs/features/usb_audio.mdx" target="_blank" rel="noopener">USB audio page</a> in the source.</li>
+<li>The full details, including sending a track out through an effect on the computer and back, are on the <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes-v1.75/website/src/content/docs/features/usb_audio.mdx" target="_blank" rel="noopener">USB audio page</a> in the source.</li>
 </ul>
 <p>USB audio is the community firmware's, by m-m-adams, merged after v1.3.0 and in Bribeluge ahead of a community release. The multitrack mode is sticknobills' <a href="https://github.com/sticknobills/DelugeFirmware/releases/tag/USB-Multitrack-Audio" target="_blank" rel="noopener">USB Multitrack Audio 2.0</a>. See <a href="#design-and-credit">Design and credit</a>.</p>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
@@ -4037,6 +4039,44 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li>Tempo-stretched audio clips that loop get a softer version of the chop than one-shot samples and kit rows.</li>
 <li>Songs and presets save CHOP only when it's on and the chop length only when you've moved it, so older songs load and sound the same. Older firmware plays a CHOP sample as INDP.</li>
 <li>After the time stretch in alphaminus's <a href="https://github.com/alphaminus/DelugeFirmwareAkaiStyle" target="_blank" rel="noopener">DelugeFirmwareAkaiStyle</a> fork. Not affiliated with or endorsed by Akai Professional.</li>
+</ul>
+<p class="m-top"><a href="#top">Back to top &#8593;</a></p>
+<h2 id="46-autoslice"><a class="m-anchor" href="#46-autoslice" aria-hidden="true" tabindex="-1">#</a>46. AUTOSLICE</h2>
+<p>Slice a sample into even pieces inside one kit row and pick which piece each step plays, without stopping and without the slicer's save step. Record a loop into a row, slice it, and start rearranging it straight away. Nothing is cut or written to the card: the row still holds the one sample, and the gold knobs pick, move and pitch its slices.</p>
+<p><strong>Jump to:</strong> <a href="#slicing-a-row">Slicing a row</a> · <a href="#the-three-knobs">The three knobs</a> · <a href="#reslicing">Reslicing</a> · <a href="#autoslice-and-the-rest">AUTOSLICE and the rest</a></p>
+<h3 id="slicing-a-row"><a class="m-anchor" href="#slicing-a-row" aria-hidden="true" tabindex="-1">#</a>Slicing a row</h3>
+<ul>
+<li>On a kit row with a sample (or a synth whose OSC1 is a sample), <strong>SHIFT + the pulse width pad</strong> (OSC1 column, fourth row from the bottom) opens start offset, as before. <strong>Press the pad again</strong> for <strong>SLICES</strong> (<strong>SLCS</strong>). The pad blinks yellow.</li>
+<li>Turn SELECT to pick the number: OFF, then 16 on the first click, then anything from 2 to 64. Nothing changes until you <strong>press SELECT</strong>, which slices the row and shows the number. BACK leaves it as it was.</li>
+<li>The slices split the part of the sample between its start and end markers. Each slice plays to its own end; in CUT mode a short note ends it sooner. New steps on a sliced row are one slice long.</li>
+</ul>
+<h3 id="the-three-knobs"><a class="m-anchor" href="#the-three-knobs" aria-hidden="true" tabindex="-1">#</a>The three knobs</h3>
+<p>On a sliced row the last two gold knob modes change jobs:</p>
+<ul>
+<li><strong>CUSTOM 2 = SLICE</strong> (upper knob, last mod button): one slice per click (<strong>S 5</strong>, OLED <strong>Slice 5/16</strong>).
+<ul>
+<li><strong>Hold a step and turn</strong> to lock that step to a slice. Each click plays the new slice.</li>
+<li><strong>Hold the row's pad and turn</strong> to play through the slices by hand.</li>
+<li>With nothing held it sets the row's slice for every step without a lock.</li>
+</ul>
+</li>
+<li><strong>CUSTOM 3 = SLICE START</strong> (lower knob, last mod button): moves the start of a slice, and every step on that slice hears it, so a late hit gets fixed once. Hold a step (or the row's pad) to pick the slice. 1 ms a click turned slowly, 5 ms turned briskly, 20 ms spun fast, up to a whole slice either way (<strong>+12</strong>, <strong>+1.25</strong> past a second; OLED <strong>Slice 5: +12ms</strong>).</li>
+<li><strong>CUSTOM 1 = PITCH</strong> (lower knob, the mod button before): one semitone a click, up to two octaves either way (<strong>+3</strong>). Hold a step for a pitch lock. A synth gets portamento back on this knob when slicing goes off.</li>
+</ul>
+<h3 id="reslicing"><a class="m-anchor" href="#reslicing" aria-hidden="true" tabindex="-1">#</a>Reslicing</h3>
+<ul>
+<li>Open SLICES again and pick another number at any time, even while playing. Locks are kept as a place in the sample, not a slice number, so a step on slice 9 of 16 plays slice 5 of 8: the same audio.</li>
+<li>A new number puts every slice start back where it was (CUSTOM 3 moves were made for the old slices). So does loading a different file into the row.</li>
+<li><strong>OFF</strong> puts the row back to a plain sample: CUSTOM 2 goes back to decimation and CUSTOM 3 to bitcrush, and locked steps play from their start offset.</li>
+</ul>
+<h3 id="autoslice-and-the-rest"><a class="m-anchor" href="#autoslice-and-the-rest" aria-hidden="true" tabindex="-1">#</a>AUTOSLICE and the rest</h3>
+<ul>
+<li><strong>CPU:</strong> measured on the Deluge, a sliced row costs the same as a plain sample row: one row read 29.8% against 29.6%, eight rows 50.5% against 49.9%, and a busy mixed song 70.8% against 73.2%. The slice is worked out once when each note starts.</li>
+<li>Every slice's start is kept loaded so any slice starts straight away, even on a long file.</li>
+<li>Slice and pitch locks are ordinary automation, so snapshots, scenes and LINK capture them. Slice start moves belong to the row, like its markers: they aren't in undo, snapshots or scenes.</li>
+<li>STRETCH repeat mode ignores slicing. CHOP works on a sliced row: each slice chops from its own start.</li>
+<li>Songs and presets save the slice count and slice starts only when used, so older songs load and sound the same. Older firmware plays a sliced row's whole sample.</li>
+<li>Includes two community firmware fixes to the kit slicer by gismya (<a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5452" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5452/hovercard">#5452</a>, <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5454" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5454/hovercard">#5454</a>).</li>
 </ul>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="quick-reference"><a class="m-anchor" href="#quick-reference" aria-hidden="true" tabindex="-1">#</a>Quick reference</h2>
@@ -4449,6 +4489,14 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <td>Chop length, 8 to 50 ms (<strong>CHOP</strong>) (CHOP)</td>
 </tr>
 <tr>
+<td><strong>SHIFT + pulse width pad, pressed again</strong></td>
+<td>SLICES on a sample: turn to pick OFF or 2 to 64, SELECT to slice (<strong>SLCS</strong>) (AUTOSLICE)</td>
+</tr>
+<tr>
+<td><strong>CUSTOM 2 / CUSTOM 3 / CUSTOM 1 on a sliced row</strong></td>
+<td>Slice, that slice's start, pitch in semitones. Hold a step to lock it (AUTOSLICE)</td>
+</tr>
+<tr>
 <td><strong>LPF MODE &gt; BRASH101</strong>, then MORPH</td>
 <td>The SH-101's filter voicing, MORPH as drive (BRASH101)</td>
 </tr>
@@ -4483,6 +4531,9 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <h2 id="changelog"><a class="m-anchor" href="#changelog" aria-hidden="true" tabindex="-1">#</a>Changelog</h2>
 <p>Newest first: what changed in each release, why, and what it taught me.</p>
 <ul>
+<li>
+<p><strong>v1.75: AUTOSLICE.</strong> <a href="#46-autoslice">AUTOSLICE</a> splits a sample into 2 to 64 even slices inside one kit row, while it plays, with no save step: SHIFT + the pulse width pad, press it again, pick the number and press SELECT. CUSTOM 2 picks the slice (hold a step to lock it, hold the row's pad to play through them), CUSTOM 3 moves a slice's start for every step on it, and CUSTOM 1 sets the pitch in semitones. Reslicing keeps every lock on the same part of the sample. A sliced row costs the same CPU as a plain sample. This release also brings in two community firmware fixes to the kit slicer by gismya (<a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5452" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5452/hovercard">#5452</a>, <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5454" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5454/hovercard">#5454</a>), merged after v1.3.0. <em>Why:</em> chopping a loop on the Deluge meant stopping, slicing it out to a kit of new files and saving, so nobody did it mid-jam. <em>Learned:</em> the first idea, a synth with a slice per note, felt like pitching up the keyboard, not playing a break; one row with a knob per step plays like a sampler. And the slice start moves first fit in two bytes, which stopped them at 743 ms: plenty on a 16th of a loop, not on a long slice.</p>
+</li>
 <li>
 <p><strong>v1.74: CHOP.</strong> A third PITCH/SPEED setting for samples and audio clips: <a href="#45-chop">CHOP</a> stretches the way late-80s rack samplers did, repeating or skipping a fixed slice instead of hiding the splice, so slowed loops chatter and sped-up ones stutter. Press the PITCH/SPEED pad again for the slice length, 8 to 50 ms. It costs the same CPU as the Deluge's own stretch or a little less. This release also brings in two community firmware fixes to the time stretch by m-m-adams (<a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5273" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5273/hovercard">#5273</a>, <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5292" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5292/hovercard">#5292</a>), merged after v1.3.0, so a stretch that jumps back near the start of a sample no longer reads before it. Thanks to borututuforte on Reddit for the request, and to alphaminus, whose fork the stretch comes from. <em>Why:</em> the old samplers' stretch is a sound people chase, not a flaw, and the Deluge already had everything around it. <em>Learned:</em> the first test put the chop length on the CRUSH knob, which took bitcrush away on every CHOP sound; the setting belongs on the pad that turns CHOP on.</p>
 </li>
@@ -4803,6 +4854,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li><strong>The Cycles presets</strong> are my own Model:Cycles kits, made on my own machine and converted for the Cyc engines.</li>
 <li><strong>The LXR presets</strong> are sixteen kits by <strong>Hrtl</strong>, released free by Erica Synths for the LXR-02 (<a href="https://www.ericasynths.lv/news/fresh-kits-and-patterns-lxr-02-hrtl/" target="_blank" rel="noopener">Fresh kits and patterns for the LXR-02 from Hrtl!</a>, <a href="https://soundcloud.com/hrtl" target="_blank" rel="noopener">Hrtl on SoundCloud</a>), ten kits by <strong>EntropiaLabs</strong> from <a href="https://github.com/mcamaradev/ELABS-RLX-02-LXR02-CLONE-VST" target="_blank" rel="noopener">ELABS RLX</a> (GPL-3.0), both converted for the drum synth, and sixteen kits made for this build. Credit for those sounds goes to Hrtl and EntropiaLabs.</li>
 <li><strong>CHOP's</strong> stretch is ported from <a href="https://github.com/alphaminus" target="_blank" rel="noopener">alphaminus</a>'s <a href="https://github.com/alphaminus/DelugeFirmwareAkaiStyle" target="_blank" rel="noopener">DelugeFirmwareAkaiStyle</a> fork of the community firmware (GPL-3.0), renamed, made per sample and switchable while playing, with its length as a parameter. It needs two community firmware time stretch fixes by <a href="https://github.com/m-m-adams" target="_blank" rel="noopener">m-m-adams</a>, merged after v1.3.0 and ported here: <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5273" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5273/hovercard">#5273</a> and <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5292" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5292/hovercard">#5292</a>.</li>
+<li><strong>AUTOSLICE</strong> is an original design for this build, built on the sample start offset ported from the <a href="https://github.com/owlet-labs/DelugeFirmware" target="_blank" rel="noopener">Owlet Deluge firmware</a>. It brings in two community firmware kit slicer fixes by <a href="https://github.com/gismya" target="_blank" rel="noopener">gismya</a>, merged after v1.3.0, as their own commits under their name: <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5452" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5452/hovercard">#5452</a> and <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5454" target="_blank" rel="noopener" data-hovercard-type="pull_request" data-hovercard-url="/SynthstromAudible/DelugeFirmware/pull/5454/hovercard">#5454</a>.</li>
 <li><strong>BRASH101</strong> is original code for this build. Its oscillator and filter are built on BRUNO106's (from Karl LaRocca's <a href="https://github.com/kayrockscreenprinting/ultramaster_kr106" target="_blank" rel="noopener">Ultramaster KR-106</a>, GPL-3.0), with the SH-101's resonance loop worked out from its service manual, and <a href="https://github.com/bk40-home/sh101-vcf" target="_blank" rel="noopener">bk40-home/sh101-vcf</a> read as a reference for it. The SH-101's sub modes and mixer come from its service manual; <a href="https://github.com/joebritt/SH101_Disassembled" target="_blank" rel="noopener">joebritt/SH101_Disassembled</a>, <a href="https://github.com/simozzer/Mz101" target="_blank" rel="noopener">simozzer/Mz101</a> and <a href="https://github.com/charCulbert/picoh-101" target="_blank" rel="noopener">charCulbert/picoh-101</a> were read for facts only. No code from them is used.</li>
 <li><strong>CHIP</strong> is original code for this build, from the chips' published behaviour. COMBO's four combined waveforms are the 8580 tables that <a href="https://github.com/libsidplayfp/resid" target="_blank" rel="noopener">reSID</a> by Dag Lem sampled from a real chip (GPL-2.0-or-later), and the CHIP filter follows reSID's notes on the SID filter without taking its code. No chip ROM is used. The presets and Glass panel were made for this build.</li>
 <li><strong>BRIBERSAW</strong> is original code for this build: band limited saws (differentiated parabolic waves), after the supersaw of Roland's JP-8000, the Hypersaw of the Access Virus and the Ripsaw and Chainsaw of Acid Rain Technology. No code or data from any of them is used.</li>
