@@ -1,38 +1,38 @@
 {
-  "version": "1.66.1",
-  "file": "/bribeluge/download/deluge-bribes-v1.66.1.bin",
-  "name": "deluge-bribes-v1.66.1.bin",
-  "bytes": 2578996,
-  "sha256": "48626b7675eeb275234c9502e7531fc2c0e49a9581e8fd340cebafe37fc3eb5e",
+  "version": "1.67",
+  "file": "/bribeluge/download/deluge-bribes-v1.67.bin",
+  "name": "deluge-bribes-v1.67.bin",
+  "bytes": 2585692,
+  "sha256": "55350eaac401fa7caeab001107586a5c35ec24a1dc99f83662eb774808fea0c3",
   "zip": {
-    "file": "/bribeluge/download/Bribeluge-v1.66.1.zip",
-    "name": "Bribeluge-v1.66.1.zip",
-    "bytes": 3992104,
-    "sha256": "bb9961c140a0a6b46686904f66c374abcdb244ca1812b2bd618852fbf0106609",
-    "presets": 1316
+    "file": "/bribeluge/download/Bribeluge-v1.67.zip",
+    "name": "Bribeluge-v1.67.zip",
+    "bytes": 4031481,
+    "sha256": "78944ff337fc39490b75e41fc8a11dc5bb35da17229c965a454d3da7fc54ebf0",
+    "presets": 1340
   },
   "presets_zip": {
-    "file": "/bribeluge/download/Bribeluge-presets-v1.66.1.zip",
-    "name": "Bribeluge-presets-v1.66.1.zip",
-    "bytes": 2368568,
-    "sha256": "b4c8add2b598b6ff4d6142cb4bfee31e9c0e9b566ade5af95ac169cf7f6e6a12",
-    "presets": 1316
+    "file": "/bribeluge/download/Bribeluge-presets-v1.67.zip",
+    "name": "Bribeluge-presets-v1.67.zip",
+    "bytes": 2405774,
+    "sha256": "4e47a7f58a75f47abd9310916f1931a0e4c177586dfcb5ee5cf578eaef024b4f",
+    "presets": 1340
   },
   "files": [
     {
       "label": "firmware + presets",
-      "file": "/bribeluge/download/Bribeluge-v1.66.1.zip",
-      "name": "Bribeluge-v1.66.1.zip"
+      "file": "/bribeluge/download/Bribeluge-v1.67.zip",
+      "name": "Bribeluge-v1.67.zip"
     },
     {
       "label": ".bin only",
-      "file": "/bribeluge/download/deluge-bribes-v1.66.1.bin",
-      "name": "deluge-bribes-v1.66.1.bin"
+      "file": "/bribeluge/download/deluge-bribes-v1.67.bin",
+      "name": "deluge-bribes-v1.67.bin"
     },
     {
       "label": "presets only",
-      "file": "/bribeluge/download/Bribeluge-presets-v1.66.1.zip",
-      "name": "Bribeluge-presets-v1.66.1.zip"
+      "file": "/bribeluge/download/Bribeluge-presets-v1.67.zip",
+      "name": "Bribeluge-presets-v1.67.zip"
     }
   ]
 }
