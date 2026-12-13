@@ -1495,11 +1495,11 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #brashp .bsec.red > .bt{background:var(--bribe);color:#1d0b05}
 #brashp .bsec > .bt:empty{display:none}
 #brashp .bsec > .bitems{flex:1 1 auto;align-items:flex-end;justify-content:flex-start;gap:3px}
-#brashp .bl{font:900 9.5px var(--sans);letter-spacing:.06em;color:var(--lab);text-shadow:0 1px 1px rgba(0,0,0,.8)}
+#brashp .bl{font:900 9px var(--sans);letter-spacing:.02em;color:var(--lab);text-shadow:0 1px 1px rgba(0,0,0,.8)}
 #brashp .bv{font:700 9px var(--mono);color:var(--val);background:rgba(0,0,0,.32);border-radius:3px;padding:0 4px;margin-top:3px;min-width:22px;text-align:center;line-height:14px}
 #brashp .bctl.lv .bv{background:none}
 #brashp .bhint{color:var(--sub);margin-top:10px}
-#brashp .bctl{width:48px;--bh:140px}
+#brashp .bctl{width:44px;--bh:140px}
 /* Sliders: a dark well, numbers 10 / 5 / 0 beside the scale, black caps with a white line */
 #brashp .bs .slot{width:6px;margin-left:-3px;background:var(--well);border-radius:3px;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.14)}
 #brashp .bs .scale{left:4px;width:7px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.6) 0 1px,transparent 1px calc((100% - 1px) / 10))}
@@ -1528,8 +1528,8 @@ html[data-mode="classic"] main{padding-bottom:72px}
   box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
 #brashp .lvo button.on{color:var(--txt)}
 #brashp .lvo button.on::before{background:var(--led);box-shadow:0 0 6px var(--led)}
-#brashp .adsr{min-width:150px;--ac:#f4f4f0}
-#brashp .bsec.env{min-width:210px}
+#brashp .adsr{min-width:140px;--ac:#f4f4f0}
+#brashp .bsec.env{min-width:190px}
 @media (max-width:1180px){#brashp{padding:0 20px 10px} #brashp .bctl{width:40px} #brashp .bs .cap{width:24px;margin-left:-12px} #brashp .sword,#brashp .sword i{font-size:24px} #brashp .bl{font-size:8px;letter-spacing:0} #brashp .bctl{width:42px}}
 
 /* ---- CHIP: a circuit board, the name on a DIP chip, a phosphor screen ---- */
@@ -2026,7 +2026,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v57 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v58 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -4908,7 +4908,7 @@ function lvSemis(id, n, labels, semis) {
 function brPwmMode(P) { return P.v[8] > 0 ? 0 : P.v[9] > 0 ? 2 : 1; } // 0 LFO, 1 MAN, 2 ENV
 function brGate(P) { return P.v[20] === 0 && P.v[22] >= PANEL_MAX - 1; }
 var pBr = new DrumPanel({
-  root: $("brashp"), kind: 19, n: 36,
+  root: $("brashp"), kind: 19, n: 37,
   head: '<div class="shead"><div class="sword">BRASH<i>101</i></div><div class="ssub"><b>MONOPHONIC</b>Synthesizer</div><span class="spow"><i></i>POWER</span>' +
     '<span class="sskin" role="group" aria-label="Panel look"><button type="button" data-s="grey">GREY</button>' +
     '<button type="button" data-s="red">RED</button><button type="button" data-s="blue">BLUE</button></span></div>',
@@ -4949,7 +4949,8 @@ var pBr = new DrumPanel({
     { t: "Bender", red: true, row: 1, c: [{ id: 29, n: "VCF", k: "bten" }] },
     { t: "Bribe mods", red: true, row: 1, c: [{ id: 30, n: "Slop", k: "ctl" }, { id: 31, n: "Drive", k: "std" },
       lvIs(32, "Filter", ["101", "106"], [7, 4])] },
-    { t: "Effects", red: true, row: 1, c: [{ id: 33, n: "Delay", k: "std" }, { id: 35, n: "Fdbk", k: "std" }, { id: 34, n: "Reverb", k: "std" }] }
+    { t: "Effects", red: true, row: 1, c: [{ id: 33, n: "Delay", k: "std" }, { id: 36, n: "Time", k: "std" }, { id: 35, n: "Fdbk", k: "std" },
+      { id: 34, n: "Reverb", k: "std" }] }
   ]
 });
 pBr.levers = [];
