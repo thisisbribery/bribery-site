@@ -173,6 +173,7 @@
      One form asks name, email, optional artist and music link, and which firmware mods they want
      (any number). Entry points:
        [data-bx-download="kali"]   download buttons: after the form, that product's file downloads
+       [data-bx-file="presets only"] on a download button: that file from latest.json's list instead of the first
        [data-bx-gate="sealeggs"]   a flasher's final button: form once per device, then the click goes ahead
        audio[data-bx-gate]         update audio: form once per device, then it plays
        [data-bx-signup="companion"] just the form, with that mod ticked (no value: nothing ticked)
@@ -336,7 +337,12 @@
       onDone: function () {
         if (direct) return startDownload(direct);
         delete latests[key]; // a tab left open across a release must not hand out the old file
-        getLatest(key).then(function (info) { startDownload(filesOf(info)[0]); }).catch(function () {});
+        // data-bx-file="presets only" picks that file from latest.json's list; otherwise the first (firmware + presets)
+        var want = el && el.getAttribute("data-bx-file");
+        getLatest(key).then(function (info) {
+          var fs = filesOf(info), pick = fs.filter(function (f) { return want && f.label === want; })[0];
+          startDownload(pick || fs[0]);
+        }).catch(function () {});
       } });
   }
 

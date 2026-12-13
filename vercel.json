@@ -58,6 +58,10 @@
     {
       "source": "/bribeluge/download/:file(Bribeluge-v[0-9.]+\\.zip)",
       "destination": "/bribeluge/download/replaced/"
+    },
+    {
+      "source": "/bribeluge/download/:file(Bribeluge-presets-v[0-9.]+\\.zip)",
+      "destination": "/bribeluge/download/replaced/"
     }
   ]
 }

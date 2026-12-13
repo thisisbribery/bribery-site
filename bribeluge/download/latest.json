@@ -11,6 +11,13 @@
     "sha256": "bb9961c140a0a6b46686904f66c374abcdb244ca1812b2bd618852fbf0106609",
     "presets": 1316
   },
+  "presets_zip": {
+    "file": "/bribeluge/download/Bribeluge-presets-v1.66.1.zip",
+    "name": "Bribeluge-presets-v1.66.1.zip",
+    "bytes": 2368568,
+    "sha256": "b4c8add2b598b6ff4d6142cb4bfee31e9c0e9b566ade5af95ac169cf7f6e6a12",
+    "presets": 1316
+  },
   "files": [
     {
       "label": "firmware + presets",
@@ -21,6 +28,11 @@
       "label": ".bin only",
       "file": "/bribeluge/download/deluge-bribes-v1.66.1.bin",
       "name": "deluge-bribes-v1.66.1.bin"
+    },
+    {
+      "label": "presets only",
+      "file": "/bribeluge/download/Bribeluge-presets-v1.66.1.zip",
+      "name": "Bribeluge-presets-v1.66.1.zip"
     }
   ]
 }

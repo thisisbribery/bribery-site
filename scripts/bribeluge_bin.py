@@ -7,6 +7,8 @@ folder and the preset folders in presets/, and writes into bribeluge/download/:
 
   Bribeluge-v<version>.zip      the .bin, PRESETS/KITS and PRESETS/SYNTHS, INSTALL.txt and the GPL licence
   deluge-bribes-v<version>.bin  the firmware on its own, for updates
+  Bribeluge-presets-v<version>.zip  the presets on their own (PRESETS/KITS, PRESETS/SYNTHS, PRESETS.txt), for a card
+                                that already has the firmware, or a presets-only update
   latest.json                   what the gate reads: the zip first (it downloads after the form), then the .bin
 
 The last KEEP versions' bins and zips stay, so a link from an open tab or a shared post still works; older
@@ -162,6 +164,31 @@ with zipfile.ZipFile(out / zname, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as
                 add(f"PRESETS/{f.relative_to(PRESETS).as_posix()}", f.read_bytes())
 zdata = (out / zname).read_bytes()
 
+# the presets on their own: the PRESETS steps from INSTALL.txt, no firmware
+pfolder = f"Bribeluge-presets-v{version}"
+pname = f"{pfolder}.zip"
+pinstall = install[:install.index("1. FIRMWARE")].replace(
+    "Custom firmware for the Synthstrom Deluge, with its presets.",
+    "The presets on their own, for a card that already has Bribeluge v" + version + ".\nThe firmware is in Bribeluge-v" + version + ".zip.")
+pinstall = re.sub(r"  " + re.escape(src.name) + r"\n      The firmware.\n", "", pinstall)
+pinstall += install[install.index("2. PRESETS"):install.index("START IT") - 3].replace("2. PRESETS", "1. PRESETS", 1).replace(
+    "3. WAVETABLES", "2. WAVETABLES").replace("    " + src.name + "\n", "")
+pinstall += install[install.index("FINDING THE PRESETS"):install.index("GOING BACK")]
+pinstall += install[install.index("LICENCE AND CREDIT"):]
+with zipfile.ZipFile(out / pname, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    def padd(name, blob):
+        zi = zipfile.ZipInfo(f"{pfolder}/{name}", date_time=stamp)
+        zi.external_attr = (0o100000 | 0o644) << 16
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        z.writestr(zi, blob, compresslevel=9)
+    padd("PRESETS.txt", pinstall.replace("\n", "\r\n"))
+    padd("LICENSE.txt", (REPO / "LICENSE").read_bytes())
+    for top in groups:
+        for sub, files in groups[top].items():
+            for f in files:
+                padd(f"PRESETS/{f.relative_to(PRESETS).as_posix()}", f.read_bytes())
+pdata = (out / pname).read_bytes()
+
 total = sum(count(top, n) for top in groups for n in groups[top])
 (out / "latest.json").write_text(json.dumps({
     "version": version,
@@ -171,11 +198,15 @@ total = sum(count(top, n) for top in groups for n in groups[top])
     "sha256": sha,
     "zip": {"file": f"/bribeluge/download/{zname}", "name": zname, "bytes": len(zdata),
             "sha256": hashlib.sha256(zdata).hexdigest(), "presets": total},
+    "presets_zip": {"file": f"/bribeluge/download/{pname}", "name": pname, "bytes": len(pdata),
+                    "sha256": hashlib.sha256(pdata).hexdigest(), "presets": total},
     "files": [
         {"label": "firmware + presets", "file": f"/bribeluge/download/{zname}", "name": zname},
         {"label": ".bin only", "file": f"/bribeluge/download/{src.name}", "name": src.name},
+        {"label": "presets only", "file": f"/bribeluge/download/{pname}", "name": pname},
     ],
 }, indent=2) + "\n")
 print(f"bribeluge v{version}: {src.name} ({len(data)} bytes) sha256 {sha[:16]}...")
 print(f"  {zname}: {len(zdata) // 1024} KB, {total} presets in "
       + ", ".join(f"{top}/{n} {count(top, n)}" for top in groups for n in groups[top]))
+print(f"  {pname}: {len(pdata) // 1024} KB, presets only")
