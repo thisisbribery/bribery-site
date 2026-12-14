@@ -63,7 +63,7 @@
     <p class="bx-fka" style="font:500 11.5px var(--bx-mono);letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin:10px 0 22px">Formerly known as Companion</p>
     <div class="bx-hero-grid">
       <div>
-        <p class="bx-lede">A second screen for the Synthstrom Deluge on a phone, tablet or laptop, over USB. The display spelled out in full, knobs and engine drawings, waveforms with draggable markers, a song view you can tap, the Deluge's menus whole page, every setting of the sound laid out by section, picture pickers for engines and effect types, a panel for every engine, drawn like the machine it comes from, and every track's USB audio routing at a glance. Built on the <a href="#credits" style="color:var(--bx-pink)">Deluge Community firmware</a>.</p>
+        <p class="bx-lede">A second screen for the Synthstrom Deluge on a phone, tablet or laptop, over USB. The display spelled out in full, knobs and engine drawings, waveforms with draggable markers, a song view you can tap, the Deluge's menus whole page, every setting of the sound laid out by section, picture pickers for engines and effect types, a panel for every engine, drawn like the machine it comes from, and every track's USB audio bus at a glance. Built on the <a href="#credits" style="color:var(--bx-pink)">Deluge Community firmware</a>.</p>
         <div class="cx-ctas">
           <a class="bx-btn bx-solid cx-launch" href="/bribeluge/glass/launch/">Launch Glass</a>
           <small>Chrome or Edge. Works with Bribeluge v1.32+ and stock community firmware 1.3.</small>
@@ -266,12 +266,12 @@ Bribeluge Glass (Bribeluge only)
   out  03 1B &lt;id&gt; &lt;hi&gt; &lt;lo&gt; move a SOUND setting
   out  03 1C &lt;which&gt;        open SYNTH MODE (0) or an oscillator type (1, 2)
   out  03 1D &lt;option&gt; &lt;leave&gt;  pick an option of the open setting
-  out  03 1E &lt;track&gt; &lt;send&gt; &lt;main&gt;  set a track's USB routing: send 0 off, 1-8 a channel, 9-12 a pair; main 0 off, 1 on, 127 as it is
+  out  03 1E &lt;track&gt; &lt;bus&gt;  set a track's USB bus (v1.77+, the community firmware's multitrack): 0 main mix, 1-3 channels 3-4, 5-6, 7-8
   in   42 STATE   43 KIT_ROWS   44 TEXT      45 PICKER     46 BROWSER
   in   47 BROWSER_SEL           48 WAVEFORM  49 PLAYHEAD   4A PARAMS
   in   4B TRANSPORT  4C OUTPUTS 4D CLIPS     4E ARRANGER   4F ARRANGER_POS
   in   56 PANEL (every engine)   57 WTABLE   58 WTPOS     59 CPU
-  in   5A MENU   5B SOUND (every setting of the sound)   5C USB AUDIO routing   70 RAMMAP
+  in   5A MENU   5B SOUND (every setting of the sound)   5C USB AUDIO (v1.77+: 40 marker, then each track's bus)   70 RAMMAP
   in   5D FEATURES &lt;version&gt; &lt;level&gt;  once per subscription (v1.72+): level 1 = filter list with CHIP and BRASH101, CHIP before SAMPLE in the osc list</pre>
     </details>
     <p class="bx-prose" style="margin-top:18px">The firmware side is in <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes/src/deluge/hid/hid_sysex.cpp" target="_blank" rel="noopener">hid_sysex.cpp</a> on the Bribeluge branch. The app is one unminified HTML file: <a href="/bribeluge/glass/launch/">open it</a> and view source.</p>
