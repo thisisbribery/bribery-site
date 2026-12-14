@@ -46,7 +46,7 @@
 
 <main>
   <section class="bx-hero">
-    <p class="bx-kicker">Synthstrom Deluge firmware <span>/</span> v1.76.1 <span>/</span> Experimental</p>
+    <p class="bx-kicker">Synthstrom Deluge firmware <span>/</span> v1.77 <span>/</span> Experimental</p>
     <div class="bx-h1-wrap">
       <h1 class="bx-mega bx-glitch" data-text="BRIBELUGE" data-fit><span class="bx-fit">BRIBELUGE</span></h1>
       <img class="bx-stamp" src="/assets/stamp-made-by-bribery.svg" width="172" height="180" alt="Made by Bribery">
@@ -86,7 +86,7 @@
     </div>
     <a class="bx-outnow" href="#download">
       <span class="bx-outnow-track" aria-hidden="true"><span>Out now <b>/</b> What's new <b>/</b> Check it out <b>/</b> New features <b>/</b> Fresh firmware <b>/</b> Just landed <b>/</b> Go get it <b>/</b> </span><span>Out now <b>/</b> What's new <b>/</b> Check it out <b>/</b> New features <b>/</b> Fresh firmware <b>/</b> Just landed <b>/</b> Go get it <b>/</b> </span></span>
-      <span class="bx-outnow-btn">Out now <span data-bx-bin-version>v1.76.1</span> <i aria-hidden="true">&#8595;</i></span>
+      <span class="bx-outnow-btn">Out now <span data-bx-bin-version>v1.77</span> <i aria-hidden="true">&#8595;</i></span>
     </a>
     <div class="bx-sec-head bx-vision-head" id="vision">
       <h2>The vision</h2>
@@ -293,8 +293,8 @@
               <div class="bx-chips"><span class="bx-seg">LINK</span><span class="bx-seg">UNLK</span><span class="bx-seg">EXCL</span></div></div>
               <a class="bx-more" href="/bribeluge/manual/#39-link">Manual &#8594;</a></li>
             <li class="bx-feat"><h4>USB multitrack audio<small>USBA</small></h4>
-              <div><p>The Deluge as a USB audio interface: the main mix in stereo, or up to eight tracks on channels of their own with four coming back. Each track gets SEND and MAIN in words, and Glass shows the whole routing at once.</p>
-              <div class="bx-chips"><span class="bx-seg">STER</span><span class="bx-seg">MULT</span><span class="bx-seg">SEND</span><span class="bx-seg">MAIN</span></div></div>
+              <div><p>The Deluge as a USB audio interface, the community firmware's version as merged: the main mix in stereo, or the main mix plus three stereo USB buses, with four channels coming back. Each track picks its bus, and Glass shows the whole routing at once.</p>
+              <div class="bx-chips"><span class="bx-seg">STER</span><span class="bx-seg">MULT</span><span class="bx-seg">USBB</span><span class="bx-seg">U34</span></div></div>
               <a class="bx-more" href="/bribeluge/manual/#37-usb-multitrack-audio">Manual &#8594;</a></li>
             <li class="bx-feat"><h4>Endless Record</h4><p>RECORD while playing keeps recording past the end of the loop. RECORD again stops at the next bar.</p>
               <a class="bx-more" href="/bribeluge/manual/#5-endless-record">Manual &#8594;</a></li>
@@ -345,7 +345,7 @@
       <div>
         <h3>The card when you're done</h3>
         <pre class="bx-tree" aria-label="Folders on the SD card after installing">SD card
-&#9500;&#9472; deluge-bribes-<span data-bx-bin-version>v1.76.1</span>.bin
+&#9500;&#9472; deluge-bribes-<span data-bx-bin-version>v1.77</span>.bin
 &#9500;&#9472; KITS
 &#9474;  &#9500;&#9472; <b>CYCLES</b>
 &#9474;  &#9500;&#9472; <b>LXR</b>
@@ -403,13 +403,13 @@
     <a class="bx-dl-hit" href="#download" data-bx-download aria-label="Download the latest Bribeluge firmware and presets">
       <div class="bx-sec-head">
         <h2>Download</h2>
-        <p>Bribeluge <span data-bx-bin-version>v1.76.1</span> for the Synthstrom Deluge. Firmware and presets in one zip, free.</p>
+        <p>Bribeluge <span data-bx-bin-version>v1.77</span> for the Synthstrom Deluge. Firmware and presets in one zip, free.</p>
       </div>
     </a>
     <div class="bx-band-body">
       <p>Leave your name and email (and a link to your music if you like, so I can check it out), and the zip downloads straight away: the firmware, every preset, and the steps for putting them on the SD card. I'll only ever contact you about updates to Bribeluge and other creative projects or tech builds.</p>
       <div class="bx-ctas">
-        <a class="bx-btn bx-ink bx-solid bx-dl-big" href="#download" data-bx-download>Download <span data-bx-bin-version>v1.76.1</span> &#8595;</a>
+        <a class="bx-btn bx-ink bx-solid bx-dl-big" href="#download" data-bx-download>Download <span data-bx-bin-version>v1.77</span> &#8595;</a>
         <a class="bx-btn bx-ink" data-bx-support href="#" target="_blank" rel="noopener">Support</a>
       </div>
     </div>
@@ -418,6 +418,7 @@
       <div class="bx-news-body">
         <p class="bx-news-lead">Newest first, the headlines from the last ten or so releases. Tap a name for how it works.</p>
         <ul class="bx-news-list">
+          <li><a href="/bribeluge/manual/#37-usb-multitrack-audio">USB audio, the community version</a><span class="bx-news-v">v1.77</span><p>USB audio is now the community firmware's exactly as merged, fully on DMA, with its fixes. In MULTITRACK each track picks a USB bus (3/4, 5/6, 7/8) in place of SEND and MAIN. Routed songs open on the matching bus.</p></li>
           <li><a href="/bribeluge/manual/#46-autoslice">AUTOSLICE on OLED</a><span class="bx-news-v">v1.76.1</span><p>On an OLED Deluge the SLICES number stuck at 16, jumped back to OFF and SELECT left the row unsliced. Fixed: turn, then SELECT, as on 7-segment Deluges. Same sound as v1.76.</p></li>
           <li><a href="/bribeluge/manual/#46-autoslice">AUTOSLICE in Glass</a><span class="bx-news-v">v1.76</span><p>On a sliced row Glass's gold knobs read the slice, the slice start in ms and the pitch in semitones, and dragging them moves in those steps (on v1.75 a drag overshot). Same sound as v1.75.</p></li>
           <li><a href="/bribeluge/manual/#46-autoslice">AUTOSLICE</a><span class="bx-news-v">v1.75</span><p>Slice a sample into even pieces inside one kit row while it plays: press the pulse width pad twice, pick the number, SELECT. CUSTOM 2 picks the slice per step, CUSTOM 3 moves a slice's start, CUSTOM 1 sets semitones. Costs the same CPU as a plain sample.</p></li>
