@@ -7,7 +7,7 @@
   python3 render.py deluge --q "rim=10&exp=1.1"   # pass extra URL params to render.html (see the Q.get calls)
 
 companion needs companion_screen.png next to render.html: run shot_companion.py first (it needs the app served
-on 127.0.0.1:8796, e.g. `python3 -m http.server 8796 --bind 127.0.0.1` from ~/research/stolperbeats/deluge/companion).
+on 127.0.0.1:8796, e.g. `python3 -m http.server 8796 --bind 127.0.0.1` from ~/research/bribeluge/glass/companion).
 
 Rendered at 3200 x 2000 and downsampled to 1600 x 1000 (supersampling), then the borders are faded to exact #000
 so the image sits on a black page with no visible edge.

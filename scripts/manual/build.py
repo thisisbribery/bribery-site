@@ -2,7 +2,7 @@
 
     python3 scripts/manual/build.py [path/to/README.md]
 
-Default README: ~/research/deluge-bribes-v1/README.md (the public repo clone).
+Default README: ~/research/bribeluge/public/README.md (the public repo clone).
 Rendering uses GitHub's own Markdown API (`gh api markdown`), so the manual reads exactly like
 the README on GitHub. Heading ids use GitHub's slug rules, so links like #6-drum-synth match.
 Re-run after every README change, then push the site.
@@ -10,7 +10,7 @@ Re-run after every README change, then push the site.
 import html, json, os, re, subprocess, sys, pathlib
 
 SITE = pathlib.Path(__file__).resolve().parents[2]
-README = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/research/deluge-bribes-v1/README.md"))
+README = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/research/bribeluge/public/README.md"))
 REPO = "thisisbribery/deluge-bribes-v1"
 OUT = SITE / "bribeluge" / "manual" / "index.html"
 # old GitHub Pages tools now live on this site

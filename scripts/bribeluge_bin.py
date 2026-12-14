@@ -2,7 +2,7 @@
 
     python3 scripts/bribeluge_bin.py [path/to/deluge-bribes-v1]
 
-Default repo: ~/research/deluge-bribes-v1 (public repo clone). Takes the single .bin in its firmware/
+Default repo: ~/research/bribeluge/public (public repo clone). Takes the single .bin in its firmware/
 folder and the preset folders in presets/, and writes into bribeluge/download/:
 
   Bribeluge-v<version>.zip      the .bin, PRESETS/KITS and PRESETS/SYNTHS, INSTALL.txt and the GPL licence
@@ -19,7 +19,7 @@ The zip is built the same way each time, so a rerun with nothing changed leaves 
 import hashlib, json, os, pathlib, re, sys, time, zipfile
 
 SITE = pathlib.Path(__file__).resolve().parents[1]
-REPO = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/research/deluge-bribes-v1"))
+REPO = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/research/bribeluge/public"))
 bins = sorted((REPO / "firmware").glob("deluge-bribes-v*.bin"))
 if len(bins) != 1:
     sys.exit(f"expected exactly one bin in {REPO / 'firmware'}, found {[b.name for b in bins]}")

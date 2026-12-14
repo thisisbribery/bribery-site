@@ -52,7 +52,7 @@ The old GitHub Pages tools (SealEggs_v1, stolperbeats-ultra-v1, stolperbeats_v1,
 
 ## Bribeluge manual
 
-`bribeluge/manual/index.html` is generated from the firmware README by `scripts/manual/build.py` (layout in `scripts/manual/template.html`), using GitHub's Markdown renderer via `gh api markdown`, so it reads exactly like the README and keeps GitHub's heading anchors (`#6-drum-synth` and so on). After every README change: `python3 scripts/manual/build.py ~/research/deluge-bribes-v1/README.md`, then push. Don't edit the generated page by hand.
+`bribeluge/manual/index.html` is generated from the firmware README by `scripts/manual/build.py` (layout in `scripts/manual/template.html`), using GitHub's Markdown renderer via `gh api markdown`, so it reads exactly like the README and keeps GitHub's heading anchors (`#6-drum-synth` and so on). After every README change: `python3 scripts/manual/build.py ~/research/bribeluge/public/README.md`, then push. Don't edit the generated page by hand.
 
 ## Bribeluge download
 
