@@ -19,6 +19,7 @@ Static HTML, no build step. Vercel deploys every push to `main`.
 | `/stolperbeats/visualiser/` | Stolperbeats Timing visualiser |
 | `/bribestages/` | BRIBESTAGES, formerly Qiemem Bribery Edition (Stages), with in-page update audio. `/stages/` redirects here (vercel.json) |
 | `/kali/` | KALI SMASH (dsp.coffee Kali) with a gated zip download |
+| `/lubadhbribe/` | LubadhBribe flasher (Instruō Lúbadh). `lubadhbribe.js` and `builder.js` are made in `~/dev/lubadh-ui` by `build_public.py`; copy both after a new build |
 
 Ported tools keep their original look as **Classic** mode (toggle in the top bar, remembered per browser). Their original CSS sits in `<style data-bx="classic">`, the new look in `<style data-bx="new">`.
 

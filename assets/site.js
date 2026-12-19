@@ -23,6 +23,7 @@
     ["Stolperbeats", "/stolperbeats/", "stolperbeats"],
     ["Bribestages", "/bribestages/", "stages"],
     ["Kali Smash", "/kali/", "kali"],
+    ["LubadhBribe", "/lubadhbribe/", "lubadhbribe"],
     ["Music", "/#music", "music"],
     ["Learn", "/#learn", "learn"]
   ];
@@ -187,9 +188,10 @@
     stages: { name: "BRIBESTAGES", dev: "Mutable Instruments Stages", json: "/bribestages/firmware/latest.json", page: "/bribestages/", install: "/bribestages/#update",
       ver: function (i) { return "v" + i.version; } },
     kali: { name: "Kali Smash", dev: "dsp.coffee Kali", json: "/kali/download/latest.json", page: "/kali/", install: "/kali/#install",
-      ver: function (i) { return i.version; } }
+      ver: function (i) { return i.version; } },
+    lubadhbribe: { name: "LubadhBribe", dev: "Instruō Lúbadh", page: "/lubadhbribe/", open: "Open the flasher" }
   };
-  var ORDER = ["bribeluge", "companion", "sealeggs", "stolperbeats", "stages", "kali"];
+  var ORDER = ["bribeluge", "companion", "sealeggs", "stolperbeats", "stages", "kali", "lubadhbribe"];
   var latests = {}, gate = null, gateCtx = null;
   var DL_SAVED = "bribery-download-details", REGISTERED = "bribery-registered";
   function registered() { try { return !!localStorage.getItem(REGISTERED); } catch (e) { return false; } }

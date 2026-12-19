@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LubadhBribe · Lúbadh firmware flasher · BRIBERY</title>
+<meta name="description" content="Add one-hand deck controls, Overlap and Stretch to your own copy of Instruō's Lúbadh 2.1 firmware, in your browser.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="LubadhBribe">
+<meta property="og:description" content="One-hand deck controls, Overlap and Stretch for the Instruō Lúbadh, added to your own firmware file in the browser.">
+<meta property="og:image" content="https://thisisbribery.com/assets/devices/lubadh.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<style>
+.lb{--pink:#ff1fd6;--pink-glow:rgba(255,31,214,.45);--teal:#19ffe0;--ink:#f4f1ec;--body:#d8d1d5;--muted:#9a9097;--line:#2a2228;--line2:#4a3a45;--soft:#0d0a0c;--ok:var(--teal);--bad:#ff4d5e;--red:#e3121d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.lb-step{padding:clamp(28px,4vw,52px) 0;border-bottom:1px solid var(--line)}
+.lb-step:last-of-type{border-bottom:0}
+.lb-step h3{margin:0 0 8px;font-weight:900;font-size:clamp(24px,3vw,44px);line-height:1;letter-spacing:-.025em;text-transform:uppercase}
+.lb-step h3 i{font-style:normal;color:var(--pink);margin-right:.35em}
+.bx-steps .bx-code,.lb-step .bx-code,.bx-note .bx-code{white-space:nowrap}
+.lb-step>.build{margin-top:22px}
+.lb-step>p{margin:0 0 20px;max-width:68ch;color:var(--body);font-size:clamp(16px,1.3vw,18px)}
+.lb a:not(.bx-btn){color:var(--pink)}
+.lb-modes{border-top:1px solid var(--line)}
+.lb-mode{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 clamp(16px,2.4vw,34px);padding:18px 14px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.lb-mode:hover{background:var(--soft)}
+.lb-mode:has(input:checked){background:rgba(255,31,214,.06);box-shadow:inset 4px 0 0 var(--pink)}
+.lb-mode input{position:absolute;opacity:0;pointer-events:none}
+.lb-tog{width:48px;height:24px;margin-top:3px;border:2px solid var(--line2);position:relative}
+.lb-tog::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--muted);transition:left .15s}
+.lb-mode input:checked+.lb-tog{background:var(--pink);border-color:var(--pink)}
+.lb-mode input:checked+.lb-tog::after{left:27px;background:#000}
+.lb-mode input:focus-visible+.lb-tog{outline:2px solid var(--ink);outline-offset:3px}
+.lb-mode b{font-weight:900;font-size:clamp(19px,1.8vw,26px);text-transform:uppercase;letter-spacing:-.02em}
+.lb-mode p{margin:4px 0 0;color:var(--body);font-size:16px;max-width:66ch}
+/* drop zone */
+.drop{display:grid;gap:12px;justify-items:start;position:relative;text-align:left;border:2px dashed var(--line2);border-radius:0;
+  padding:clamp(30px,5vw,68px) clamp(84px,10vw,170px) clamp(30px,5vw,68px) clamp(18px,3vw,44px);cursor:pointer;
+  transition:border-color .15s,background .15s}
+.drop strong{display:block;font:900 clamp(26px,3.8vw,58px)/.92 var(--sans);letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);transition:color .15s}
+.drop span{font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.drop::after{content:"\2193";position:absolute;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);
+  font:900 clamp(48px,7vw,108px)/1 var(--sans);color:var(--pink);transition:transform .15s}
+.drop:hover,.drop.over{border-color:var(--pink);border-style:solid;background:rgba(255,31,214,.06)}
+.drop:hover strong,.drop.over strong{color:var(--pink)}
+.drop:hover::after,.drop.over::after{transform:translateY(-38%)}
+.drop:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* status lines */
+.status{display:none;margin-top:20px;padding:14px 18px;border:0;border-left:4px solid var(--line2);border-radius:0;font-size:15.5px;color:var(--body)}
+.status.show{display:block}
+.status.ok{border-left-color:var(--ok);background:rgba(25,255,224,.06)}
+.status.bad{border-left-color:var(--bad);background:rgba(255,77,94,.08)}
+.status.ok>b:first-child{color:var(--ok)}
+.status.bad>b:first-child{color:var(--bad)}
+.kv{font:12.5px/1.6 var(--mono);word-break:break-all;color:var(--muted);margin-top:8px}
+
+/* ---------- build ---------- */
+.build{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.build .hint{margin:0;font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lb button{display:inline-flex;align-items:center;gap:10px;font:700 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:16px 22px;border:2px solid var(--pink);border-radius:0;background:var(--pink);color:#000;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.lb button:hover:not(:disabled){background:#000;color:var(--pink)}
+.lb button.secondary{background:transparent;color:var(--pink)}
+.lb button.secondary:hover:not(:disabled){background:var(--pink);color:#000}
+.lb button:disabled{opacity:.32;cursor:not-allowed}
+.lb button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#buildBtn{font-size:clamp(15px,1.4vw,18px);padding:clamp(18px,2vw,24px) clamp(22px,2.6vw,34px);box-shadow:0 0 34px var(--pink-glow)}
+#buildBtn:disabled{box-shadow:none}
+#buildBtn::after{content:"\2192";font-size:1.2em;line-height:.8}
+.result{display:none;margin-top:30px}
+.result.show{display:block}
+.result>.build{margin-top:20px!important}
+.fname{font:700 15px var(--mono);word-break:break-all;color:var(--ink)}
+.warnbox{margin:14px 0;padding:4px 0 4px 16px;border-left:2px solid var(--pink);font-size:14.5px;color:var(--body)}
+
+/* ---------- risk dialog: stays clearly red ---------- */
+dialog.risk{max-width:540px;width:calc(100% - 32px);padding:0;border:2px solid var(--red);border-radius:0;background:#000;color:var(--ink);
+  box-shadow:0 0 80px rgba(227,18,29,.5)}
+dialog.risk::backdrop{background:rgba(0,0,0,.82)}
+.risk-msg{background:var(--red);color:#fff;font-size:16px;line-height:1.5;padding:22px 24px 24px}
+.risk-msg::before{content:"Warning / read this first";display:block;margin-bottom:12px;font:700 11.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.risk-msg b{display:block;margin-bottom:12px;font:900 clamp(28px,6vw,40px)/.9 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.risk-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding:18px 24px 22px;background:#000}
+.lb #riskCancel{background:transparent;border-color:var(--line2);color:var(--ink)}
+.lb #riskCancel:hover{background:transparent;border-color:var(--ink);color:var(--ink)}
+.lb #riskAccept{background:var(--red);border-color:var(--red);color:#fff}
+.lb #riskAccept:hover{background:#000;color:#ff4d55;border-color:#ff4d55}
+
+
+</style>
+<script src="/assets/site.js"></script>
+</head>
+<body class="bx" data-bx-page="lubadhbribe" data-bx-foot>
+
+<main>
+  <section class="bx-hero">
+    <p class="bx-kicker">Instruō Lúbadh <span>/</span> Firmware 2.1 <span>/</span> Browser flasher <span>/</span> Beta</p>
+    <h1 class="bx-mega bx-glitch" data-text="LUBADHBRIBE" data-fit><span class="bx-fit">LUBADHBRIBE</span></h1>
+    <div class="bx-hero-grid">
+      <div>
+        <p class="bx-lede">Play each deck with <b>one hand</b>, stack a loop on itself with <b>Overlap</b>, and pull pitch and speed apart with <b>Stretch</b>. Added to your own copy of the official firmware, in your browser.</p>
+        <div class="bx-ctas">
+          <a class="bx-btn bx-solid" href="#flash">Build it</a>
+          <a class="bx-btn" href="#features">What it does</a>
+          <a class="bx-btn" href="#install">Install</a>
+        </div>
+      </div>
+      <figure class="bx-shot">
+        <img src="/assets/devices/lubadh.webp" width="1600" height="1000" alt="The Instruō Lúbadh, a black and gold dual looper with two glowing blue reels, and a strip of tape across the top marked BRIBERY in pink">
+      </figure>
+    </div>
+  </section>
+
+  <section class="bx-section" id="features">
+    <div class="bx-sec-head">
+      <h2>What it does</h2>
+      <p>Open a panel for the controls.</p>
+    </div>
+    <div class="bx-toolbar"><button class="bx-linkbtn" type="button" id="toggleAll">Open all</button></div>
+    <div class="bx-panels">
+      <details class="bx-panel" id="controls">
+        <summary><span class="bx-num">01</span><div><h3>One-hand controls</h3><span class="bx-pv">Shift + knob · Shift + Rec · Erase tap and hold</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <div class="bx-panel-body">
+          <p class="bx-panel-intro">Hold Shift and turn a knob: where it points is the option. The ring shows it as a clock hand and the Rec light counts it in blinks. Let go and the knob waits until you pass its old spot, so nothing jumps. No combo needs the other deck's buttons.</p>
+          <dl class="bx-rows">
+            <div><dt>Shift + Time</dt><dd>What Time does: Clock out, Dub level, the mode's own job, or <b>Overlap</b></dd></div>
+            <div><dt>Shift + Start</dt><dd>Playback: loop or one-shot</dd></div>
+            <div><dt>Shift + Length</dt><dd>Monitoring: off, armed or on</dd></div>
+            <div><dt>Shift + Rec</dt><dd>Record mode: loop or one-shot</dd></div>
+            <div><dt>Shift tap</dt><dd>Retrigger, as stock</dd></div>
+            <div><dt>Erase tap</dt><dd>Armed: disarm. Multi-tap: remove a tap. Otherwise nothing, so a stray tap never loses a loop</dd></div>
+            <div><dt>Hold Erase 1 second</dt><dd>The ring drains, then the loop is erased. Let go early to keep it</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details class="bx-panel" id="menu">
+        <summary><span class="bx-num">02</span><div><h3>Deck menu</h3><span class="bx-pv">Shift + Erase · load · save · mode · speed feel</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <div class="bx-panel-body">
+          <p class="bx-panel-intro"><b>Shift + Erase</b> opens it. <b>Time</b> turns the page, <b>Start</b> picks, <b>Rec</b> confirms with a flash of the ring, and <b>Erase</b> leaves.</p>
+          <dl class="bx-rows">
+            <div><dt>1 · Load</dt><dd>Pick a loop from the stick</dd></div>
+            <div><dt>2 · Save</dt><dd>Rec saves the loop</dd></div>
+            <div><dt>3 · Mode</dt><dd>Pick a mode (a Lúbadh preset)</dd></div>
+            <div><dt>4 · Speed feel</dt><dd>Notched, stepped, smooth or 1V/oct</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details class="bx-panel" id="overlap">
+        <summary><span class="bx-num">03</span><div><h3>Overlap</h3><span class="bx-pv">Shift + Time, fully right · any mode except Stretch</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <div class="bx-panel-body">
+          <p class="bx-panel-intro">A fourth job for the Time knob. Fully left is your normal loop. Turn it up and a second and third copy fade in, spread evenly round the loop, so it folds over itself. The last quarter adds one more copy an octave up. Leave it set and give Time back to Tape amount: both stay. Turn Overlap fully left to clear it.</p>
+        </div>
+      </details>
+      <details class="bx-panel" id="stretch">
+        <summary><span class="bx-num">04</span><div><h3>Stretch</h3><span class="bx-pv">Speed = pitch · Time = playback speed · freeze</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <div class="bx-panel-body">
+          <p class="bx-panel-intro">A mode that separates the two. Slow a loop down without dropping its pitch, or play it as notes without changing its length.</p>
+          <dl class="bx-rows">
+            <div><dt>Speed knob and jack</dt><dd>Pitch in semitones, 1V/oct from your Lúbadh's own calibration. Original pitch at the centre, where the Speed light is on</dd></div>
+            <div><dt>Time</dt><dd>Playback speed. Centre stops and holds the sound, right is forwards, left is reverse, up to double speed</dd></div>
+            <div><dt>Stopped loop + Speed</dt><dd>A held sound you can play like an oscillator</dd></div>
+            <div><dt>Retrig jack</dt><dd>Restarts the loop, so patch a clock here to lock it</dd></div>
+            <div><dt>Clk out</dt><dd>Follows the playback speed</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details class="bx-panel" id="changes">
+        <summary><span class="bx-num">05</span><div><h3>What changes from stock</h3><span class="bx-pv">Shortcuts that moved, and what is left alone</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <div class="bx-panel-body">
+          <dl class="bx-rows">
+            <div><dt>Moved</dt><dd>The Time job is on Shift + Time and the record mode on Shift + Rec. In stock, Shift + Rec changed the Time job</dd></div>
+            <div><dt>Off</dt><dd>Start and Length quantise</dd></div>
+            <div><dt>Still there</dt><dd>Recording, overdubbing, punch-in (hold Erase, press Rec), sliders, jacks, Link, your loops and your own presets</dd></div>
+            <div><dt>Sound</dt><dd>Untouched unless Overlap is up or you load Stretch</dd></div>
+          </dl>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="bx-section lb" id="flash">
+    <div class="bx-sec-head">
+      <h2>Flasher</h2>
+      <p>Runs in your browser. Your file is never uploaded, and this site hosts none of Instruō's firmware.</p>
+    </div>
+
+    <div class="lb-step">
+      <h3><i>1</i>Your official firmware</h3>
+      <p>Download <b>Lúbadh Firmware 2.1, For USB</b> from <a href="https://www.instruomodular.com/firmware/" target="_blank" rel="noopener">Instruō's firmware page</a>, then drop <code class="bx-code">lubadh-v2.1.0.tar.gz</code> here. If your Mac opens it into a folder, download it again in Chrome or Firefox and leave it unopened.</p>
+      <label class="drop" id="drop" tabindex="0">
+        <strong>Drop the file here or click to choose</strong>
+        <span>Checked against the official 2.1.0</span>
+        <input type="file" id="file" hidden>
+      </label>
+      <div class="status" id="status" role="status"></div>
+    </div>
+
+    <div class="lb-step">
+      <h3><i>2</i>Modes to add</h3>
+      <p>The controls and Overlap are always in. These mode files are added to <code class="bx-code">presets/</code> on your stick the first time it starts. The Lúbadh's menu holds 12, so leave room.</p>
+      <div class="lb-modes">
+        <label class="lb-mode"><input type="checkbox" data-k="stretch" checked><span class="lb-tog"></span><span><b>Stretch</b><p>Pitch on Speed, playback speed on Time.</p></span></label>
+        <label class="lb-mode"><input type="checkbox" data-k="clean"><span class="lb-tog"></span><span><b>Clean HiFi Tape</b><p>Full-range tape with a touch of movement.</p></span></label>
+        <label class="lb-mode"><input type="checkbox" data-k="dirty"><span class="lb-tog"></span><span><b>Dirty Tape</b><p>Darker, wobbly, worn.</p></span></label>
+        <label class="lb-mode"><input type="checkbox" data-k="octave"><span class="lb-tog"></span><span><b>Octave Delay</b><p>Multi-tap delay, with Speed stepping in octaves.</p></span></label>
+      </div>
+    </div>
+
+    <div class="lb-step">
+      <h3><i>3</i>Build and download</h3>
+      <div class="build">
+        <button id="buildBtn" type="button" disabled>Build firmware</button>
+        <span class="hint" id="buildHint">Load the official firmware first.</span>
+      </div>
+      <dialog class="risk" id="riskDlg" aria-labelledby="riskTitle">
+        <div class="risk-msg"><b id="riskTitle">Unofficial, modified firmware</b>This is a beta, tested on one Lúbadh. Use it entirely at your own risk. The author accepts no responsibility for any damage, malfunction, lost loops or settings, or warranty issues that may result. Save the loops you care about first.</div>
+        <div class="risk-actions">
+          <button id="riskCancel" type="button" class="secondary">Cancel</button>
+          <button id="riskAccept" type="button">Accept</button>
+        </div>
+      </dialog>
+      <div class="result" id="result">
+        <div class="status show" id="resultStatus" role="status"></div>
+        <div class="build"><button id="dlBtn" type="button" data-bx-gate="lubadhbribe">Download firmware</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bx-section" id="install" style="padding-top:0">
+    <div class="bx-sec-head">
+      <h2>Install</h2>
+      <p>The same way as an official update, from the USB stick.</p>
+    </div>
+    <div class="bx-split">
+      <div>
+        <h3>Put it on</h3>
+        <ol class="bx-steps" style="margin-top:0">
+          <li><div>Save any loops you want to keep. Your Lúbadh should already be on official 2.1.</div></li>
+          <li><div>Copy the file into the <b>firmware</b> folder on the Lúbadh's USB stick. Don't rename or unzip it, and keep it the only file in there.</div></li>
+          <li><div>Power off, plug the stick in, power on. The Lúbadh takes the file off the stick as it installs.</div></li>
+          <li><div>For Stretch: <b>Shift + Erase</b>, turn <b>Time</b> to the third page, turn <b>Start</b> to the mode, press <b>Rec</b>.</div></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Take it off</h3>
+        <ol class="bx-steps" style="margin-top:0">
+          <li><div><b>Back to stock for good:</b> put the official <code class="bx-code">lubadh-v2.1.0.tar.gz</code> in the firmware folder and power on. Load a mode other than Stretch first.</div></li>
+          <li><div><b>Switch it off for now:</b> put an empty file called <code class="bx-code">lubadhbribe-off.txt</code> in the top folder of the stick. It starts as stock until you delete the file.</div></li>
+          <li><div><b>If it ever fails to start</b> three times running, the next start is stock by itself.</div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="bx-note"><b>Found a bug?</b> Put an empty file called <code class="bx-code">lubadhbribe-log.txt</code> on the stick, restart, make it happen, then restart once more. Send me <code class="bx-code">lubadhbribe/last-run.txt</code> from the stick on <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener" style="color:var(--bx-pink)">Instagram</a>.</p>
+  </section>
+
+  <section class="bx-section">
+    <p class="bx-fine">The Lúbadh is designed and made by Instruō. LubadhBribe is an unofficial modification, not affiliated with, endorsed by or supported by Instruō, and it may affect your warranty. Please don't contact them about modified firmware: install the official version first. Overlap and Stretch are original code. Overlap is a nod to the Make Noise Morphagene and Stretch to the Qu-Bit Nebulae; neither contains code from them. LubadhBribe is licensed under the PolyForm Noncommercial License 1.0.0, with extra permissions to make and sell music with it and for Instruō to use it commercially with credit (<a href="/lubadhbribe/LICENSE.txt">full licence</a>).</p>
+  </section>
+</main>
+
+<!-- lubadhbribe.js and builder.js are made by build_public.py in ~/dev/lubadh-ui. Copy both together. -->
+<script src="lubadhbribe.js"></script>
+<script src="builder.js"></script>
+<script>
+(function(){
+"use strict";
+var D = window.LUBADHBRIBE, B = window.LubadhBribe, $ = function(id){ return document.getElementById(id); };
+var panels = document.querySelectorAll(".bx-panel"), btn = $("toggleAll");
+function sync(){ btn.textContent = Array.prototype.every.call(panels, function(p){ return p.open; }) ? "Close all" : "Open all"; }
+btn.addEventListener("click", function(){ var open = btn.textContent === "Open all"; panels.forEach(function(p){ p.open = open; }); sync(); });
+panels.forEach(function(p){ p.addEventListener("toggle", sync); });
+
+var stock = null, built = null, status = $("status"), hint = $("buildHint"), build = $("buildBtn"), drop = $("drop"), file = $("file");
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function sha(b){ return crypto.subtle.digest("SHA-256", b).then(function(h){ return Array.from(new Uint8Array(h), function(x){ return x.toString(16).padStart(2, "0"); }).join(""); }); }
+function picks(){ var p = {}; document.querySelectorAll(".lb-mode input").forEach(function(i){ p[i.dataset.k] = i.checked; }); return p; }
+function reset(){ built = null; $("result").classList.remove("show"); build.disabled = !stock; hint.textContent = stock ? "Ready." : "Load the official firmware first."; }
+function load(f){
+  if (!f) return;
+  stock = null; reset(); status.className = "status show"; status.textContent = "Checking " + f.name + "...";
+  if (f.size !== D.size) return bad(f);
+  f.arrayBuffer().then(function(a){ var b = new Uint8Array(a); return sha(b).then(function(h){
+    if (h !== D.sha256) return bad(f);
+    stock = b; status.className = "status show ok";
+    status.innerHTML = "<b>&#10003; Official Lúbadh 2.1.0 confirmed.</b> " + esc(f.name); reset();
+  }); }).catch(function(){ bad(f); });
+}
+function bad(f){
+  status.className = "status show bad";
+  status.innerHTML = "<b>&#10007; This isn't the official 2.1.0 USB file.</b> " + esc(f.name) + ", " + f.size.toLocaleString() + " bytes. Use the unopened <b>For USB</b> download from Instruō, not the Micro SD one, and not a file that's already been modified.";
+}
+file.addEventListener("change", function(){ load(file.files[0]); file.value = ""; });
+drop.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
+["dragover","dragenter"].forEach(function(n){ drop.addEventListener(n, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+["dragleave","drop"].forEach(function(n){ drop.addEventListener(n, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+drop.addEventListener("drop", function(e){ load(e.dataTransfer.files[0]); });
+document.querySelectorAll(".lb-mode input").forEach(function(i){ i.addEventListener("change", reset); });
+
+var dlg = $("riskDlg"), ok = false;
+build.addEventListener("click", function(){ if (ok) make(); else dlg.showModal(); });
+$("riskCancel").addEventListener("click", function(){ dlg.close(); });
+$("riskAccept").addEventListener("click", function(){ ok = true; dlg.close(); make(); });
+function make(){
+  var p = picks(), rs = $("resultStatus"), b;
+  function fail(){ built = null; rs.className = "status show bad"; rs.innerHTML = "<b>Build check failed.</b> The result isn't what it should be, so there's no download. Reload the page and try again."; $("dlBtn").style.display = "none"; $("result").classList.add("show"); }
+  try { b = B.build(D, stock, p); } catch (e) { return fail(); }
+  sha(b).then(function(h){
+    if (h !== D.refs[B.key(D, p)]) return fail();
+    built = b; rs.className = "status show ok"; $("dlBtn").style.display = "";
+    rs.innerHTML = "<b>&#10003; Built and checked.</b> LubadhBribe " + D.version + '<div class="fname">' + D.file + '</div><div class="kv">SHA-256 ' + h + "</div>";
+    $("result").classList.add("show");
+  }).catch(fail);
+}
+$("dlBtn").addEventListener("click", function(){
+  if (!built) return;
+  // octet-stream: a gzip type would make some browsers unpack or rename it
+  var u = URL.createObjectURL(new Blob([built], { type: "application/octet-stream" })), a = document.createElement("a");
+  a.href = u; a.download = D.file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 2000);
+});
+})();
+</script>
+</body>
+</html>
