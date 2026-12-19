@@ -239,8 +239,21 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
           </dl>
         </div>
       </details>
+      <details class="bx-panel" id="presets">
+        <summary><span class="bx-num">07</span><div><h3>Your own presets</h3><span class="bx-pv">From Instruō's preset editor</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <div class="bx-panel-body">
+          <p class="bx-panel-intro">Presets made in <a href="https://www.instruomodular.com/preset-editors/" target="_blank" rel="noopener" style="color:var(--bx-pink)">Instruō's preset editor</a> should still work, apart from quantise. I haven't tried every setting on hardware, so let me know if one misbehaves.</p>
+          <dl class="bx-rows">
+            <div><dt>Adding one</dt><dd>Put the file in the <b>presets</b> folder on your stick and load it from page 3 of the deck menu. The Lúbadh has room for 12, including any you add with the flasher</dd></div>
+            <div><dt>Time knob</dt><dd>What you picked in the editor (crossfade, speed slew or tape amount) is the third Shift + Time option. Overlap is the fourth</dd></div>
+            <div><dt>Erase + Rec</dt><dd>Punch-in or tap tempo, whichever you picked</dd></div>
+            <div><dt>Start and Length quantise</dt><dd>Always off, whatever the preset says</dd></div>
+            <div><dt>Editing Stretch</dt><dd>Don't open and save <code class="bx-code">Stretch.txt</code> in Instruō's editor. It doesn't know that Time setting, so it saves it blank. Use a text editor, and leave the line <code class="bx-code">TimePot: 4</code> as it is</dd></div>
+          </dl>
+        </div>
+      </details>
       <details class="bx-panel" id="stock">
-        <summary><span class="bx-num">07</span><div><h3>What's different from stock</h3><span class="bx-pv">And what I've left alone</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <summary><span class="bx-num">08</span><div><h3>What's different from stock</h3><span class="bx-pv">And what I've left alone</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
         <div class="bx-panel-body">
           <dl class="bx-rows">
             <div><dt>Moved</dt><dd>Shift + Rec used to change what Time does. That's now Shift + Time, and Shift + Rec is the record mode</dd></div>
