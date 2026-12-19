@@ -23,7 +23,7 @@
     ["Stolperbeats", "/stolperbeats/", "stolperbeats"],
     ["Bribestages", "/bribestages/", "stages"],
     ["Kali Smash", "/kali/", "kali"],
-    ["LubadhBribe", "/lubadhbribe/", "lubadhbribe"],
+    ["LubadhBRIBE", "/lubadhbribe/", "lubadhbribe"],
     ["Music", "/#music", "music"],
     ["Learn", "/#learn", "learn"]
   ];
@@ -189,7 +189,7 @@
       ver: function (i) { return "v" + i.version; } },
     kali: { name: "Kali Smash", dev: "dsp.coffee Kali", json: "/kali/download/latest.json", page: "/kali/", install: "/kali/#install",
       ver: function (i) { return i.version; } },
-    lubadhbribe: { name: "LubadhBribe", dev: "Instruō Lúbadh", page: "/lubadhbribe/", open: "Open the flasher" }
+    lubadhbribe: { name: "LubadhBRIBE", dev: "Instruō Lúbadh", page: "/lubadhbribe/", open: "Open the flasher" }
   };
   var ORDER = ["bribeluge", "companion", "sealeggs", "stolperbeats", "stages", "kali", "lubadhbribe"];
   var latests = {}, gate = null, gateCtx = null;

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LubadhBribe · Lúbadh firmware flasher · BRIBERY</title>
-<meta name="description" content="Add one-hand deck controls, Overlap and Stretch to your own copy of Instruō's Lúbadh 2.1 firmware, in your browser.">
+<title>LubadhBRIBE · Lúbadh firmware flasher · BRIBERY</title>
+<meta name="description" content="A different way to control the Instruō Lúbadh, plus two new sonic options: Overlap and Stretch. Adds them to your own copy of the 2.1 firmware, in your browser.">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="LubadhBribe">
-<meta property="og:description" content="One-hand deck controls, Overlap and Stretch for the Instruō Lúbadh, added to your own firmware file in the browser.">
+<meta property="og:title" content="LubadhBRIBE">
+<meta property="og:description" content="A different way to control the Instruō Lúbadh, plus two new sonic options: Overlap and Stretch.">
 <meta property="og:image" content="https://thisisbribery.com/assets/devices/lubadh.webp">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
@@ -17,6 +17,12 @@
 <style>
 .lb{--pink:#ff1fd6;--pink-glow:rgba(255,31,214,.45);--teal:#19ffe0;--ink:#f4f1ec;--body:#d8d1d5;--muted:#9a9097;--line:#2a2228;--line2:#4a3a45;--soft:#0d0a0c;--ok:var(--teal);--bad:#ff4d5e;--red:#e3121d;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.lb-prose{max-width:68ch;font-size:clamp(17px,1.45vw,20px);line-height:1.6;color:#d8d1d5}
+.lb-prose p{margin:0 0 1em}
+.lb-prose ol{margin:0 0 1em;padding-left:1.4em}
+.lb-prose li{margin:0 0 .5em;padding-left:.3em}
+.lb-prose li::marker{color:var(--bx-pink);font-weight:900}
+#why .lb-prose{margin-top:clamp(20px,3vw,36px)}
 .lb-step{padding:clamp(28px,4vw,52px) 0;border-bottom:1px solid var(--line)}
 .lb-step:last-of-type{border-bottom:0}
 .lb-step h3{margin:0 0 8px;font-weight:900;font-size:clamp(24px,3vw,44px);line-height:1;letter-spacing:-.025em;text-transform:uppercase}
@@ -103,10 +109,10 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
     <h1 class="bx-mega bx-glitch" data-text="LUBADHBRIBE" data-fit><span class="bx-fit">LUBADHBRIBE</span></h1>
     <div class="bx-hero-grid">
       <div>
-        <p class="bx-lede">Play each deck with <b>one hand</b>, stack a loop on itself with <b>Overlap</b>, and pull pitch and speed apart with <b>Stretch</b>. Added to your own copy of the official firmware, in your browser.</p>
+        <p class="bx-lede">A different way to control the Instruō Lúbadh, plus two new sonic options: <b>Overlap</b> and <b>Stretch</b>.</p>
         <div class="bx-ctas">
-          <a class="bx-btn bx-solid" href="#flash">Build it</a>
-          <a class="bx-btn" href="#features">What it does</a>
+          <a class="bx-btn bx-solid" href="#flash">Flasher</a>
+          <a class="bx-btn" href="#manual">Manual</a>
           <a class="bx-btn" href="#install">Install</a>
         </div>
       </div>
@@ -116,67 +122,131 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
     </div>
   </section>
 
-  <section class="bx-section" id="features">
+  <section class="bx-section" id="why">
     <div class="bx-sec-head">
-      <h2>What it does</h2>
-      <p>Open a panel for the controls.</p>
+      <h2>Why I made this</h2>
+    </div>
+    <div class="lb-prose">
+      <p>The Lúbadh has been one of my favourite modules for a long time, but I really struggled with the shortcuts and the ways of getting into the various settings. The combo holds, crossing to other decks and so on were too much for me to remember.</p>
+      <p>So LubadhBRIBE takes another approach to the controls, based on two main principles:</p>
+      <ol>
+        <li>Everything that happens on one deck should have its shortcuts on that same side, never crossing to the other.</li>
+        <li>It should keep the spirit of the original as much as possible.</li>
+      </ol>
+      <p>The end result isn't perfect, as there are still LED positions to try and remember. A tiny screen would really solve this, but would drift from principle 2. But I believe it's easier.</p>
+    </div>
+  </section>
+
+  <section class="bx-section" id="modes" style="padding-top:0">
+    <div class="bx-sec-head">
+      <h2>Additional modes</h2>
+      <p>I've also added two new sonic options.</p>
+    </div>
+    <div class="bx-split">
+      <div class="lb-prose">
+        <h3>1. Overlap</h3>
+        <p>Overlap is an additional Time mode that introduces copies of the loop as it's turned up, with the fourth jumping up an octave.</p>
+        <p>This was heavily inspired by the Morphagene's "morph" control, and I think it sneaks the Lúbadh a little bit closer to what the Morphagene can do.</p>
+      </div>
+      <div class="lb-prose">
+        <h3>2. Stretch</h3>
+        <p>Stretch is... well, admittedly against the ethos of the Lúbadh as a tape machine: it separates Speed and Pitch.</p>
+        <p>This was heavily inspired by the Qu-Bit Nebulae (one of my favourites, but mine has stopped booting...!), but does not use any of its code. Stretch can get some really interesting, granular-esque sounds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bx-section" id="manual" style="padding-top:0">
+    <div class="bx-sec-head">
+      <h2>Manual</h2>
+      <p>How each part works.</p>
     </div>
     <div class="bx-toolbar"><button class="bx-linkbtn" type="button" id="toggleAll">Open all</button></div>
     <div class="bx-panels">
-      <details class="bx-panel" id="controls">
-        <summary><span class="bx-num">01</span><div><h3>One-hand controls</h3><span class="bx-pv">Shift + knob · Shift + Rec · Erase tap and hold</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+      <details class="bx-panel" id="shift">
+        <summary><span class="bx-num">01</span><div><h3>Shift + a knob</h3><span class="bx-pv">The settings you change while playing</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
         <div class="bx-panel-body">
-          <p class="bx-panel-intro">Hold Shift and turn a knob: where it points is the option. The ring shows it as a clock hand and the Rec light counts it in blinks. Let go and the knob waits until you pass its old spot, so nothing jumps. No combo needs the other deck's buttons.</p>
+          <p class="bx-panel-intro">Hold Shift on a deck and turn one of its knobs. Where the knob points is the setting you get, from left to right. When you let go of Shift, the knob does nothing until you turn it back past where it was, so the sound doesn't jump.</p>
           <dl class="bx-rows">
-            <div><dt>Shift + Time</dt><dd>What Time does: Clock out, Dub level, the mode's own job, or <b>Overlap</b></dd></div>
+            <div><dt>Shift + Time</dt><dd>What the Time knob does: Clock out, Dub level, the mode's own setting (usually Tape amount), or Overlap</dd></div>
             <div><dt>Shift + Start</dt><dd>Playback: loop or one-shot</dd></div>
-            <div><dt>Shift + Length</dt><dd>Monitoring: off, armed or on</dd></div>
-            <div><dt>Shift + Rec</dt><dd>Record mode: loop or one-shot</dd></div>
-            <div><dt>Shift tap</dt><dd>Retrigger, as stock</dd></div>
-            <div><dt>Erase tap</dt><dd>Armed: disarm. Multi-tap: remove a tap. Otherwise nothing, so a stray tap never loses a loop</dd></div>
-            <div><dt>Hold Erase 1 second</dt><dd>The ring drains, then the loop is erased. Let go early to keep it</dd></div>
+            <div><dt>Shift + Length</dt><dd>Input monitoring: off, armed or on</dd></div>
+            <div><dt>Shift + Rec</dt><dd>Record mode: loop or one-shot. This is a press, not a knob</dd></div>
+            <div><dt>Shift on its own</dt><dd>Retrigger, same as stock</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details class="bx-panel" id="erase">
+        <summary><span class="bx-num">02</span><div><h3>Erase</h3><span class="bx-pv">Tap does very little, hold erases</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <div class="bx-panel-body">
+          <p class="bx-panel-intro">Erasing takes a one second hold, so a stray press can't lose a loop. The ring empties while you hold it. Let go before it's empty and you keep the loop.</p>
+          <dl class="bx-rows">
+            <div><dt>Hold for 1 second</dt><dd>Erases the loop</dd></div>
+            <div><dt>Tap</dt><dd>Disarms the deck if it's armed, or removes a tap in a multi-tap mode. Otherwise it does nothing</dd></div>
+            <div><dt>Hold Erase, press Rec</dt><dd>Punch-in, same as stock</dd></div>
           </dl>
         </div>
       </details>
       <details class="bx-panel" id="menu">
-        <summary><span class="bx-num">02</span><div><h3>Deck menu</h3><span class="bx-pv">Shift + Erase · load · save · mode · speed feel</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <summary><span class="bx-num">03</span><div><h3>Deck menu</h3><span class="bx-pv">Shift + Erase: load, save, mode, speed feel</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
         <div class="bx-panel-body">
-          <p class="bx-panel-intro"><b>Shift + Erase</b> opens it. <b>Time</b> turns the page, <b>Start</b> picks, <b>Rec</b> confirms with a flash of the ring, and <b>Erase</b> leaves.</p>
+          <p class="bx-panel-intro">Everything you don't need mid-performance is in a small menu on each deck. Press Shift + Erase to open it. Time changes the page, Start picks an option, Rec confirms it and the ring flashes. Erase gets you out, and so does moving the Speed knob.</p>
           <dl class="bx-rows">
-            <div><dt>1 · Load</dt><dd>Pick a loop from the stick</dd></div>
-            <div><dt>2 · Save</dt><dd>Rec saves the loop</dd></div>
-            <div><dt>3 · Mode</dt><dd>Pick a mode (a Lúbadh preset)</dd></div>
-            <div><dt>4 · Speed feel</dt><dd>Notched, stepped, smooth or 1V/oct</dd></div>
+            <div><dt>Page 1: Load</dt><dd>Pick a loop from the USB stick</dd></div>
+            <div><dt>Page 2: Save</dt><dd>Press Rec to save the loop</dd></div>
+            <div><dt>Page 3: Mode</dt><dd>Pick a mode. Instruō calls these presets</dd></div>
+            <div><dt>Page 4: Speed feel</dt><dd>How the Speed knob responds: notched, stepped, smooth or 1V/oct</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details class="bx-panel" id="lights">
+        <summary><span class="bx-num">04</span><div><h3>Reading the lights</h3><span class="bx-pv">The part you still have to remember</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <div class="bx-panel-body">
+          <p class="bx-panel-intro">There's no screen, so the ring and the Rec light tell you where you are. When you're picking an option they both show the same thing, so use whichever is easier to read.</p>
+          <dl class="bx-rows">
+            <div><dt>Ring filled like a clock</dt><dd>The menu page. Filled to 1 o'clock is page 1, to 4 o'clock is page 4</dd></div>
+            <div><dt>Ring with a short hand</dt><dd>The option. 1 o'clock is the first, 2 o'clock the second, and so on</dd></div>
+            <div><dt>Rec light blinking</dt><dd>The same option, counted in blinks. One slow blink is the first, two blinks the second, up to eight</dd></div>
+            <div><dt>Ring flashing full, twice</dt><dd>Confirmed</dd></div>
           </dl>
         </div>
       </details>
       <details class="bx-panel" id="overlap">
-        <summary><span class="bx-num">03</span><div><h3>Overlap</h3><span class="bx-pv">Shift + Time, fully right · any mode except Stretch</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <summary><span class="bx-num">05</span><div><h3>Using Overlap</h3><span class="bx-pv">Shift + Time, turned fully right</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
         <div class="bx-panel-body">
-          <p class="bx-panel-intro">A fourth job for the Time knob. Fully left is your normal loop. Turn it up and a second and third copy fade in, spread evenly round the loop, so it folds over itself. The last quarter adds one more copy an octave up. Leave it set and give Time back to Tape amount: both stay. Turn Overlap fully left to clear it.</p>
-        </div>
-      </details>
-      <details class="bx-panel" id="stretch">
-        <summary><span class="bx-num">04</span><div><h3>Stretch</h3><span class="bx-pv">Speed = pitch · Time = playback speed · freeze</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
-        <div class="bx-panel-body">
-          <p class="bx-panel-intro">A mode that separates the two. Slow a loop down without dropping its pitch, or play it as notes without changing its length.</p>
+          <p class="bx-panel-intro">Overlap works in every mode except Stretch.</p>
           <dl class="bx-rows">
-            <div><dt>Speed knob and jack</dt><dd>Pitch in semitones, 1V/oct from your Lúbadh's own calibration. Original pitch at the centre, where the Speed light is on</dd></div>
-            <div><dt>Time</dt><dd>Playback speed. Centre stops and holds the sound, right is forwards, left is reverse, up to double speed</dd></div>
-            <div><dt>Stopped loop + Speed</dt><dd>A held sound you can play like an oscillator</dd></div>
-            <div><dt>Retrig jack</dt><dd>Restarts the loop, so patch a clock here to lock it</dd></div>
-            <div><dt>Clk out</dt><dd>Follows the playback speed</dd></div>
+            <div><dt>Fully left</dt><dd>Your normal loop, untouched</dd></div>
+            <div><dt>Turning up</dt><dd>A second copy fades in, then a third, spread evenly around the loop</dd></div>
+            <div><dt>Last quarter</dt><dd>The fourth fades in, an octave up</dd></div>
+            <div><dt>Giving Time another job</dt><dd>Overlap stays where you left it, so you can have Overlap and Tape amount at once</dd></div>
+            <div><dt>Turning it off</dt><dd>Go back to Overlap and turn Time fully left, or load a mode</dd></div>
           </dl>
         </div>
       </details>
-      <details class="bx-panel" id="changes">
-        <summary><span class="bx-num">05</span><div><h3>What changes from stock</h3><span class="bx-pv">Shortcuts that moved, and what is left alone</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+      <details class="bx-panel" id="stretch">
+        <summary><span class="bx-num">06</span><div><h3>Using Stretch</h3><span class="bx-pv">A mode: deck menu, page 3</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <div class="bx-panel-body">
+          <p class="bx-panel-intro">Load Stretch from page 3 of the deck menu. It starts at normal speed and stays there until you move Time.</p>
+          <dl class="bx-rows">
+            <div><dt>Speed knob</dt><dd>Pitch, in semitones. The centre is the original pitch, and the Speed light is on there</dd></div>
+            <div><dt>Speed jack</dt><dd>Pitch, 1V/oct, using your Lúbadh's own calibration</dd></div>
+            <div><dt>Time</dt><dd>How fast the loop plays. The centre stops it and holds the sound, right is forwards, left is reverse, up to double speed</dd></div>
+            <div><dt>Time in the middle</dt><dd>Because the sound holds, you can play it as a note from the Speed jack</dd></div>
+            <div><dt>Retrig jack</dt><dd>Restarts the loop. Patch a clock in here to keep it in time</dd></div>
+            <div><dt>Clk out</dt><dd>Follows the playback speed</dd></div>
+            <div><dt>What to expect</dt><dd>Drums smear a bit when they're slowed right down, and big pitch shifts sound processed.</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details class="bx-panel" id="stock">
+        <summary><span class="bx-num">07</span><div><h3>What's different from stock</h3><span class="bx-pv">And what I've left alone</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
         <div class="bx-panel-body">
           <dl class="bx-rows">
-            <div><dt>Moved</dt><dd>The Time job is on Shift + Time and the record mode on Shift + Rec. In stock, Shift + Rec changed the Time job</dd></div>
-            <div><dt>Off</dt><dd>Start and Length quantise</dd></div>
-            <div><dt>Still there</dt><dd>Recording, overdubbing, punch-in (hold Erase, press Rec), sliders, jacks, Link, your loops and your own presets</dd></div>
-            <div><dt>Sound</dt><dd>Untouched unless Overlap is up or you load Stretch</dd></div>
+            <div><dt>Moved</dt><dd>Shift + Rec used to change what Time does. That's now Shift + Time, and Shift + Rec is the record mode</dd></div>
+            <div><dt>Gone</dt><dd>Quantise for Start and Length</dd></div>
+            <div><dt>The same</dt><dd>Recording, overdubbing, the jacks, the sliders, Link, your loops and your presets</dd></div>
+            <div><dt>The sound</dt><dd>The same as stock, unless you use Overlap or Stretch</dd></div>
           </dl>
         </div>
       </details>
@@ -186,7 +256,7 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
   <section class="bx-section lb" id="flash">
     <div class="bx-sec-head">
       <h2>Flasher</h2>
-      <p>Runs in your browser. Your file is never uploaded, and this site hosts none of Instruō's firmware.</p>
+      <p>This adds LubadhBRIBE to your own copy of Instruō's firmware. It all happens in your browser, nothing is uploaded.</p>
     </div>
 
     <div class="lb-step">
@@ -202,12 +272,12 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
 
     <div class="lb-step">
       <h3><i>2</i>Modes to add</h3>
-      <p>The controls and Overlap are always in. These mode files are added to <code class="bx-code">presets/</code> on your stick the first time it starts. The Lúbadh's menu holds 12, so leave room.</p>
+      <p>You always get the new controls and Overlap. The modes you pick here are added to <code class="bx-code">presets/</code> on your stick the first time it starts. The Lúbadh only has room for 12, so make some space if yours is full.</p>
       <div class="lb-modes">
-        <label class="lb-mode"><input type="checkbox" data-k="stretch" checked><span class="lb-tog"></span><span><b>Stretch</b><p>Pitch on Speed, playback speed on Time.</p></span></label>
-        <label class="lb-mode"><input type="checkbox" data-k="clean"><span class="lb-tog"></span><span><b>Clean HiFi Tape</b><p>Full-range tape with a touch of movement.</p></span></label>
-        <label class="lb-mode"><input type="checkbox" data-k="dirty"><span class="lb-tog"></span><span><b>Dirty Tape</b><p>Darker, wobbly, worn.</p></span></label>
-        <label class="lb-mode"><input type="checkbox" data-k="octave"><span class="lb-tog"></span><span><b>Octave Delay</b><p>Multi-tap delay, with Speed stepping in octaves.</p></span></label>
+        <label class="lb-mode"><input type="checkbox" data-k="stretch" checked><span class="lb-tog"></span><span><b>Stretch</b><p>The one described above, with speed and pitch separated.</p></span></label>
+        <label class="lb-mode"><input type="checkbox" data-k="clean"><span class="lb-tog"></span><span><b>Clean HiFi Tape</b><p>Clean, with a little tape movement.</p></span></label>
+        <label class="lb-mode"><input type="checkbox" data-k="dirty"><span class="lb-tog"></span><span><b>Dirty Tape</b><p>Darker and more worn, with a lot more wobble.</p></span></label>
+        <label class="lb-mode"><input type="checkbox" data-k="octave"><span class="lb-tog"></span><span><b>Octave Delay</b><p>A multi-tap delay where Speed steps in octaves.</p></span></label>
       </div>
     </div>
 
@@ -251,7 +321,7 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
         <ol class="bx-steps" style="margin-top:0">
           <li><div><b>Back to stock for good:</b> put the official <code class="bx-code">lubadh-v2.1.0.tar.gz</code> in the firmware folder and power on. Load a mode other than Stretch first.</div></li>
           <li><div><b>Switch it off for now:</b> put an empty file called <code class="bx-code">lubadhbribe-off.txt</code> in the top folder of the stick. It starts as stock until you delete the file.</div></li>
-          <li><div><b>If it ever fails to start</b> three times running, the next start is stock by itself.</div></li>
+          <li><div><b>If it fails to start</b> three times in a row, the next start is stock.</div></li>
         </ol>
       </div>
     </div>
@@ -259,7 +329,7 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
   </section>
 
   <section class="bx-section">
-    <p class="bx-fine">The Lúbadh is designed and made by Instruō. LubadhBribe is an unofficial modification, not affiliated with, endorsed by or supported by Instruō, and it may affect your warranty. Please don't contact them about modified firmware: install the official version first. Overlap and Stretch are original code. Overlap is a nod to the Make Noise Morphagene and Stretch to the Qu-Bit Nebulae; neither contains code from them. LubadhBribe is licensed under the PolyForm Noncommercial License 1.0.0, with extra permissions to make and sell music with it and for Instruō to use it commercially with credit (<a href="/lubadhbribe/LICENSE.txt">full licence</a>).</p>
+    <p class="bx-fine">The Lúbadh is designed and made by Instruō. This is an unofficial modification. It isn't affiliated with, endorsed by or supported by Instruō, and it may affect your warranty. If you have a problem, please put the official firmware back on before you contact them. Overlap and Stretch are my own code, with none from the Morphagene or the Nebulae. The licence is PolyForm Noncommercial 1.0.0, with extra permissions to make and sell music with it, and for Instruō to use it commercially with credit (<a href="/lubadhbribe/LICENSE.txt">full licence</a>).</p>
   </section>
 </main>
 
@@ -312,7 +382,7 @@ function make(){
   sha(b).then(function(h){
     if (h !== D.refs[B.key(D, p)]) return fail();
     built = b; rs.className = "status show ok"; $("dlBtn").style.display = "";
-    rs.innerHTML = "<b>&#10003; Built and checked.</b> LubadhBribe " + D.version + '<div class="fname">' + D.file + '</div><div class="kv">SHA-256 ' + h + "</div>";
+    rs.innerHTML = "<b>&#10003; Built and checked.</b> LubadhBRIBE " + D.version + '<div class="fname">' + D.file + '</div><div class="kv">SHA-256 ' + h + "</div>";
     $("result").classList.add("show");
   }).catch(fail);
 }
