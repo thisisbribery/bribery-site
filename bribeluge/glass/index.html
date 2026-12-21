@@ -50,6 +50,9 @@
 .cx-gal img{width:100%;height:auto;display:block}
 .cx-gal figcaption{padding:12px 14px 14px;font-size:14px;line-height:1.45;color:#cfc8cd}
 .cx-gal figcaption b{display:block;font:700 13px var(--bx-mono);letter-spacing:.14em;color:var(--bx-ink);margin-bottom:3px}
+.cx-notes{margin:0;padding:0 16px 18px 34px;color:#cfc8cd;line-height:1.55}
+.cx-notes li+li{margin-top:8px}
+.cx-notes b{color:var(--bx-ink)}
 .cx-proto pre{margin:0;padding:0 16px 18px;overflow-x:auto;font:12.5px/1.6 var(--bx-mono);color:#cfc8cd;white-space:pre}
 </style>
 <script src="/assets/site.js"></script>
@@ -222,6 +225,32 @@
       <div><dt>Knobs in STOCK</dt><dd>MIDI Follow CCs on the Follow channel, with the Deluge's feedback coming back the same way.</dd></div>
       <div><dt>Tempo and play light</dt><dd>MIDI clock from the Deluge: tempo from 24 ticks per beat, play from start / continue / stop.</dd></div>
     </dl>
+    <details class="cx-proto" id="own-client" open>
+      <summary>Connecting from your own client</summary>
+<pre>F0 00 21 7B 01 02 (one of these) F7
+
+Once, when you connect
+  03 00  subscribe, send everything
+  00 03  reset, so you get a full frame
+  00 05  OLED view on *
+
+Every second
+  03 01  keep the state coming
+  00 05  keep the OLED view coming *
+
+Optional, about every 100 ms
+  01 00  7SEG digits, next to the OLED
+
+* 7SEG only? Use 00 02 instead</pre>
+      <ul class="cx-notes">
+        <li><b>Repeat one screen mode, not both.</b> <span class="cx-hex">00 02</span> and <span class="cx-hex">00 03</span> switch the OLED view off, and <span class="cx-hex">00 05</span> switches it back on with a full redraw. Send both every second and the picture flips back and forth.</li>
+        <li><b>Both streams stop 2 seconds after the last keep alive.</b> The state and the screen each need their own.</li>
+        <li><b>Checking for Bribeluge.</b> Only Bribeluge answers <span class="cx-hex">03 00</span>, with <span class="cx-hex">42</span>. No answer means stock community firmware: send <span class="cx-hex">00 03</span> once, then repeat <span class="cx-hex">00 02</span>.</li>
+        <li><b><span class="cx-hex">03 05</span> is not <span class="cx-hex">00 05</span>.</b> <span class="cx-hex">03 05</span> presses BACK in the preset browser.</li>
+        <li><b>The picker (<span class="cx-hex">45</span>) repeats on purpose.</b> Once one has opened, it comes back with every keep alive, open or closed, in case you missed it. Read the open byte.</li>
+        <li><b>Close Glass while you test.</b> It sends its own keep alives, and they'll fight yours.</li>
+      </ul>
+    </details>
     <details class="cx-proto">
       <summary>Full message list</summary>
 <pre>Header           F0 00 21 7B 01 02 ... F7   (Synthstrom ID, product 01, display command 02)
@@ -231,6 +260,7 @@ Display mirror (community firmware)
   out  00 03                force a full frame
   out  00 04                swap 7SEG / OLED
   out  00 05                OLED view keep alive, hardware display untouched (Bribeluge v1.71+)
+  out  01 00                send the 7SEG digits (41) once, also during the OLED view
   in   40 00 ...            OLED frame, packed 7-to-8
   in   40 01 ...            OLED frame, packed 7-to-8 + RLE
   in   40 02 &lt;page&gt; ...     OLED pages from &lt;page&gt;, packed + RLE
@@ -241,7 +271,7 @@ Bribeluge Glass (Bribeluge only)
   out  03 01                keep alive
   out  03 02 &lt;n&gt;            choose picker option
   out  03 03 &lt;hi&gt; &lt;lo&gt;      move the browser
-  out  03 04 / 03 05        press SELECT / BACK
+  out  03 04 / 03 05        press SELECT / BACK in the preset browser
   out  03 06 &lt;m&gt; &lt;hi&gt; &lt;lo&gt;  drag a waveform marker
   out  03 07 &lt;x&gt; &lt;y&gt;        open a shortcut pad's setting
   out  03 08 &lt;cmd&gt;          top bar: 0 play, 1 record, 2 select, 3 back, 4 left, 5 right
