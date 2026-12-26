@@ -1,38 +1,38 @@
 {
-  "version": "1.79",
-  "file": "/bribeluge/download/deluge-bribes-v1.79.bin",
-  "name": "deluge-bribes-v1.79.bin",
-  "bytes": 2619628,
-  "sha256": "086e7708352002f9547c0e63e3b1b6fa8e8cc435f868eeabd649b3d81b0478d0",
+  "version": "1.80",
+  "file": "/bribeluge/download/deluge-bribes-v1.80.bin",
+  "name": "deluge-bribes-v1.80.bin",
+  "bytes": 2628908,
+  "sha256": "a96299690082546b1b083318c5879d555f2d4c30b40688cbbca0970dd0469858",
   "zip": {
-    "file": "/bribeluge/download/Bribeluge-v1.79.zip",
-    "name": "Bribeluge-v1.79.zip",
-    "bytes": 4055287,
-    "sha256": "dc5b168792e41fb2916acb4cdf010c4b0377ad3012f07d81941da94a8f648113",
+    "file": "/bribeluge/download/Bribeluge-v1.80.zip",
+    "name": "Bribeluge-v1.80.zip",
+    "bytes": 4080079,
+    "sha256": "d288a2a364b867e26488e9eb2b7c9ffcd0d2a3403d6f312360710fbcad0bd4b0",
     "presets": 1340
   },
   "presets_zip": {
-    "file": "/bribeluge/download/Bribeluge-presets-v1.79.zip",
-    "name": "Bribeluge-presets-v1.79.zip",
+    "file": "/bribeluge/download/Bribeluge-presets-v1.80.zip",
+    "name": "Bribeluge-presets-v1.80.zip",
     "bytes": 2405774,
-    "sha256": "2da447a7e444cabdc54d2321bcf895e23ee53089b4ea355dc036b93f4033a32a",
+    "sha256": "46135d0bf5577f6f8090b024738ef9d0b6b3eac92001f499e206ef27026f60d8",
     "presets": 1340
   },
   "files": [
     {
       "label": "firmware + presets",
-      "file": "/bribeluge/download/Bribeluge-v1.79.zip",
-      "name": "Bribeluge-v1.79.zip"
+      "file": "/bribeluge/download/Bribeluge-v1.80.zip",
+      "name": "Bribeluge-v1.80.zip"
     },
     {
       "label": ".bin only",
-      "file": "/bribeluge/download/deluge-bribes-v1.79.bin",
-      "name": "deluge-bribes-v1.79.bin"
+      "file": "/bribeluge/download/deluge-bribes-v1.80.bin",
+      "name": "deluge-bribes-v1.80.bin"
     },
     {
       "label": "presets only",
-      "file": "/bribeluge/download/Bribeluge-presets-v1.79.zip",
-      "name": "Bribeluge-presets-v1.79.zip"
+      "file": "/bribeluge/download/Bribeluge-presets-v1.80.zip",
+      "name": "Bribeluge-presets-v1.80.zip"
     }
   ]
 }
