@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BRIBELUGE v1.80 · More voices, less CPU · BRIBERY</title>
-<meta name="description" content="Bribeluge v1.80 measured on a real Deluge: voices held and CPU against the official community firmware 1.3.0, and how every number was tested.">
+<title>BRIBELUGE v1.80 · Performance · BRIBERY</title>
+<meta name="description" content="Bribeluge v1.80 measured on a Deluge: voices held and CPU against the official community firmware 1.3.0, and how every number was tested.">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="BRIBELUGE v1.80: more voices, less CPU">
-<meta property="og:description" content="Measured on a real Deluge against the official community firmware 1.3.0.">
+<meta property="og:title" content="BRIBELUGE v1.80 performance">
+<meta property="og:description" content="Voices held and CPU, measured against the official community firmware 1.3.0.">
 <meta property="og:image" content="https://thisisbribery.com/assets/devices/companion.webp">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
@@ -34,31 +34,31 @@
 <main>
   <section class="bx-hero">
     <p class="bx-kicker"><a href="/bribeluge/" style="color:inherit">Bribeluge</a> <span>/</span> v1.80 <span>/</span> Performance</p>
-    <h1 class="bx-mega bx-glitch" data-text="MORE VOICES" data-fit><span class="bx-fit">MORE VOICES</span></h1>
-    <p class="pf-was"><s>Bribeluge plays fewer voices than official 1.3.</s><span>Now it plays more.</span></p>
-    <p class="bx-prose" style="margin-top:26px">That first line sat on this site as a warning, and it was true. v1.80 is what came of cutting work out of the synths, the drum machines and the plain old sample kits. Every number here was measured on my own Deluge.</p>
+    <h1 class="bx-mega bx-glitch" data-text="PERFORMANCE" data-fit><span class="bx-fit">PERFORMANCE</span></h1>
+    <p class="pf-was"><s>Bribeluge plays fewer voices than official 1.3.</s><span>From v1.80 it holds more: 41, against 32.</span></p>
+    <p class="bx-prose" style="margin-top:26px">The crossed-out line was a warning on this site until v1.80. This page shows how many voices Bribeluge holds and how much CPU it uses now, compared with the official community firmware 1.3.0 and an older Bribeluge. I measured it all on my own Deluge.</p>
   </section>
   <div class="bx-stats pf-stats">
     <div class="bx-stat"><b><s>26</s>41</b><span>voices held with two sampled kits and a synth going at once. Official 1.3.0 held 32.</span></div>
     <div class="bx-stat"><b>-22%</b><span>CPU for a sampled kit, against official 1.3.0. Stock synths use 10 to 15% less.</span></div>
-    <div class="bx-stat"><b>7 of 7</b><span>drum machines now cost less than playing the same sounds as samples.</span></div>
+    <div class="bx-stat"><b>1&ndash;12%</b><span>less CPU for the drum machines than for the same sounds as samples.</span></div>
   </div>
   <section class="bx-section" id="voices">
-    <div class="bx-sec-head"><h2>Voices</h2><p>How many the Deluge held before it started dropping them. Longer is better.</p></div>
+    <div class="bx-sec-head"><h2>Voices</h2><p>Average voices sounding when the song asks for more than the Deluge can hold. Longer is better.</p></div>
     <div class="pf-body"><div class="pf-ks"><div class="pf-k"><b>Two sampled kits and a synth, all at once</b><div><div class="pf-bar a"><em>Bribeluge v1.61</em><span class="pf-tr"><i style="width:50.0%"></i></span><strong><s>26</s></strong></div><div class="pf-bar c"><em>Official 1.3.0</em><span class="pf-tr"><i style="width:61.7%"></i></span><strong>32</strong></div><div class="pf-bar n"><em>Bribeluge v1.80</em><span class="pf-tr"><i style="width:78.3%"></i></span><strong>41</strong></div></div></div><div class="pf-k"><b>One stock synth asked for 64 notes</b><div><div class="pf-bar a"><em>Bribeluge v1.61</em><span class="pf-tr"><i style="width:54.4%"></i></span><strong><s>28</s></strong></div><div class="pf-bar c"><em>Official 1.3.0</em><span class="pf-tr"><i style="width:66.7%"></i></span><strong>35</strong></div><div class="pf-bar n"><em>Bribeluge v1.80</em><span class="pf-tr"><i style="width:97.1%"></i></span><strong>50</strong></div></div></div></div>
-      <p class="bx-prose">v1.61 is where Bribeluge was on 11 December: behind the official firmware in both. The gap over 1.3.0 opens when you push it. Asked for 48 notes, both hold 48. Asked for 64, 1.3.0 falls back to 35.</p>
+      <p class="bx-prose">v1.61 is where Bribeluge was on 11 December. It held fewer voices than 1.3.0 in both tests. With 48 notes, 1.3.0 and v1.80 both hold 48. With 64 notes, 1.3.0 holds 35 and v1.80 holds 50.</p>
     </div>
   </section>
   <section class="bx-section" id="cpu">
     <div class="bx-sec-head"><h2>CPU</h2><p>The same songs, the same notes and the same samples. Shorter is better.</p></div>
     <div class="pf-body"><div class="pf-ks"><div class="pf-k"><b>808 kit</b><div><div class="pf-bar a"><em>Bribeluge v1.61</em><span class="pf-tr"><i style="width:67.0%"></i></span><strong><s>49.6%</s></strong></div><div class="pf-bar c"><em>Official 1.3.0</em><span class="pf-tr"><i style="width:63.1%"></i></span><strong>46.7%</strong></div><div class="pf-bar n"><em>Bribeluge v1.80</em><span class="pf-tr"><i style="width:49.5%"></i></span><strong>36.6%</strong></div></div></div><div class="pf-k"><b>CYC kit</b><div><div class="pf-bar a"><em>Bribeluge v1.61</em><span class="pf-tr"><i style="width:80.9%"></i></span><strong><s>59.9%</s></strong></div><div class="pf-bar c"><em>Official 1.3.0</em><span class="pf-tr"><i style="width:76.1%"></i></span><strong>56.3%</strong></div><div class="pf-bar n"><em>Bribeluge v1.80</em><span class="pf-tr"><i style="width:59.3%"></i></span><strong>43.9%</strong></div></div></div><div class="pf-k"><b>LXR kit</b><div><div class="pf-bar a"><em>Bribeluge v1.61</em><span class="pf-tr"><i style="width:77.6%"></i></span><strong><s>57.4%</s></strong></div><div class="pf-bar c"><em>Official 1.3.0</em><span class="pf-tr"><i style="width:73.1%"></i></span><strong>54.1%</strong></div><div class="pf-bar n"><em>Bribeluge v1.80</em><span class="pf-tr"><i style="width:56.9%"></i></span><strong>42.1%</strong></div></div></div><div class="pf-k"><b>16-row kit</b><div><div class="pf-bar a"><em>Bribeluge v1.61</em><span class="pf-tr"><i style="width:97.2%"></i></span><strong><s>71.9%</s></strong></div><div class="pf-bar c"><em>Official 1.3.0</em><span class="pf-tr"><i style="width:88.8%"></i></span><strong>65.7%</strong></div><div class="pf-bar n"><em>Bribeluge v1.80</em><span class="pf-tr"><i style="width:69.3%"></i></span><strong>51.3%</strong></div></div></div><div class="pf-k"><b>Stock synth, 16 notes</b><div><div class="pf-bar a"><em>Bribeluge v1.61</em><span class="pf-tr"><i style="width:87.3%"></i></span><strong><s>64.6%</s></strong></div><div class="pf-bar c"><em>Official 1.3.0</em><span class="pf-tr"><i style="width:83.8%"></i></span><strong>62.0%</strong></div><div class="pf-bar n"><em>Bribeluge v1.80</em><span class="pf-tr"><i style="width:75.1%"></i></span><strong>55.6%</strong></div></div></div></div>
-      <p class="bx-prose">Against the community firmware's latest nightly (25 December), sampled kits use 12 to 16% less CPU and stock synths come out about level. A lot of that nightly is in here too: see <a href="#credit">who to thank</a>.</p>
+      <p class="bx-prose">Against the community firmware's latest nightly (25 December), sampled kits use 12 to 16% less CPU and stock synths come out about level. A lot of that nightly is in here too: see <a href="#credit">credit</a>.</p>
     </div>
   </section>
   <section class="bx-section" id="synths">
     <div class="bx-sec-head"><h2>Bribe synths</h2><p>Against a stock synth with the same settings, on the same firmware.</p></div>
     <div class="pf-body"><div class="pf-scroll"><table class="pf-t"><thead><tr><th>Engine</th><th>CPU,<br>16 notes</th><th>Voices<br>held</th><th>CPU, resonance<br>full up</th><th>Voices<br>held</th></tr></thead><tbody><tr><td>Stock synth</td><td>45.7%</td><td>62</td><td>51.4%</td><td>45</td></tr><tr><td>BRASH101</td><td>43.0%</td><td>77</td><td>46.0%</td><td>60</td></tr><tr><td>BRUNO106</td><td>43.4%</td><td>72</td><td>45.6%</td><td>62</td></tr><tr><td>BROPHET</td><td>46.3%</td><td>61</td><td>45.6%</td><td>63</td></tr><tr><td>BROOG</td><td>47.0%</td><td>56</td><td>47.3%</td><td>56</td></tr></tbody></table></div>
-      <p class="bx-prose">On v1.61 a BROOG voice cost about 2.4 times a stock one. That was measured with a different test song, so take it as a guide to how far it's come.</p>
+      <p class="bx-prose">On v1.61 a BROOG voice cost about 2.4 times a stock one. That was measured with a different test song, so it isn't an exact comparison with the table.</p>
       <p class="bx-prose">It works out this way because these engines' filters barely change in cost wherever you set them, while the stock filter gets dearer as you turn the resonance up. With the filter wide open, BROOG still costs slightly more than stock.</p>
     </div>
   </section>
@@ -69,17 +69,17 @@
     </div>
   </section>
   <section class="bx-section" id="heavy">
-    <div class="bx-sec-head"><h2>Still heavy</h2><p>What to go easy on.</p></div>
+    <div class="bx-sec-head"><h2>Heavier sounds</h2><p>These use more CPU than a stock synth.</p></div>
     <div class="pf-body"><ul class="bx-list">
       <li><b>DX7.</b> It has always been a heavy engine on the Deluge. On v1.80 it costs slightly less than on 1.3.0, but a fast arp that holds 51 stock voices holds 27 here.</li>
-      <li><b>BRINGS.</b> The bell-like, atonal models are the dearest thing in Bribeluge. Give it few notes.</li>
+      <li><b>BRINGS.</b> The bell-like, atonal models use the most CPU of any Bribe synth, so they hold the fewest notes.</li>
       <li><b>BRIBERSAW with all nine saws.</b> It's a stack of oscillators, so it costs more than one plain saw.</li>
-      <li><b>A big song can still run out.</b> Long releases, lots of effects and thick chords all add up, on any firmware. When it runs out, the Deluge starts dropping voices.</li></ul>
+      <li><b>Busy songs.</b> Long releases, effects and big chords all add to the CPU, on any firmware. When there isn't enough, the Deluge drops voices.</li></ul>
       <p class="bx-prose">I still think Bribeluge is best when you start a new song from the synth picker or drum picker, and build it around a handful of sounds.</p>
     </div>
   </section>
   <section class="bx-section" id="tested">
-    <div class="bx-sec-head"><h2>How I tested</h2><p>One real Deluge. No emulator figures.</p></div>
+    <div class="bx-sec-head"><h2>How I tested</h2><p>All on one 7SEG Deluge, over USB.</p></div>
     <div class="pf-body">
       <p class="bx-prose" style="margin-top:0">I wrote test songs that play the same thing every time: kits, chords, one more track every two bars. My code agent runs them over USB. It presses play and reads the Deluge's own timers ten times a second, throws away the first bar of each part, then averages the rest.</p>
       <p class="bx-prose"><b>CPU</b> is the time spent making the audio, divided by how long that audio lasts. At 100% it takes as long to make as it does to play.</p>
@@ -87,16 +87,16 @@
       <details style="margin-top:26px"><summary>What ran, and when</summary>
         <p><b>Voices and CPU charts:</b> song BENCH1. Official 1.3.0 and Bribeluge v1.61 on 11 December 2026, three passes each. v1.80 on 26 December, two passes that agree within 0.3 points.</p>
         <p><b>Bribe synths:</b> song BENCH32 on v1.80, one pass. One oscillator, no effects, the same envelope, 24 dB filter. Voices held is with 80 notes asked for.</p>
-        <p><b>Drum machines:</b> songs BENCH19 and BENCH34 on v1.80, two passes each, on the busier of two everyday patterns.</p>
+        <p><b>Drum machines:</b> songs BENCH19 and BENCH34 on v1.80, two passes each, on the lighter of the two patterns in each song.</p>
         <p><b>Nightly:</b> community main at <code>794d09c</code>, two passes.</p></details>
       <details><summary>What I added to the official firmware</summary>
-        <p>My CPU meter, and nothing else. Bribeluge has the same meter built in. It costs a little on every build, so compare the numbers with each other.</p></details>
+        <p>Only my CPU meter. Bribeluge has the same meter built in. It costs a little on every build, so compare the numbers with each other.</p></details>
       <details><summary>What this doesn't tell you</summary>
         <p>It's one Deluge, and the builds ran on different days. I tested 1.3.0, not 1.3.1. The sample kits use mono samples at their own pitch with no effects on the rows, so stereo, stretched or effect-heavy kits will come out differently.</p></details>
     </div>
   </section>
   <section class="bx-section" id="credit">
-    <div class="bx-sec-head"><h2>Who to thank</h2><p>Part of this is the community firmware's own work.</p></div>
+    <div class="bx-sec-head"><h2>Credit</h2><p>Speedups that come from the community firmware.</p></div>
     <div class="pf-body">
       <p class="bx-prose" style="margin-top:0">These speedups come from the community firmware's nightly and are all by <a href="https://github.com/m-m-adams" target="_blank" rel="noopener">m-m-adams</a>. I've brought them across in full or in part. The voice queue did the most for the voice count.</p>
       <div class="pf-scroll"><table class="pf-t"><thead><tr><th>What</th><th>Pull requests</th></tr></thead><tbody><tr><td>Voice queue and start budget</td><td><a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5340" target="_blank" rel="noopener">#5340</a></td></tr><tr><td>Predicting overload before dropping voices</td><td><a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5277" target="_blank" rel="noopener">#5277</a>, <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5280" target="_blank" rel="noopener">#5280</a>, <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5347" target="_blank" rel="noopener">#5347</a></td></tr><tr><td>Ladder filters and cached filter settings</td><td><a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5160" target="_blank" rel="noopener">#5160</a>, <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5248" target="_blank" rel="noopener">#5248</a></td></tr><tr><td>Oscillator loop and unison spread</td><td><a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5216" target="_blank" rel="noopener">#5216</a>, <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5375" target="_blank" rel="noopener">#5375</a></td></tr><tr><td>Skipping effects and reverb while silent</td><td><a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5247" target="_blank" rel="noopener">#5247</a>, <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5385" target="_blank" rel="noopener">#5385</a></td></tr><tr><td>Delay, Freeverb and effect loops</td><td><a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5148" target="_blank" rel="noopener">#5148</a>, <a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5269" target="_blank" rel="noopener">#5269</a></td></tr><tr><td>Rarely used code moved out of fast memory</td><td><a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5387" target="_blank" rel="noopener">#5387</a></td></tr><tr><td>Render headroom page</td><td><a href="https://github.com/SynthstromAudible/DelugeFirmware/pull/5384" target="_blank" rel="noopener">#5384</a></td></tr></tbody></table></div>
