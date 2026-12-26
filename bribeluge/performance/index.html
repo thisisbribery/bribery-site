@@ -72,8 +72,8 @@
     <div class="bx-sec-head"><h2>Heavier sounds</h2><p>These use more CPU than a stock synth.</p></div>
     <div class="pf-body"><ul class="bx-list">
       <li><b>DX7.</b> It has always been a heavy engine on the Deluge. On v1.80 it costs slightly less than on 1.3.0, but a fast arp that holds 51 stock voices holds 27 here.</li>
-      <li><b>BRINGS.</b> The bell-like, atonal models use the most CPU of any Bribe synth, so they hold the fewest notes.</li>
-      <li><b>BRIBERSAW with all nine saws.</b> It's a stack of oscillators, so it costs more than one plain saw.</li>
+      <li><b>BRINGS.</b> The bell-like, atonal models use the most CPU of any Bribe synth. It held 10 to 15 voices in my test, where the stock synth held 40 to 63.</li>
+      <li><b>BRIBERSAW with all nine saws.</b> With the filter open it uses about 7% more CPU than a stock synth playing one saw, and holds 46 voices against 59. A stock synth with 8 unison uses more than either, and holds 39.</li>
       <li><b>Busy songs.</b> Long releases, effects and big chords all add to the CPU, on any firmware. When there isn't enough, the Deluge drops voices.</li></ul>
       <p class="bx-prose">I still think Bribeluge is best when you start a new song from the synth picker or drum picker, and build it around a handful of sounds.</p>
     </div>
@@ -87,6 +87,7 @@
       <details style="margin-top:26px"><summary>What ran, and when</summary>
         <p><b>Voices and CPU charts:</b> song BENCH1. Official 1.3.0 and Bribeluge v1.61 on 11 December 2026, three passes each. v1.80 on 26 December, two passes that agree within 0.3 points.</p>
         <p><b>Bribe synths:</b> song BENCH32 on v1.80, one pass. One oscillator, no effects, the same envelope, 24 dB filter. Voices held is with 80 notes asked for.</p>
+        <p><b>BRINGS and BRIBERSAW:</b> song BENCH28 on v1.80, one pass, with the same settings. It's a bigger song that uses more CPU before a note plays (16.5% against 11.5%), so its voice counts are lower than the table's.</p>
         <p><b>Drum machines:</b> songs BENCH19 and BENCH34 on v1.80, two passes each, on the lighter of the two patterns in each song.</p>
         <p><b>Nightly:</b> community main at <code>794d09c</code>, two passes.</p></details>
       <details><summary>What I added to the official firmware</summary>
