@@ -174,13 +174,16 @@
      One form asks name, email, optional artist and music link, and which firmware mods they want
      (any number). Entry points:
        [data-bx-download="kali"]   download buttons: after the form, that product's file downloads
+       [data-bx-channel="beta"]    on a Bribeluge download button: the beta warning first, then the beta's file
+       [data-bx-beta-slot]         only shown while there's a beta (beta.json has a version); inside it,
+                                   [data-bx-beta-version] and [data-bx-beta-notes] are filled in
        [data-bx-file="presets only"] on a download button: that file from latest.json's list instead of the first
        [data-bx-gate="sealeggs"]   a flasher's final button: form once per device, then the click goes ahead
        audio[data-bx-gate]         update audio: form once per device, then it plays
        [data-bx-signup="companion"] just the form, with that mod ticked (no value: nothing ticked)
      Each product's latest.json says which file is current (scripts/bribeluge_bin.py, scripts/kali_zip.py). */
   var PRODUCTS = {
-    bribeluge: { name: "Bribeluge", dev: "Synthstrom Deluge", json: "/bribeluge/download/latest.json", page: "/bribeluge/", install: "/bribeluge/#install",
+    bribeluge: { name: "Bribeluge", dev: "Synthstrom Deluge", json: "/bribeluge/download/latest.json", beta: "/bribeluge/download/beta.json", page: "/bribeluge/", install: "/bribeluge/#install",
       ver: function (i) { return "v" + i.version; } },
     companion: { name: "Bribeluge Glass", dev: "Phone or tablet + Deluge", page: "/bribeluge/glass/", open: "Open the app" },
     sealeggs: { name: "Seal Eggs", dev: "Sealegs", page: "/sealeggs/", open: "Open the flasher" },
@@ -202,6 +205,13 @@
     if (!latests[key]) latests[key] = fetch(PRODUCTS[key].json, { cache: "no-cache" }).then(function (r) { return r.json(); });
     return latests[key];
   }
+  // the beta slot: rejects when there's no beta out
+  function getBeta() {
+    if (!latests.beta) latests.beta = fetch(PRODUCTS.bribeluge.beta, { cache: "no-cache" }).then(function (r) { return r.json(); })
+      .then(function (i) { if (!i.version) throw new Error("no beta"); return i; });
+    return latests.beta;
+  }
+  function getSlot(key, beta) { return beta && product(key) === "bribeluge" ? getBeta() : getLatest(key); }
   function filesOf(info) { return info.files || [{ label: "", file: info.file, name: info.name }]; }
   function startDownload(f) {
     var a = document.createElement("a");
@@ -220,6 +230,12 @@
       '<button type="button" class="bx-close" aria-label="Close">&times;</button>' +
       '<h3 id="bxGateTitle">Get the firmware</h3>' +
       // Bribeluge downloads ask first, so people who already signed up skip the form (no duplicate contacts)
+      // the beta button: this first, then the same steps as any download
+      '<div class="bx-gate-beta"><p class="bx-gate-q">Note that this is a beta firmware, and you may experience some bugs.</p>' +
+      '<p>Report them at <a href="https://github.com/thisisbribery/deluge-bribes-v1/issues" target="_blank" rel="noopener">the repo</a>, ' +
+      'or email <a href="mailto:thisisbribery@gmail.com?subject=Bribeluge%20beta%20bug">thisisbribery@gmail.com</a>.</p>' +
+      '<div class="bx-ctas"><button type="button" class="bx-btn bx-solid" data-bx-pick="beta">Get the beta</button>' +
+      '<button type="button" class="bx-btn" data-bx-pick="official">Latest official instead</button></div></div>' +
       '<div class="bx-gate-ask"><p class="bx-gate-q">Have you already downloaded a version of Bribeluge?</p>' +
       '<div class="bx-ctas"><button type="button" class="bx-btn bx-solid" data-bx-ans="yes">Yes</button>' +
       '<button type="button" class="bx-btn" data-bx-ans="no">No, first time</button></div></div>' +
@@ -254,7 +270,7 @@
       status.innerHTML = (head || (sent ? "Thanks, you're on the list!" : "You're in.")) + (ctx.message ? " " + ctx.message : "") + '<ul class="bx-got">' + rows + '</ul>';
       mods.forEach(function (k) {
         var P = PRODUCTS[k]; if (!P.json) return;
-        getLatest(k).then(function (info) {
+        getSlot(k, ctx.beta).then(function (info) {
           var links = filesOf(info).map(function (f) {
             return '<a href="' + esc2(f.file) + '" download="' + esc2(f.name || "") + '">Download ' + esc2(f.label ? f.label + " " : "") + P.ver(info) + '</a>';
           }).join(" &middot; ");
@@ -266,13 +282,18 @@
       if (ctx.onDone) { try { ctx.onDone(); } catch (e) {} }
     }
     var ask = gate.querySelector(".bx-gate-ask"), fields = gate.querySelector(".bx-gate-fields");
+    gate.querySelector(".bx-gate-beta").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-bx-pick]"); if (!b) return;
+      gateCtx.beta = b.getAttribute("data-bx-pick") === "beta";
+      showSteps(false);
+    });
     ask.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-bx-ans]"); if (!b) return;
       ask.style.display = "none";
       if (b.getAttribute("data-bx-ans") === "yes") {
         // straight to the current download: no form, nothing sent
         fields.style.display = "none";
-        done(false, [gateCtx.product], "Welcome back. Here's the latest build.");
+        done(false, [gateCtx.product], gateCtx.beta ? "Welcome back. Here's the beta." : "Welcome back. Here's the latest build.");
       } else {
         form.querySelector("input[name=name]").focus();
       }
@@ -300,6 +321,7 @@
       var data = new FormData(form);
       data.delete("mods");
       data.append("firmware_mods", names.join(", "));
+      if (gateCtx.beta) data.append("firmware_channel", "beta");
       data.append("page", location.pathname);
       data.append("access_key", CONFIG.web3formsKey);
       data.append("subject", "Firmware sign-up: " + names.join(" + ") + " (" + (form.artist_name.value.trim() || form.name.value.trim()) + ")");
@@ -312,7 +334,17 @@
     });
     return gate;
   }
-  // ctx: { product, onDone, message, lede }
+  // which step of the form is up: the beta warning on its own, or the question and the form
+  function showSteps(warn) {
+    var asking = !warn && gateCtx.product === "bribeluge";
+    gate.querySelector("#bxGateTitle").textContent = gateCtx.beta ? "Get the beta" : "Get the firmware";
+    gate.querySelector(".bx-gate-beta").style.display = warn ? "" : "none";
+    gate.querySelector(".bx-gate-ask").style.display = asking ? "" : "none";
+    gate.querySelector(".bx-gate-fields").style.display = warn ? "none" : "";
+    var first = gate.querySelector(warn ? "[data-bx-pick=beta]" : asking ? "[data-bx-ans=yes]" : "input[name=name]");
+    setTimeout(function () { first.focus(); }, 30);
+  }
+  // ctx: { product, beta, onDone, message, lede }
   function openGate(ctx) {
     buildGate(); gateCtx = ctx || {};
     var form = gate.querySelector("form"), saved = null;
@@ -324,24 +356,21 @@
     });
     gate.querySelector(".bx-gate-lede").textContent = gateCtx.lede || "Free. Tell me who you are and which mods you're after.";
     var st = gate.querySelector(".bx-status"); st.className = "bx-status"; st.textContent = "";
-    var asking = gateCtx.product === "bribeluge";
-    gate.querySelector(".bx-gate-ask").style.display = asking ? "" : "none";
-    gate.querySelector(".bx-gate-fields").style.display = "";
     gate.classList.add("bx-open");
-    setTimeout(function () { (asking ? gate.querySelector("[data-bx-ans=yes]") : form.querySelector("input[name=name]")).focus(); }, 30);
+    showSteps(!!gateCtx.beta);
   }
   // download buttons: the form, then that product's file (or the file the button points at)
   function openDownload(key, el) {
     key = product(key);
     var href = el && el.getAttribute("href");
     var direct = href && /\.(bin|zip|wav)$/i.test(href) ? { file: href, name: el.getAttribute("download") || href.split("/").pop() } : null;
-    openGate({ product: key, lede: "Free. Tell me who you are and which mods you're after. Your download starts straight after.",
+    openGate({ product: key, beta: key === "bribeluge" && !!el && el.getAttribute("data-bx-channel") === "beta", lede: "Free. Tell me who you are and which mods you're after. Your download starts straight after.",
       onDone: function () {
         if (direct) return startDownload(direct);
-        delete latests[key]; // a tab left open across a release must not hand out the old file
+        delete latests[gateCtx.beta ? "beta" : key]; // a tab left open across a release must not hand out the old file
         // data-bx-file="presets only" picks that file from latest.json's list; otherwise the first (firmware + presets)
         var want = el && el.getAttribute("data-bx-file");
-        getLatest(key).then(function (info) {
+        getSlot(key, gateCtx.beta).then(function (info) {
           var fs = filesOf(info), pick = fs.filter(function (f) { return want && f.label === want; })[0];
           startDownload(pick || fs[0]);
         }).catch(function () {});
@@ -392,6 +421,14 @@
       var key = product(v.getAttribute("data-bx-bin-version"));
       getLatest(key).then(function (info) { v.textContent = PRODUCTS[key].ver(info); }).catch(function () {});
     });
+    var slots = document.querySelectorAll("[data-bx-beta-slot]");
+    if (slots.length) getBeta().then(function (info) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-bx-beta-version]"), function (v) { v.textContent = "v" + info.version; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-bx-beta-notes]"), function (u) {
+        u.innerHTML = (info.notes || []).map(function (n) { return "<li>" + esc2(n) + "</li>"; }).join("");
+      });
+      Array.prototype.forEach.call(slots, function (s) { s.hidden = false; });
+    }).catch(function () {});
     Array.prototype.forEach.call(document.querySelectorAll("[data-bx-support-block]"), function (b) {
       if (!CONFIG.supportUrl) b.style.display = "none";
     });

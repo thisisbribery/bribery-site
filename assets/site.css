@@ -124,6 +124,16 @@ html[data-mode="new"] .bx-classic-only,html:not([data-mode]) .bx-classic-only{di
 .bx-gate-ask{margin:14px 0 4px;padding:16px;border:1.5px solid var(--bx-pink);background:#0b0809}
 .bx-dialog .bx-gate-ask .bx-gate-q{margin:0;color:var(--bx-ink);font-weight:700;font-size:17px}
 .bx-dialog .bx-gate-ask .bx-ctas{margin-top:14px}
+/* the beta slot (hidden until beta.json has a version) and its warning */
+[data-bx-beta-slot][hidden]{display:none!important}
+.bx-gate-beta{margin:14px 0 4px;padding:16px;border:1.5px solid var(--bx-orange);background:#0b0809}
+.bx-dialog .bx-gate-beta .bx-gate-q{margin:0 0 8px;color:var(--bx-ink);font-weight:700;font-size:17px}
+.bx-dialog .bx-gate-beta p{margin:0;color:var(--bx-ink)}
+.bx-gate-beta a{color:var(--bx-orange)}
+.bx-dialog .bx-gate-beta .bx-ctas{margin-top:14px}
+.bx-beta-new{margin-top:20px;max-width:70ch}
+.bx-beta-new p{margin:0}
+.bx-beta-new ul{margin:6px 0 0;padding-left:1.2em}
 .bx-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
 @media (max-width:860px){

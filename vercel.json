@@ -52,15 +52,15 @@
       "destination": "/bribeluge/glass/launch/:path*"
     },
     {
-      "source": "/bribeluge/download/:file(deluge-bribes-v[0-9.]+\\.bin)",
+      "source": "/bribeluge/download/:file(deluge-bribes-v[0-9.]+[a-z0-9-]*\\.bin)",
       "destination": "/bribeluge/download/replaced/"
     },
     {
-      "source": "/bribeluge/download/:file(Bribeluge-v[0-9.]+\\.zip)",
+      "source": "/bribeluge/download/:file(Bribeluge-v[0-9.]+[a-z0-9-]*\\.zip)",
       "destination": "/bribeluge/download/replaced/"
     },
     {
-      "source": "/bribeluge/download/:file(Bribeluge-presets-v[0-9.]+\\.zip)",
+      "source": "/bribeluge/download/:file(Bribeluge-presets-v[0-9.]+[a-z0-9-]*\\.zip)",
       "destination": "/bribeluge/download/replaced/"
     }
   ]

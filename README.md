@@ -57,7 +57,7 @@ The old GitHub Pages tools (SealEggs_v1, stolperbeats-ultra-v1, stolperbeats_v1,
 
 ## Bribeluge download
 
-The firmware downloads from the site through a gate on `/bribeluge/` (pink Download band, hero and install buttons, and the manual's Download button): name, email, optional artist name and a music link go to Web3Forms, then the bin downloads. The file lives in `bribeluge/download/` with `latest.json`, written by `scripts/bribeluge_bin.py`, which refuses a bin whose sha256 isn't in the firmware README. On every release run it (or `scripts/sync-tools.sh`) and push. If Web3Forms fails, the download still goes ahead.
+The firmware downloads from the site through a gate on `/bribeluge/` (pink Download band, hero and install buttons, and the manual's Download button): name, email, optional artist name and a music link go to Web3Forms, then the bin downloads. The file lives in `bribeluge/download/` with `latest.json`, written by `scripts/bribeluge_bin.py`, which refuses a bin whose sha256 isn't in the firmware README. On every release run it (or `scripts/sync-tools.sh`) and push. New firmware goes out as a beta first: `scripts/bribeluge_bin.py --beta` fills the Beta slot (`beta.json`, buttons marked `data-bx-channel="beta"`, a warning before the form) and leaves the official files alone. The plain run makes a version official and empties the slot. With no beta out the Beta buttons are hidden. If Web3Forms fails, the download still goes ahead.
 
 ## KALI SMASH download
 
