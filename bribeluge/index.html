@@ -417,10 +417,14 @@
         <a class="bx-btn bx-ink" data-bx-support href="#" target="_blank" rel="noopener">Support</a>
       </div>
     </div>
-    <div class="bx-beta-new" data-bx-beta-slot hidden>
-      <p><b>New in the beta <span data-bx-beta-version></span>.</b> It goes official once the bugs are out.</p>
-      <ul data-bx-beta-notes></ul>
-    </div>
+    <details class="bx-news" id="beta" data-bx-beta-slot hidden>
+      <summary class="bx-btn bx-ink bx-dl-big">What's in the beta <span class="bx-news-sign" aria-hidden="true"></span></summary>
+      <div class="bx-news-body">
+        <p class="bx-news-lead">What <span data-bx-beta-version></span> adds to the latest official, and the beta each part arrived in. It goes official once the bugs are out.</p>
+        <ul class="bx-news-list" data-bx-beta-notes></ul>
+        <p class="bx-news-more"><a data-bx-beta-release href="https://github.com/thisisbribery/deluge-bribes-v1/releases" target="_blank" rel="noopener">The beta on GitHub &#8599;</a></p>
+      </div>
+    </details>
     <details class="bx-news">
       <summary class="bx-btn bx-ink bx-dl-big">What's new <span class="bx-news-sign" aria-hidden="true"></span></summary>
       <div class="bx-news-body">

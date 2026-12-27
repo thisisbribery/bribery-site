@@ -176,7 +176,7 @@
        [data-bx-download="kali"]   download buttons: after the form, that product's file downloads
        [data-bx-channel="beta"]    on a Bribeluge download button: the beta warning first, then the beta's file
        [data-bx-beta-slot]         only shown while there's a beta (beta.json has a version); inside it,
-                                   [data-bx-beta-version] and [data-bx-beta-notes] are filled in
+                                   [data-bx-beta-version], [data-bx-beta-notes] and [data-bx-beta-release] are filled in
        [data-bx-file="presets only"] on a download button: that file from latest.json's list instead of the first
        [data-bx-gate="sealeggs"]   a flasher's final button: form once per device, then the click goes ahead
        audio[data-bx-gate]         update audio: form once per device, then it plays
@@ -234,6 +234,7 @@
       '<div class="bx-gate-beta"><p class="bx-gate-q">Note that this is a beta firmware, and you may experience some bugs.</p>' +
       '<p>Report them at <a href="https://github.com/thisisbribery/deluge-bribes-v1/issues" target="_blank" rel="noopener">the repo</a>, ' +
       'or email <a href="mailto:thisisbribery@gmail.com?subject=Bribeluge%20beta%20bug">thisisbribery@gmail.com</a>.</p>' +
+      '<p class="bx-gate-whats"><a href="#beta">What\'s in the beta</a></p>' +
       '<div class="bx-ctas"><button type="button" class="bx-btn bx-solid" data-bx-pick="beta">Get the beta</button>' +
       '<button type="button" class="bx-btn" data-bx-pick="official">Latest official instead</button></div></div>' +
       '<div class="bx-gate-ask"><p class="bx-gate-q">Have you already downloaded a version of Bribeluge?</p>' +
@@ -283,6 +284,8 @@
     }
     var ask = gate.querySelector(".bx-gate-ask"), fields = gate.querySelector(".bx-gate-fields");
     gate.querySelector(".bx-gate-beta").addEventListener("click", function (e) {
+      var list = document.getElementById("beta");
+      if (list && e.target.closest && e.target.closest(".bx-gate-whats a")) { e.preventDefault(); close(); list.open = true; list.scrollIntoView({ block: "start" }); return; }
       var b = e.target.closest && e.target.closest("[data-bx-pick]"); if (!b) return;
       gateCtx.beta = b.getAttribute("data-bx-pick") === "beta";
       showSteps(false);
@@ -425,7 +428,12 @@
     if (slots.length) getBeta().then(function (info) {
       Array.prototype.forEach.call(document.querySelectorAll("[data-bx-beta-version]"), function (v) { v.textContent = "v" + info.version; });
       Array.prototype.forEach.call(document.querySelectorAll("[data-bx-beta-notes]"), function (u) {
-        u.innerHTML = (info.notes || []).map(function (n) { return "<li>" + esc2(n) + "</li>"; }).join("");
+        u.innerHTML = (info.notes || []).map(function (n) {
+          return '<li><b class="bx-news-name">' + esc2(n.name) + '</b><span class="bx-news-v">' + esc2(n["in"]) + '</span><p>' + esc2(n.text) + '</p></li>';
+        }).join("");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-bx-beta-release]"), function (a) {
+        a.href = "https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v" + info.version;
       });
       Array.prototype.forEach.call(slots, function (s) { s.hidden = false; });
     }).catch(function () {});

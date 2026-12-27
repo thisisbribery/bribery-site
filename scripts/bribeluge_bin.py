@@ -8,7 +8,9 @@ Two slots. New firmware always goes out as a beta first (deluge-bribes-v1.81-bet
 latest.json aren't touched. Going official is the plain run, on the public repo's main, with the same bin
 renamed deluge-bribes-v1.81.bin: it refuses a bin whose bytes aren't the live beta's (--not-the-beta overrides
 that), then empties the Beta slot. An official release older than the live beta leaves the beta up.
-A beta needs BETA.md in its repo: each "- " line is shown on the site as what's new in it.
+A beta needs BETA.md in its repo, the site's "What's in the beta". One line per change, newest first, with the
+beta it arrived in, and at least one for the beta going out:
+  - **MIXER page** (beta1): every track's level on one Glass screen.
 
 Default repo: ~/research/bribeluge/public (public repo clone). Takes the single .bin in its firmware/
 folder and the preset folders in presets/, and writes into bribeluge/download/:
@@ -66,9 +68,16 @@ if BETA:
     if live_official["version"] and base <= vbase(live_official["version"]):
         sys.exit(f"beta v{version} isn't newer than the official v{live_official['version']}")
     bmd = REPO / "BETA.md"
-    notes = [l[2:].strip() for l in bmd.read_text(encoding="utf-8").splitlines() if l.startswith("- ")] if bmd.exists() else []
-    if not notes:
-        sys.exit(f"{bmd} needs at least one '- ' line saying what's new in the beta")
+    this = named.group(2)[1:]
+    for l in bmd.read_text(encoding="utf-8").splitlines() if bmd.exists() else []:
+        if not l.startswith("- "):
+            continue
+        m = re.fullmatch(r"- \*\*(.+?)\*\* \((beta\d+)\): (.+)", l.strip())
+        if not m:
+            sys.exit(f"BETA.md line isn't '- **Name** (beta1): what it does': {l}")
+        notes.append({"name": m[1], "in": m[2], "text": m[3]})
+    if this not in {n["in"] for n in notes}:
+        sys.exit(f"{bmd} needs at least one line for {this}: '- **Name** ({this}): what it does'")
 elif live_beta["version"] and vbase(live_beta["version"]) == base and live_beta["sha256"] != sha and "--not-the-beta" not in FLAGS:
     sys.exit(f"{src.name} isn't the same bin as the live beta v{live_beta['version']}, which is what people tested. "
              "Put the new build out as another beta, or pass --not-the-beta if Mitch said to skip that.")

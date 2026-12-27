@@ -131,9 +131,7 @@ html[data-mode="new"] .bx-classic-only,html:not([data-mode]) .bx-classic-only{di
 .bx-dialog .bx-gate-beta p{margin:0;color:var(--bx-ink)}
 .bx-gate-beta a{color:var(--bx-orange)}
 .bx-dialog .bx-gate-beta .bx-ctas{margin-top:14px}
-.bx-beta-new{margin-top:20px;max-width:70ch}
-.bx-beta-new p{margin:0}
-.bx-beta-new ul{margin:6px 0 0;padding-left:1.2em}
+.bx-dialog .bx-gate-beta .bx-gate-whats{margin-top:8px}
 .bx-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
 @media (max-width:860px){

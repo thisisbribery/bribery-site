@@ -150,6 +150,7 @@ code.bx-code{font:600 .9em var(--bx-mono);color:var(--bx-teal);word-break:break-
 
 /* download band: What's new, a short changelog under the Download button */
 .bx-news{margin-top:clamp(16px,2vw,22px);display:flex;flex-direction:column;align-items:flex-end}
+.bx-news::details-content{align-self:stretch}
 .bx-news>summary{list-style:none;user-select:none}
 .bx-news>summary::-webkit-details-marker{display:none}
 .bx-news>summary:focus-visible{outline:2px solid var(--bx-black);outline-offset:4px}
@@ -168,6 +169,7 @@ code.bx-code{font:600 .9em var(--bx-mono);color:var(--bx-teal);word-break:break-
 .bx-news-list li::before{content:"";grid-area:dot;justify-self:center;width:12px;height:12px;border-radius:50%;background:var(--bx-pink);border:2px solid var(--bx-black);align-self:center}
 .bx-news-list li:first-child::before{background:var(--bx-black)}
 .bx-news-list a{grid-area:name;color:var(--bx-black);font-weight:800;font-size:17px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.bx-news-list .bx-news-name{grid-area:name;font-weight:800;font-size:17px}
 .bx-news-list a:hover{text-decoration-thickness:4px}
 .bx-news-v{grid-area:v;font:700 12px var(--bx-mono);letter-spacing:.06em;text-align:right;line-height:1.35}
 .bx-news-list p{grid-area:text;margin:4px 0 0;font-size:14.5px;line-height:1.4}
