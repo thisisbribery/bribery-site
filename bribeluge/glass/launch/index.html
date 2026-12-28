@@ -1179,6 +1179,29 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #tbp .acid{position:absolute;left:calc(var(--kw) + 34px);right:4px;top:4px;height:calc(100% + 6px);width:auto;pointer-events:none;mix-blend-mode:multiply;opacity:.95}
 @media (max-width:1180px){#tbp{--kw:70px;--ks:62px;--bh:80px} #tbp .bctl.big{--kw:108px;--ks:98px;--bh:114px}}
 
+/* ---- 303 V2 ---- */
+#tbp .tbv2,#tbp .melt{display:none}
+#tbp.v2 .tbv2{display:block;flex:none;height:92px;width:auto;margin:-10px -4px -26px -6px;transform:rotate(-7deg);mix-blend-mode:multiply;pointer-events:none;overflow:visible}
+#tbp.v2 .acid:not(.melt){display:none}
+/* The same face size as the 303's, on a longer canvas: the drips run down behind the row below */
+#tbp.v2 .acid.melt{display:block;height:calc((100% + 6px) * 1.667);overflow:visible;z-index:0}
+#tbp.v2 .bsec > .bt,#tbp.v2 .bitems{position:relative;z-index:1}
+/* Upright tablets: no room beside SAW>SQR, so the smiley takes the keys' place up top and drips down from there */
+@media (min-width:641px) and (max-width:1160px){
+  #tbp.v2 .tbkeys{visibility:hidden}
+  #tbp.v2 .bsec.tbwave{position:static}
+  #tbp.v2 .acid.melt{left:auto;right:calc(var(--kw) + 46px);top:8px;height:262px}
+}
+@media (min-width:641px) and (max-width:740px){#tbp.v2 .tbsub,#tbp.v2 .tbled{display:none}}
+/* Phones: the name, a smaller stamp and LEVEL are all the top has room for */
+@media (max-width:640px){
+  #tbp.v2 .tbsub,#tbp.v2 .tbled,#tbp.v2 .tbkeys{display:none}
+  #tbp.v2 .thead2{gap:8px}
+  #tbp.v2 .tbword{font-size:42px}
+  #tbp.v2 .tbv2{height:66px;margin:-6px 0 -18px -4px}
+}
+@media (max-width:380px){#tbp.v2 .tbword{font-size:34px} #tbp.v2 .tbv2{height:54px;margin-left:-6px} #tbp.v2 .acid.melt{left:calc(var(--kw) + 14px)}}
+
 /* ---- DX7: dark brown body, a green LCD, coloured operator strips, faders ---- */
 #dxp{border-color:#1a1614;color:#e9e2d8;background:linear-gradient(#3a322e 0 86px,#2b2522 86px);
   --sec:#231d1a;--secb:#40372f;--tbar:transparent;--ink2:#efe7dc;--lab:#d6cdc1;--val:#7fd4a8;--acc1:#7fd4a8;--acc2:#ff8a1f;
@@ -2030,7 +2053,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 
   <div class="cx-chrome">
     <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v65 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+  <footer>Bribeluge Glass v66 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
   </div>
 </main>
 
@@ -2171,6 +2194,12 @@ var ART = {
     return s;
   },
   // Bass line: a silver box with knobs and a row of key buttons
+  // The 303 with a pink V2 running down it
+  tb303v2: function () {
+    var p = function (d, w) { return '<path d="' + d + '" fill="none" stroke="#ff1fd6" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+    return ART.tb303() + R(88, 12, 60, 38, "#121417", 6, ' stroke="#ff1fd6" stroke-width="3"') + p("M97 21 L105 41 L113 21", 6) +
+      p("M121 26 C121 17 138 17 138 26 C138 32 124 34 122 41 L140 41", 5.5) + p("M96 50 V66 M112 50 V80 M127 50 V60 M140 50 V72", 4);
+  },
   tb303: function () {
     var s = R(8, 22, 144, 58, "#cfd2d6", 5, ' stroke="#a5a9af"');
     for (var i = 0; i < 6; i++) s += knob(22 + i * 20, 36, 5.5, "#1d1f22", "#e9e7e2");
@@ -2288,10 +2317,11 @@ function art(key) {
 }
 // Art for the engine of a state: the Deluge's own synth by its mode and oscillator
 function artKeyFor(family, s) {
+  if (family === "tb303" && s && s.engineSub === 1) return "tb303v2";
   if (family !== "deluge" || !s) return family;
   if (s.synthMode === 1) return "fm";
   if (s.synthMode === 2) return "ring";
-  if (s.synthMode === 3) return "tb303";
+  if (s.synthMode === 3) return s.engineSub === 1 ? "tb303v2" : "tb303";
   return s.osc0 === 6 ? "wave" : "subt";
 }
 // Picker options that are instruments or kit types (English, or the 7-seg text when the English isn't certain)
@@ -2299,7 +2329,7 @@ function artKeyFor(family, s) {
 function optionArt(name) {
   var n = String(name).toLowerCase().trim();
   if (OPTION_ART[n]) return OPTION_ART[n];
-  var starts = [["303", "tb303"], ["ultr", "ultrakik"], ["ukik", "ultrakik"], ["xia", "xia"], ["subt", "subt"], ["wave", "wave"], ["ring", "ring"], ["brin", "rings"], ["brop", "brophet"],
+  var starts = [["303 v", "tb303v2"], ["303v", "tb303v2"], ["303.2", "tb303v2"], ["303", "tb303"], ["ultr", "ultrakik"], ["ukik", "ultrakik"], ["xia", "xia"], ["subt", "subt"], ["wave", "wave"], ["ring", "ring"], ["brin", "rings"], ["brop", "brophet"],
     ["brun", "bruno"], ["broo", "broog"], ["dx", "dx7"], ["init", "init"], ["kit", "mpc"], ["samp", "mpc"], ["lxr", "lxr"], ["cyc", "cyc"],
     ["gin", "gin"]];
   for (var i = 0; i < starts.length; i++) if (n.indexOf(starts[i][0]) === 0) return starts[i][1];
@@ -2926,6 +2956,7 @@ function render() {
   var engineText = info[0];
   if (family === "deluge") engineText = pick(SYNTH_MODES, state.synthMode);
   if (family === "rings") engineText += " " + pick(RINGS_MODELS, state.engineSub);
+  if (family === "tb303" && state.engineSub === 1) engineText = "303 V2";
   $("engine").textContent = engineText;
   $("preset").textContent = state.name || "(unnamed)";
   $("rowname").textContent = state.outType === 1 ? "Row " + (state.row === 0x7F ? "-" : state.row + 1) +
@@ -4385,7 +4416,61 @@ pTb.afterDraw = function () {
   var wave = pTb.root.querySelector(".bsec.tbwave");
   if (wave && !wave.querySelector(".acid")) wave.insertAdjacentHTML("beforeend", TB_ACID);
 };
-pTb.voice = function () {};
+// 303 V2 (the panel's voice byte is 1): V2 sprayed beside the name, and the smiley melting. Firmware up to v1.80 sends 0.
+var TB_V2 = '<svg class="tbv2" viewBox="0 0 128 112" role="img" aria-label="V2"><g filter="url(#tmSpray)" fill="none" stroke="#ff1fd6">' +
+  '<rect x="6" y="6" width="116" height="68" rx="9" stroke-width="5"/>' +
+  '<path d="M22 21 L39 59 L56 21" stroke-width="13" stroke-linejoin="bevel"/>' +
+  '<path d="M69 33 C69 17 104 17 103 34 C102 45 78 48 72 59 L108 59" stroke-width="12" stroke-linejoin="round"/>' +
+  '<path d="M39 62 V97 M89 62 V86 M18 74 V88 M111 74 V101" stroke-width="5" stroke-linecap="round"/></g></svg>';
+var TB_MELT = '<svg class="acid melt" viewBox="-6 -16 172 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs>' +
+  // Blurred and cut back to an edge, so the drips pull out of the face like paint, then the same spray as the 303's
+  '<filter id="tmMelt" filterUnits="userSpaceOnUse" x="0" y="-10" width="160" height="296">' +
+  '<feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="g"/>' +
+  '<feColorMatrix in="g" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -7" result="m"/>' +
+  '<feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="11" result="n"/>' +
+  '<feDisplacementMap in="m" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+  '<feGaussianBlur in="d" stdDeviation="3.2" result="b"/>' +
+  '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3 -1.25" result="spk"/>' +
+  '<feComposite in="b" in2="spk" operator="in" result="over"/>' +
+  '<feMerge><feMergeNode in="over"/><feMergeNode in="d"/></feMerge></filter>' +
+  '<filter id="tmSpray" x="-10%" y="-10%" width="120%" height="120%">' +
+  '<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/>' +
+  '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+  '<feGaussianBlur in="d" stdDeviation="1.4" result="b"/>' +
+  '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3 -1.4" result="spk"/>' +
+  '<feComposite in="b" in2="spk" operator="in" result="over"/>' +
+  '<feMerge><feMergeNode in="over"/><feMergeNode in="d"/></feMerge></filter>' +
+  '<path id="tmHaloArc" d="M41.2 115.6 A63 63 0 1 1 118.8 115.6"/>' +
+  // The face, sliding: eyes and mouth run, one side lower than the other
+  '<mask id="tmFace" maskUnits="userSpaceOnUse" x="0" y="-10" width="160" height="296"><rect y="-10" width="160" height="296" fill="#fff"/>' +
+  '<ellipse cx="61" cy="55" rx="7.5" ry="12.5" fill="#000"/><ellipse cx="99" cy="59" rx="7.5" ry="14" fill="#000"/>' +
+  '<g fill="none" stroke="#000" stroke-linecap="round"><path d="M61 62 V79 M100 68 V88" stroke-width="5.5"/>' +
+  '<path d="M41 79 C50 99 64 104 78 103 S108 108 118 86" stroke-width="9"/>' +
+  '<path d="M58 100 V113 M90 105 V124" stroke-width="5.5"/>' +
+  '<path d="M45 30 L73 42 M115 33 L87 45" stroke-width="7.5"/><path d="M45 30 V39 M115 33 V46" stroke-width="5"/></g></mask></defs>' +
+  '<g filter="url(#tmSpray)" fill="#ff1fd6">' +
+  '<path d="M35.1 123.5 A73 73 0 1 1 124.9 123.5 M45.5 110.1 A56 56 0 1 1 114.5 110.1" fill="none" stroke="#ff1fd6" stroke-width="2.4" stroke-linecap="round"/>' +
+  '<path d="M22 109 V136 M134 113 V158" fill="none" stroke="#ff1fd6" stroke-width="3.6" stroke-linecap="round"/>' +
+  '<text font-family="Arial Black, Impact, Helvetica, sans-serif" font-weight="900" font-size="11.5" letter-spacing=".5">' +
+  '<textPath href="#tmHaloArc" startOffset="50%" text-anchor="middle">MADE BY BRIBERY \u2605 MADE BY BRIBERY</textPath></text></g>' +
+  '<g filter="url(#tmMelt)" fill="#ff1fd6"><g mask="url(#tmFace)"><circle cx="80" cy="66" r="52"/><ellipse cx="82" cy="98" rx="42" ry="31"/></g>' +
+  '<circle cx="24" cy="38" r="2.6"/><circle cx="146" cy="88" r="3"/><circle cx="19" cy="96" r="2.4"/>' +
+  // Each drip: a wide root, a thin run, a heavy bead
+  [[44, 108, 46, 4], [57, 116, 100, 4.6], [70, 122, 30, 3.4], [81, 124, 134, 5.4], [95, 121, 52, 4], [107, 114, 84, 4.6], [119, 104, 24, 3.4]].map(function (d) {
+    var x = d[0], y = d[1], e = d[1] + d[2], w = d[3];
+    return '<path d="M' + (x - w * 2) + ' ' + (y - 8) + ' Q' + (x - w * 0.8) + ' ' + (y + 6) + ' ' + (x - w * 0.62) + ' ' + (y + 20) + ' L' + (x - w * 0.6) + ' ' + e +
+      ' H' + (x + w * 0.6) + ' L' + (x + w * 0.62) + ' ' + (y + 20) + ' Q' + (x + w * 0.8) + ' ' + (y + 6) + ' ' + (x + w * 2) + ' ' + (y - 8) + ' Z"/>' +
+      '<ellipse cx="' + x + '" cy="' + e + '" rx="' + (w * 1.15).toFixed(2) + '" ry="' + (w * 1.6).toFixed(2) + '"/>';
+  }).join("") +
+  '</g></svg>';
+pTb.voice = function (m) {
+  var v2 = m.variant === 1, root = pTb.root;
+  if (v2 && !root.querySelector(".melt")) {
+    root.querySelector(".bsec.tbwave").insertAdjacentHTML("beforeend", TB_MELT);
+    root.querySelector(".tbword").insertAdjacentHTML("afterend", TB_V2);
+  }
+  root.classList.toggle("v2", v2);
+};
 
 /* DX7: brown body, a green screen, six operator strips */
 var DX_ALGOS = []; for (var dxa = 1; dxa <= 32; dxa++) DX_ALGOS.push(String(dxa));
@@ -5234,7 +5319,7 @@ function oscArt(i) {
 function engineTile(name) {
   var n = String(name).toLowerCase().trim();
   var map = [["subtractive", "subtractive", "Synths"], ["sample", null, "Synths"], ["fm", "fm", "Synths"], ["ringmod", "ringmod", "Synths"],
-    ["303", "tb303", "Synths"], ["brophet", "brophet", "Synths"], ["bruno106", "bruno106", "Synths"], ["bribering", "bribering", "Synths"],
+    ["303 v2", "tb303v2", "Synths"], ["303", "tb303", "Synths"], ["brophet", "brophet", "Synths"], ["bruno106", "bruno106", "Synths"], ["bribering", "bribering", "Synths"],
     ["kick / tom", "lxr", "Drum voices"], ["snare", "lxr", "Drum voices"], ["cymbal / hat", "lxr", "Drum voices"],
     ["dxia", "xia", "Drum voices"], ["diia", "xia", "Drum voices"], ["ultrakik", "ultrakik", "Drum voices"],
     ["cyc", "cyc", "Drum machines"], ["vtg", "cyc", "Drum machines"], ["clap", "cyc", "Drum machines"], ["gin", "gin", "Drum machines"],
@@ -5242,7 +5327,7 @@ function engineTile(name) {
   for (var i = 0; i < map.length; i++) if (n === map[i][0] || n.indexOf(map[i][0]) === 0) return { img: map[i][1], group: map[i][2] };
   return { img: null, group: "Other" };
 }
-var ENGINE_FAMILY = { subtractive: "Deluge synth", fm: "FM", ringmod: "Ring mod", tb303: "Bass line", brophet: "Poly synth",
+var ENGINE_FAMILY = { subtractive: "Deluge synth", fm: "FM", ringmod: "Ring mod", tb303: "Bass line", tb303v2: "Bass line, melted", brophet: "Poly synth",
   bruno106: "DCO poly", bribering: "Resonator", lxr: "LXR voice", xia: "XIA", ultrakik: "Kick", cyc: "Cycles", gin: "GIN", tribe: "808 / 909" };
 
 // ---- The visual picker stage: from the Deluge's open setting (src "menu") or a tap here (src "local")

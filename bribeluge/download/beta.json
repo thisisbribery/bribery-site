@@ -1,3 +1,60 @@
 {
-  "version": null
+  "version": "1.81-beta1",
+  "notes": [
+    {
+      "name": "303 V2",
+      "in": "beta1",
+      "text": "a second voice for the 303, with the same knobs, pads and Shikaka Piranha. Accents build up when they come close together, the bass is thinner and the squeal comes forward as you raise Resonance. On a 303 track, open SYNTH MODE and turn one click left to swap to it and back; the line and every knob stay. Try it on an acid line you already have."
+    },
+    {
+      "name": "303 V2 presets",
+      "in": "beta1",
+      "text": "11 to start from, under SHIFT + SYNTH, 303 V2. Copy the 303 V2 folder into SYNTHS on the card."
+    },
+    {
+      "name": "303 V2 on Glass",
+      "in": "beta1",
+      "text": "its panel has a pink V2 stamp and a melting smiley, so you can see which 303 a track is on."
+    },
+    {
+      "name": "Default synth fix",
+      "in": "beta1",
+      "text": "with a default synth type set, SHIFT + SYNTH on a MIDI, CV or empty kit track opened one type too far. It now opens on the one you chose."
+    }
+  ],
+  "file": "/bribeluge/download/deluge-bribes-v1.81-beta1.bin",
+  "name": "deluge-bribes-v1.81-beta1.bin",
+  "bytes": 2633432,
+  "sha256": "e773c92ca4b847a1de5ff0f2d67c04c6c444988e090b4b5c07e719fd181f7d07",
+  "zip": {
+    "file": "/bribeluge/download/Bribeluge-v1.81-beta1.zip",
+    "name": "Bribeluge-v1.81-beta1.zip",
+    "bytes": 4115197,
+    "sha256": "19f91f56763a89f11da8c2606297b5326fbaa96009c21404584fed024e95949e",
+    "presets": 1351
+  },
+  "presets_zip": {
+    "file": "/bribeluge/download/Bribeluge-presets-v1.81-beta1.zip",
+    "name": "Bribeluge-presets-v1.81-beta1.zip",
+    "bytes": 2437909,
+    "sha256": "69b5612d66e8849856f94064db2a8852e121c03249f476da76f2855bf1003c06",
+    "presets": 1351
+  },
+  "files": [
+    {
+      "label": "firmware + presets",
+      "file": "/bribeluge/download/Bribeluge-v1.81-beta1.zip",
+      "name": "Bribeluge-v1.81-beta1.zip"
+    },
+    {
+      "label": ".bin only",
+      "file": "/bribeluge/download/deluge-bribes-v1.81-beta1.bin",
+      "name": "deluge-bribes-v1.81-beta1.bin"
+    },
+    {
+      "label": "presets only",
+      "file": "/bribeluge/download/Bribeluge-presets-v1.81-beta1.zip",
+      "name": "Bribeluge-presets-v1.81-beta1.zip"
+    }
+  ]
 }
