@@ -234,7 +234,7 @@
       '<div class="bx-gate-beta"><p class="bx-gate-q">Note that this is a beta firmware, and you may experience some bugs.</p>' +
       '<p>Report them at <a href="https://github.com/thisisbribery/deluge-bribes-v1/issues" target="_blank" rel="noopener">the repo</a>, ' +
       'or email <a href="mailto:thisisbribery@gmail.com?subject=Bribeluge%20beta%20bug">thisisbribery@gmail.com</a>.</p>' +
-      '<p class="bx-gate-whats"><a href="#beta">What\'s in the beta</a> &middot; <a href="/bribeluge/fm1/">The FM-1 beta that goes with it</a></p>' +
+      '<p class="bx-gate-whats"><a href="#beta">What\'s in the beta</a></p><p class="bx-gate-whats">This one is for the Deluge. Got an <span style="white-space:nowrap">M-VAVE FM-1</span> too? <a href="/bribeluge/fm1/">Its firmware is separate</a>.</p>' +
       '<div class="bx-ctas"><button type="button" class="bx-btn bx-solid" data-bx-pick="beta">Get the beta</button>' +
       '<button type="button" class="bx-btn" data-bx-pick="official">Latest official instead</button></div></div>' +
       '<div class="bx-gate-ask"><p class="bx-gate-q">Have you already downloaded a version of Bribeluge?</p>' +

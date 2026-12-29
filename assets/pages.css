@@ -195,3 +195,16 @@ html:has(body[data-bx-page="bribeluge"]){scroll-behavior:smooth}
   html:has(body[data-bx-page="bribeluge"]){scroll-behavior:auto}
   .bx-outnow-track{animation:none}
 }
+/* a download for another box, inside the pink band: black and teal so it can't be taken for a Deluge one */
+.bx-other{--teal:#19ffe0;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(36px,5vw,64px);padding:clamp(20px,3vw,40px);
+  background:var(--bx-black);color:var(--bx-ink);border-left:10px solid var(--teal);scroll-margin-top:24px}
+.bx-other[hidden]{display:none!important}
+.bx-other img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.bx-other-tag{display:inline-block;margin:0 0 14px;padding:7px 11px;background:var(--teal);color:var(--bx-black);font:700 13px/1.2 var(--bx-mono);letter-spacing:.08em;text-transform:uppercase}
+.bx-other h3{margin:0 0 14px;font-weight:900;font-size:clamp(30px,4.4vw,60px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+.bx-other p:not([class]){margin:0 0 10px;max-width:58ch;font-size:clamp(16px,1.4vw,19px)}
+.bx-other .bx-ctas{margin-top:20px}
+.bx-other .bx-btn{border-color:var(--teal);color:var(--teal)}
+.bx-other .bx-btn:hover{background:var(--teal);color:var(--bx-black)}
+.bx-other-ver{margin:16px 0 0;font:600 13px/1.5 var(--bx-mono);color:#cfc8cd}
+@media (max-width:760px){.bx-other{grid-template-columns:1fr}.bx-other img{max-width:180px}}
