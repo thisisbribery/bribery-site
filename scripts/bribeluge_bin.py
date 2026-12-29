@@ -11,7 +11,7 @@ that), then empties the Beta slot. An official release older than the live beta 
 A beta needs BETA.md in its repo, the site's "What's in the beta". One line per change, newest first, with the
 beta it arrived in, and at least one for the beta going out:
   - **MIXER page** (1.81.1): every track's level on one Glass screen.
-Beta names (Mitch, 2026-12-30): "beta 1.81.2" is the second beta of 1.81, and the FM-1 firmware that goes with it has the same number.
+Beta names, from 2026-12-30: "beta 1.81.2" is the second beta of 1.81, and the FM-1 firmware that goes with it has the same number.
 
 Default repo: ~/research/bribeluge/public (public repo clone). Takes the single .bin in its firmware/
 folder and the preset folders in presets/, and writes into bribeluge/download/:
@@ -89,7 +89,7 @@ if BETA:
         sys.exit(f"{bmd} needs at least one line for {this}: '- **Name** ({this}): what it does'")
 elif live_beta["version"] and vbase(live_beta["version"]) == base and live_beta["sha256"] != sha and "--not-the-beta" not in FLAGS:
     sys.exit(f"{src.name} isn't the same bin as the live {live_beta['version']}, which is what people tested. "
-             "Put the new build out as another beta, or pass --not-the-beta if Mitch said to skip that.")
+             "Put the new build out as another beta, or pass --not-the-beta if that was asked for.")
 
 # ---- presets: every folder under presets/KITS and presets/SYNTHS, as they sit on the SD card ----
 PRESETS = REPO / "presets"
