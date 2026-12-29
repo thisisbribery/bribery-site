@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BribeFM1 · FM-1 satellite for Bribeluge · BRIBERY</title>
+<meta name="description" content="Firmware that lets an M-VAVE FM-1 play some of the Deluge's tracks for it, over one USB cable. Install it, or put the factory firmware back, from your browser.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<style>
+.lb{--pink:#ff1fd6;--pink-glow:rgba(255,31,214,.45);--teal:#19ffe0;--ink:#f4f1ec;--body:#d8d1d5;--muted:#9a9097;--line:#2a2228;--line2:#4a3a45;--soft:#0d0a0c;--ok:var(--teal);--bad:#ff4d5e;--red:#e3121d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.lb-prose{max-width:68ch;font-size:clamp(17px,1.45vw,20px);line-height:1.6;color:#d8d1d5}
+.lb-prose p{margin:0 0 1em}
+.lb-step{padding:clamp(28px,4vw,52px) 0;border-bottom:1px solid var(--line)}
+.lb-step:last-of-type{border-bottom:0}
+.lb-step h3{margin:0 0 8px;font-weight:900;font-size:clamp(24px,3vw,44px);line-height:1;letter-spacing:-.025em;text-transform:uppercase}
+.lb-step h3 i{font-style:normal;color:var(--pink);margin-right:.35em}
+.bx-steps .bx-code,.lb-step .bx-code,.bx-note .bx-code{white-space:nowrap}
+.lb-step>.build{margin-top:22px}
+.lb-step>p{margin:0 0 20px;max-width:68ch;color:var(--body);font-size:clamp(16px,1.3vw,18px)}
+.lb a:not(.bx-btn){color:var(--pink)}
+/* drop zone */
+.drop{display:grid;gap:12px;justify-items:start;position:relative;text-align:left;border:2px dashed var(--line2);border-radius:0;
+  padding:clamp(30px,5vw,68px) clamp(84px,10vw,170px) clamp(30px,5vw,68px) clamp(18px,3vw,44px);cursor:pointer;
+  transition:border-color .15s,background .15s}
+.drop strong{display:block;font:900 clamp(26px,3.8vw,58px)/.92 var(--sans);letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);transition:color .15s}
+.drop span{font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.drop::after{content:"\2193";position:absolute;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);
+  font:900 clamp(48px,7vw,108px)/1 var(--sans);color:var(--pink);transition:transform .15s}
+.drop:hover,.drop.over{border-color:var(--pink);border-style:solid;background:rgba(255,31,214,.06)}
+.drop:hover strong,.drop.over strong{color:var(--pink)}
+.drop:hover::after,.drop.over::after{transform:translateY(-38%)}
+.drop:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* status lines */
+.status{display:none;margin-top:20px;padding:14px 18px;border:0;border-left:4px solid var(--line2);border-radius:0;font-size:15.5px;color:var(--body)}
+.status.show{display:block}
+.status.ok{border-left-color:var(--ok);background:rgba(25,255,224,.06)}
+.status.bad{border-left-color:var(--bad);background:rgba(255,77,94,.08)}
+.status.ok>b:first-child{color:var(--ok)}
+.status.bad>b:first-child{color:var(--bad)}
+.kv{font:12.5px/1.6 var(--mono);word-break:break-all;color:var(--muted);margin-top:8px}
+
+/* ---------- build ---------- */
+.build{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.build .hint{margin:0;font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lb button{display:inline-flex;align-items:center;gap:10px;font:700 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:16px 22px;border:2px solid var(--pink);border-radius:0;background:var(--pink);color:#000;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.lb button:hover:not(:disabled){background:#000;color:var(--pink)}
+.lb button.secondary{background:transparent;color:var(--pink)}
+.lb button.secondary:hover:not(:disabled){background:var(--pink);color:#000}
+.lb button:disabled{opacity:.32;cursor:not-allowed}
+.lb button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#installBtn{font-size:clamp(15px,1.4vw,18px);padding:clamp(18px,2vw,24px) clamp(22px,2.6vw,34px);box-shadow:0 0 34px var(--pink-glow)}
+#installBtn:disabled{box-shadow:none}
+#installBtn::after{content:"\2192";font-size:1.2em;line-height:.8}
+.result{display:none;margin-top:30px}
+.result.show{display:block}
+.result>.build{margin-top:20px!important}
+.fname{font:700 15px var(--mono);word-break:break-all;color:var(--ink)}
+.warnbox{margin:14px 0;padding:4px 0 4px 16px;border-left:2px solid var(--pink);font-size:14.5px;color:var(--body)}
+
+/* ---------- risk dialog: stays clearly red ---------- */
+dialog.risk{max-width:540px;width:calc(100% - 32px);padding:0;border:2px solid var(--red);border-radius:0;background:#000;color:var(--ink);
+  box-shadow:0 0 80px rgba(227,18,29,.5)}
+dialog.risk::backdrop{background:rgba(0,0,0,.82)}
+.risk-msg{background:var(--red);color:#fff;font-size:16px;line-height:1.5;padding:22px 24px 24px}
+.risk-msg::before{content:"Warning / read this first";display:block;margin-bottom:12px;font:700 11.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.risk-msg b{display:block;margin-bottom:12px;font:900 clamp(28px,6vw,40px)/.9 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.risk-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding:18px 24px 22px;background:#000}
+.lb #riskCancel{background:transparent;border-color:var(--line2);color:var(--ink)}
+.lb #riskCancel:hover{background:transparent;border-color:var(--ink);color:var(--ink)}
+.lb #riskAccept{background:var(--red);border-color:var(--red);color:#fff}
+.lb #riskAccept:hover{background:#000;color:#ff4d55;border-color:#ff4d55}
+
+
+
+.lb-prose{margin-top:clamp(20px,3vw,36px)}
+.dev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:20px;padding:16px 18px;border-left:4px solid var(--line2);background:var(--soft);color:var(--body);max-width:68ch}
+.dev::before{content:"";grid-row:1/span 2;width:14px;height:14px;border-radius:50%;background:var(--line2)}
+.dev b{font-weight:900;font-size:clamp(18px,1.6vw,22px);color:var(--ink)}
+.dev span{grid-column:2}
+.dev.on{border-left-color:var(--ok)}.dev.on::before{background:var(--ok);box-shadow:0 0 16px var(--ok)}
+.dev.warn{border-left-color:var(--bx-orange)}.dev.warn::before{background:var(--bx-orange)}
+.job{margin-top:26px;max-width:760px}
+.job[hidden]{display:none}
+.job ol{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font:600 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.job li{padding-top:8px;border-top:3px solid var(--line2)}
+.job li.now{color:var(--ink);border-color:var(--pink)}.job li.did{color:var(--ok);border-color:var(--ok)}
+.bar{height:22px;border:2px solid var(--line2);padding:2px}
+.bar i{display:block;height:100%;width:0;background:var(--pink)}
+.job p{margin:10px 0 0;color:var(--body);font-size:16px;min-height:1.6em}
+@media (max-width:640px){.drop{padding-right:84px}.risk-actions button{flex:1}.job ol{letter-spacing:0;font-size:11.5px}}
+</style>
+<script src="/assets/site.js"></script>
+</head>
+<body class="bx" data-bx-page="bribeluge" data-bx-foot>
+
+<main>
+  <section class="bx-hero">
+    <p class="bx-kicker">M-VAVE FM-1 <span>/</span> Bribeluge satellite <span>/</span> Browser installer <span>/</span> Beta</p>
+    <h1 class="bx-mega bx-glitch" data-text="BRIBEFM1" data-fit><span class="bx-fit">BRIBEFM1</span></h1>
+    <div class="bx-hero-grid">
+      <div>
+        <p class="bx-lede">Plug an M-VAVE FM-1 into your Deluge and it plays some of the Deluge's tracks for it.</p>
+        <div class="bx-ctas">
+          <a class="bx-btn bx-solid" href="#install">Installer</a>
+          <a class="bx-btn" href="#first">Read first</a>
+          <a class="bx-btn" href="#factory">Back to factory</a>
+        </div>
+      </div>
+      <figure class="bx-shot">
+        <img src="screen.webp" width="1600" height="1000" alt="The FM-1's screen with BribeFM1 on it: a dripping pink smiley inside a ring that says Made by Bribery">
+      </figure>
+    </div>
+  </section>
+
+  <section class="bx-section" id="what" style="padding-top:0">
+    <div class="bx-sec-head"><h2>What it does</h2></div>
+    <div class="lb-prose">
+      <p>A busy song can use up the Deluge's CPU. The FM-1 has a decent chip of its own and a USB port, so I've written firmware that lets it take tracks off the Deluge.</p>
+      <p>The Deluge sends the notes and settings over USB. The FM-1 makes the sound and sends it back, and it comes out of the Deluge's outputs as usual. If you pull the cable, the Deluge goes back to playing everything itself.</p>
+      <p>One of my test songs runs the Deluge at about 85% CPU on its own, and 44% with the FM-1 plugged in. How much you get back depends on the song. Samples always stay on the Deluge.</p>
+    </div>
+  </section>
+
+  <section class="bx-section" id="first" style="padding-top:0">
+    <div class="bx-sec-head"><h2>Read first</h2></div>
+    <dl class="bx-rows">
+      <div><dt>It's a beta</dt><dd>I've tested it on one FM-1 and one Deluge, both mine. Use it at your own risk</dd></div>
+      <div><dt>The FM-1 is only a satellite</dt><dd>With this on, it does nothing without the Deluge. Its own synths and sequencer come back when you put the factory firmware back</dd></div>
+      <div><dt>Save your FM-1 sounds and patterns</dt><dd>This page can't back them up, and I haven't checked that they survive the trip. Assume they won't</dd></div>
+      <div><dt>Both need the right version</dt><dd>The Deluge needs Bribeluge <b data-deluge>v1.81 beta 2</b>. The two are made as a pair, so an older or newer one won't connect</dd></div>
+      <div><dt>It takes the Deluge's USB port</dt><dd>So no Glass and no USB audio while the FM-1 is plugged in</dd></div>
+      <div><dt>What you need here</dt><dd>Chrome or Edge on a computer, and a USB cable that carries data. Phones, Safari and Firefox won't work</dd></div>
+    </dl>
+  </section>
+
+  <section class="bx-section lb" id="install" style="padding-top:0">
+    <div class="bx-sec-head">
+      <h2>Installer</h2>
+      <p>It takes a few minutes. Nothing leaves your computer.</p>
+    </div>
+
+    <div class="lb-step">
+      <h3><i>1</i>Connect the FM-1</h3>
+      <p>Plug it into this computer, not the Deluge, and turn it on. Close anything else that uses MIDI, then press Connect. The browser will ask if this page can use your MIDI devices. Say yes.</p>
+      <div class="build"><button id="connectBtn" type="button">Connect</button></div>
+      <div class="dev" id="dev" role="status"><b id="devName">Not connected yet</b><span id="devText">Press Connect.</span></div>
+    </div>
+
+    <div class="lb-step">
+      <h3><i>2</i>Install</h3>
+      <p>Don't unplug the FM-1, turn it off or close this tab until it says it's done.</p>
+      <div class="build">
+        <button id="installBtn" type="button" disabled>Install BribeFM1 <span data-version></span></button>
+        <span class="hint" id="installHint">Connect the FM-1 first.</span>
+      </div>
+      <div class="job" id="installJob" hidden></div>
+      <div class="status" id="installStatus" role="status"></div>
+    </div>
+
+    <div class="lb-step">
+      <h3><i>3</i>Plug it into the Deluge</h3>
+      <ol class="bx-steps" style="margin-top:0">
+        <li><div>Put Bribeluge <b data-deluge>v1.81 beta 2</b> on the Deluge, from <a href="/bribeluge/#download">the Bribeluge page</a>.</div></li>
+        <li><div>With the Deluge off, run a USB cable from its USB port to the FM-1. Then turn the Deluge on.</div></li>
+        <li><div>On the Deluge, hold <b>SHIFT</b> and press <b>SELECT</b>, go to <b>FEAT</b>, then <b>SATL</b>, and turn it on. You only do this once. On an OLED it's <b>FM-1 satellite</b>, in Community Features.</div></li>
+        <li><div>Pick the tracks to send. Open the track's clip, press <b>SELECT</b>, turn right to <b>SATL</b>, just after <b>MASTER</b>, and turn it on. It's saved with the song. Tracks that use samples can't go across.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bx-section lb" id="factory" style="padding-top:0">
+    <div class="bx-sec-head">
+      <h2>Back to factory</h2>
+      <p>This puts M-VAVE's own V16 back on, the same way.</p>
+    </div>
+
+    <div class="lb-step">
+      <h3><i>1</i>Get M-VAVE's file</h3>
+      <p>It's theirs, so I can't host it here. Download <a href="https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc" rel="noopener">FM-1.fwsc from M-VAVE</a> (0.7 MB), or find it on <a href="https://www.m-vave.com/download" target="_blank" rel="noopener">their download page</a>. Then drop it here.</p>
+      <label class="drop" id="drop" tabindex="0">
+        <strong>Drop the file here or click to choose</strong>
+        <span>Checked against the official V16</span>
+        <input type="file" id="file" hidden>
+      </label>
+      <div class="status" id="fileStatus" role="status"></div>
+    </div>
+
+    <div class="lb-step">
+      <h3><i>2</i>Put it back</h3>
+      <p>Plug the FM-1 into this computer first. Same rule: don't unplug it or close this tab until it says it's done.</p>
+      <div class="build">
+        <button id="factoryBtn" type="button" class="secondary" disabled>Put factory V16 back</button>
+        <span class="hint" id="factoryHint">Needs M-VAVE's file.</span>
+      </div>
+      <div class="job" id="factoryJob" hidden></div>
+      <div class="status" id="factoryStatus" role="status"></div>
+    </div>
+  </section>
+
+  <section class="bx-section" id="trouble" style="padding-top:0">
+    <div class="bx-sec-head"><h2>If it gets stuck</h2></div>
+    <dl class="bx-rows">
+      <div><dt>The FM-1 isn't found</dt><dd>Try another cable, as plenty of USB cables only charge. Close other music software, turn the FM-1 off and on, and press Connect again</dd></div>
+      <div><dt>It stopped halfway</dt><dd>The FM-1 stays in update mode, even if you turn it off. Unplug it, plug it back in, and this page will offer to finish</dd></div>
+      <div><dt>It says it's done, but the Deluge doesn't see it</dt><dd>Check that SATL is on, and that the Deluge has the version above. If the FM-1's screen says <b>OLD</b>, the two versions don't match</dd></div>
+      <div><dt>The screen stays black and no computer sees it</dt><dd>Tell me before you try anything else. Other people have made a recovery tool for the FM-1, but it needs extra hardware and I haven't used it</dd></div>
+    </dl>
+    <p class="bx-note"><b>Found a bug?</b> Tell me on <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener" style="color:var(--bx-pink)">Instagram</a>. Say which song and which track, and what the FM-1's screen showed.</p>
+  </section>
+
+  <section class="bx-section" style="padding-top:0">
+    <p class="bx-fine">The FM-1 is made by M-VAVE and the Deluge by Synthstrom Audible. This is an unofficial modification. It isn't affiliated with, endorsed by or supported by either of them, and it may affect your warranty. If you have a problem, put the factory firmware back on before you contact them. BribeFM1 and this installer are built on <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a> by Leo Kuroshita (Hügelton Instruments) and <a href="https://github.com/ruppert/fmini-1" target="_blank" rel="noopener">FMini-1</a> by Guilherme Ruppert, and shared under <a href="LICENSE.txt">GPL-3.0</a>.</p>
+  </section>
+</main>
+
+<dialog class="risk lb" id="riskDlg" aria-labelledby="riskTitle">
+  <div class="risk-msg"><b id="riskTitle">Unofficial firmware</b>This is a beta, tested on one FM-1. Use it entirely at your own risk. I accept no responsibility for any damage, malfunction, lost sounds or patterns, or warranty issues that may result. Save anything you care about on the FM-1 first.</div>
+  <div class="risk-actions">
+    <button id="riskCancel" type="button" class="secondary">Cancel</button>
+    <button id="riskAccept" type="button">Accept and install</button>
+  </div>
+</dialog>
+
+<script type="module" src="installer.js"></script>
+</body>
+</html>
