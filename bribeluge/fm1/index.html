@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BribeFM1 · FM-1 satellite for Bribeluge · BRIBERY</title>
 <meta name="description" content="Firmware that lets an M-VAVE FM-1 play some of the Deluge's tracks for it, over one USB cable. Install it, or put the factory firmware back, from your browser.">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
@@ -90,6 +89,13 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
 .dev span{grid-column:2}
 .dev.on{border-left-color:var(--ok)}.dev.on::before{background:var(--ok);box-shadow:0 0 16px var(--ok)}
 .dev.warn{border-left-color:var(--bx-orange)}.dev.warn::before{background:var(--bx-orange)}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin:clamp(18px,3vw,30px) 0 24px}
+.works h4{margin:0;padding:0 0 12px;border-bottom:3px solid var(--bx-pink);font-weight:900;font-size:clamp(18px,1.7vw,24px);text-transform:uppercase}
+.works .no h4{border-color:var(--line2)}
+.works h4::before{content:"\2713";color:var(--bx-pink);margin-right:.5em}.works .no h4::before{content:"\2715";color:var(--muted)}
+.works ul{list-style:none;margin:0;padding:0}
+.works li{padding:14px 0;border-bottom:1px solid var(--bx-line);color:#cfc8cd}
+.works li b{display:block;margin-bottom:3px;color:var(--bx-ink)}
 .job{margin-top:26px;max-width:760px}
 .job[hidden]{display:none}
 .job ol{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font:600 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -98,7 +104,7 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
 .bar{height:22px;border:2px solid var(--line2);padding:2px}
 .bar i{display:block;height:100%;width:0;background:var(--pink)}
 .job p{margin:10px 0 0;color:var(--body);font-size:16px;min-height:1.6em}
-@media (max-width:640px){.drop{padding-right:84px}.risk-actions button{flex:1}.job ol{letter-spacing:0;font-size:11.5px}}
+@media (max-width:640px){.works{grid-template-columns:1fr}.drop{padding-right:84px}.risk-actions button{flex:1}.job ol{letter-spacing:0;font-size:11.5px}}
 </style>
 <script src="/assets/site.js"></script>
 </head>
@@ -129,13 +135,40 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
       <p>Your FM-1 is flashed to be a second brain for the Deluge. It hosts synth voices and takes on their CPU load. The Deluge sends the notes and settings over USB, and the FM-1 makes the sound and sends it back.</p>
     </div>
     <dl class="bx-rows">
-      <div><dt>About 40 voices</dt><dd>That's around 30 synth notes, with a kit or two on top. It can take up to about 40% of the Deluge's CPU off it. One of my test songs went from 85% to 44%. How much you get back depends on the song and the patches</dd></div>
+      <div><dt>About 40 voices</dt><dd>That's around 30 synth notes, with a kit or two on top. It can take up to about 40% of the Deluge's CPU off it. One of my test songs went from 85% (just hosted on the Deluge) to 44% with the satellite engaged. A huge saving, that allows way more tracks and voices on the Deluge. How much you get back depends on the song and the patches</dd></div>
       <div><dt>About 70% of a synth patch</dt><dd>Voices, oscillators, envelopes, most LFOs, filters, saturation, crush, compression and EQ. The time-based and mod effects stay on the Deluge: delay, reverb, chorus and so on</dd></div>
       <div><dt>Every synth without samples</dt><dd>All the Deluge's and Bribeluge's synths and drum engines go across. Samples and wavetables can't. The sound is very close: almost all of the 1,440 presets I measured are within 1 dB of the Deluge, and I haven't been able to hear a difference so far</dd></div>
       <div><dt>The whole USB port</dt><dd>Satellite mode uses all of it to send notes and audio back and forth</dd></div>
       <div><dt>Four outputs</dt><dd>You can send any synth or kit on the FM-1 to the FM-1's own output, in stereo or on one side, while everything else comes out of the Deluge. As far as I know, that's the first true four output setup for the Deluge. Tracks sent there go without the Deluge's delay, reverb and mod effects</dd></div>
       <div><dt>The FM-1's screen</dt><dd><b>HOME</b> is a load meter: the Bribery smile, with how busy the FM-1 is. <b>SEL</b> lists the tracks it's playing. <b>GLO</b> mirrors the Deluge's screen as an OLED, which is perfect if yours is a 7SEG</dd></div>
     </dl>
+
+    <div class="lb-step" id="synths">
+      <h3>Which synths work</h3>
+      <div class="works">
+        <div class="yes">
+          <h4>Plays on the FM-1</h4>
+          <ul>
+            <li><b>The Deluge's own synths</b>Subtractive, FM, Ring mod, DX7</li>
+            <li><b>Bribeluge synths</b>303, 303 V2, BRINGS, BROPHET, BRUNO106, BROOG, BRASH101, BRIBERSAW, CHIP</li>
+            <li><b>Drum engines</b>TRIBE, LXR, Cyc, GIN, ULTRAKIK, DXIA, DIIA</li>
+            <li><b>On kit rows</b>Every drum engine above, plus Subtractive, FM, Ring mod, DX7, BRIBERSAW and CHIP</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h4>Stays on the Deluge</h4>
+          <ul>
+            <li><b>Anything with samples</b>Sampled kits and synths, AUTOSLICE, audio tracks</li>
+            <li><b>Wavetables</b>WAVE synths</li>
+            <li><b>Live inputs</b>Synths that use the line in or mic</li>
+            <li><b>These on a kit row</b>303, BRINGS, BROPHET, BRUNO106, BROOG, BRASH101. They work as synth tracks</li>
+            <li><b>Kit rows with their own</b>Mod effect, delay, arpeggiator or unison</li>
+            <li><b>BRINGS with unison</b>It works without</li>
+          </ul>
+        </div>
+      </div>
+      <p>You can mix both in one kit: the FM-1 plays the rows it can, and the Deluge plays the rest.</p>
+    </div>
 
     <div class="lb-step" id="workflow">
       <h3>Workflow</h3>
@@ -166,7 +199,7 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
       <div><dt>It's a beta</dt><dd>I've tested it on one FM-1 and one Deluge, both mine. Use it at your own risk</dd></div>
       <div><dt>The FM-1 is only a satellite</dt><dd>With this on, it does nothing without the Deluge. Its own synths and sequencer come back when you put the factory firmware back</dd></div>
       <div><dt>Save your FM-1 sounds and patterns</dt><dd>This page can't back them up, and I haven't checked that they survive the trip. Assume they won't</dd></div>
-      <div><dt>Both need the right version</dt><dd>The Deluge needs Bribeluge <b data-deluge>v1.81 beta 2</b>. The two are made as a pair, so an older or newer one won't connect</dd></div>
+      <div><dt>Both need the right version</dt><dd>The Deluge needs Bribeluge <b data-deluge>beta 1.81.2</b>. The two are made as a pair and have the same number, so an older or newer one won't connect</dd></div>
       <div><dt>It takes the Deluge's USB port</dt><dd>So no Glass and no USB audio while the FM-1 is plugged in</dd></div>
       <div><dt>What you need here</dt><dd>Chrome or Edge on a computer, and a USB cable that carries data. Phones, Safari and Firefox won't work</dd></div>
     </dl>
@@ -199,7 +232,7 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
     <div class="lb-step">
       <h3><i>3</i>Plug it into the Deluge</h3>
       <ol class="bx-steps" style="margin-top:0">
-        <li><div>Put Bribeluge <b data-deluge>v1.81 beta 2</b> on the Deluge, from <a href="/bribeluge/#download">the Bribeluge page</a>.</div></li>
+        <li><div>Put Bribeluge <b data-deluge>beta 1.81.2</b> on the Deluge, from <a href="/bribeluge/#download">the Bribeluge page</a>.</div></li>
         <li><div>With the Deluge off, run a USB cable from its USB port to the FM-1. Then turn the Deluge on.</div></li>
         <li><div>On the Deluge, hold <b>SHIFT</b> and press <b>SELECT</b>, go to <b>FEAT</b>, then <b>SATL</b>, and turn it on. You only do this once. On an OLED it's <b>FM-1 satellite</b>, in Community Features.</div></li>
         <li><div>Pick the tracks to send. Open the track's clip, press <b>SELECT</b>, turn right to <b>SATL</b>, just after <b>MASTER</b>, and turn it on. It's saved with the song. Tracks that use samples can't go across.</div></li>

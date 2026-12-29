@@ -176,7 +176,7 @@
        [data-bx-download="kali"]   download buttons: after the form, that product's file downloads
        [data-bx-channel="beta"]    on a Bribeluge download button: the beta warning first, then the beta's file
        [data-bx-beta-slot]         only shown while there's a beta (beta.json has a version); inside it,
-                                   [data-bx-beta-version], [data-bx-beta-notes] and [data-bx-beta-release] are filled in
+                                   [data-bx-beta-version] (the number, 1.81.2), [data-bx-beta-notes] and [data-bx-beta-release] are filled in
        [data-bx-file="presets only"] on a download button: that file from latest.json's list instead of the first
        [data-bx-gate="sealeggs"]   a flasher's final button: form once per device, then the click goes ahead
        audio[data-bx-gate]         update audio: form once per device, then it plays
@@ -184,7 +184,7 @@
      Each product's latest.json says which file is current (scripts/bribeluge_bin.py, scripts/kali_zip.py). */
   var PRODUCTS = {
     bribeluge: { name: "Bribeluge", dev: "Synthstrom Deluge", json: "/bribeluge/download/latest.json", beta: "/bribeluge/download/beta.json", page: "/bribeluge/", install: "/bribeluge/#install",
-      ver: function (i) { return "v" + i.version; } },
+      ver: function (i) { return /^beta /.test(i.version) ? i.version : "v" + i.version; } },   // "beta 1.81.2" or "v1.80"
     companion: { name: "Bribeluge Glass", dev: "Phone or tablet + Deluge", page: "/bribeluge/glass/", open: "Open the app" },
     sealeggs: { name: "Seal Eggs", dev: "Sealegs", page: "/sealeggs/", open: "Open the flasher" },
     stolperbeats: { name: "Stolperbeats Ultra", dev: "Stolperbeats", page: "/stolperbeats/", open: "Open the flasher" },
@@ -234,7 +234,7 @@
       '<div class="bx-gate-beta"><p class="bx-gate-q">Note that this is a beta firmware, and you may experience some bugs.</p>' +
       '<p>Report them at <a href="https://github.com/thisisbribery/deluge-bribes-v1/issues" target="_blank" rel="noopener">the repo</a>, ' +
       'or email <a href="mailto:thisisbribery@gmail.com?subject=Bribeluge%20beta%20bug">thisisbribery@gmail.com</a>.</p>' +
-      '<p class="bx-gate-whats"><a href="#beta">What\'s in the beta</a></p>' +
+      '<p class="bx-gate-whats"><a href="#beta">What\'s in the beta</a> &middot; <a href="/bribeluge/fm1/">The FM-1 beta that goes with it</a></p>' +
       '<div class="bx-ctas"><button type="button" class="bx-btn bx-solid" data-bx-pick="beta">Get the beta</button>' +
       '<button type="button" class="bx-btn" data-bx-pick="official">Latest official instead</button></div></div>' +
       '<div class="bx-gate-ask"><p class="bx-gate-q">Have you already downloaded a version of Bribeluge?</p>' +
@@ -285,7 +285,7 @@
     var ask = gate.querySelector(".bx-gate-ask"), fields = gate.querySelector(".bx-gate-fields");
     gate.querySelector(".bx-gate-beta").addEventListener("click", function (e) {
       var list = document.getElementById("beta");
-      if (list && e.target.closest && e.target.closest(".bx-gate-whats a")) { e.preventDefault(); close(); list.open = true; list.scrollIntoView({ block: "start" }); return; }
+      if (list && e.target.closest && e.target.closest(".bx-gate-whats a[href='#beta']")) { e.preventDefault(); close(); list.open = true; list.scrollIntoView({ block: "start" }); return; }
       var b = e.target.closest && e.target.closest("[data-bx-pick]"); if (!b) return;
       gateCtx.beta = b.getAttribute("data-bx-pick") === "beta";
       showSteps(false);
@@ -426,14 +426,14 @@
     });
     var slots = document.querySelectorAll("[data-bx-beta-slot]");
     if (slots.length) getBeta().then(function (info) {
-      Array.prototype.forEach.call(document.querySelectorAll("[data-bx-beta-version]"), function (v) { v.textContent = "v" + info.version; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-bx-beta-version]"), function (v) { v.textContent = info.version.replace(/^beta /, ""); });
       Array.prototype.forEach.call(document.querySelectorAll("[data-bx-beta-notes]"), function (u) {
         u.innerHTML = (info.notes || []).map(function (n) {
           return '<li><b class="bx-news-name">' + esc2(n.name) + '</b><span class="bx-news-v">' + esc2(n["in"]) + '</span><p>' + esc2(n.text) + '</p></li>';
         }).join("");
       });
       Array.prototype.forEach.call(document.querySelectorAll("[data-bx-beta-release]"), function (a) {
-        a.href = "https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/v" + info.version;
+        a.href = "https://github.com/thisisbribery/deluge-bribes-v1/releases/tag/" + info.tag;
       });
       Array.prototype.forEach.call(slots, function (s) { s.hidden = false; });
     }).catch(function () {});

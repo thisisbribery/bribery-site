@@ -36,8 +36,8 @@
 </main>
 <script>
 (function () {
-  var m = location.pathname.match(/v(\d+(?:\.\d+)+(?:-beta\d+)?)\.(bin|zip)$/i), asked = m ? m[1] : "";
-  if (m) document.getElementById("rpLede").textContent = "Bribeluge v" + asked + " has been replaced by a newer version.";
+  var m = location.pathname.match(/(v|beta-)(\d+(?:\.\d+)+(?:-beta\d+)?)\.(bin|zip)$/i), asked = m ? (m[1] === "v" ? "v" : "beta ") + m[2] : "";
+  if (m) document.getElementById("rpLede").textContent = "Bribeluge " + asked + " has been replaced by a newer version.";
   fetch("/bribeluge/download/latest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
     document.getElementById("rpNote").textContent = "The latest official version is v" + j.version +
       ". Older bins stay on the GitHub releases page if you need one.";

@@ -3,14 +3,15 @@
     python3 scripts/bribeluge_bin.py [path/to/deluge-bribes-v1]          the official slot
     python3 scripts/bribeluge_bin.py --beta [path/to/deluge-bribes-v1]   the Beta slot beside it
 
-Two slots. New firmware always goes out as a beta first (deluge-bribes-v1.81-beta1.bin, from the public repo's
+Two slots. New firmware always goes out as a beta first (deluge-bribes-beta-1.81.2.bin, from the public repo's
 `beta` branch, checked out at ~/research/bribeluge/public-beta) and writes beta.json. The official files and
 latest.json aren't touched. Going official is the plain run, on the public repo's main, with the same bin
 renamed deluge-bribes-v1.81.bin: it refuses a bin whose bytes aren't the live beta's (--not-the-beta overrides
 that), then empties the Beta slot. An official release older than the live beta leaves the beta up.
 A beta needs BETA.md in its repo, the site's "What's in the beta". One line per change, newest first, with the
 beta it arrived in, and at least one for the beta going out:
-  - **MIXER page** (beta1): every track's level on one Glass screen.
+  - **MIXER page** (1.81.1): every track's level on one Glass screen.
+Beta names (Mitch, 2026-12-30): "beta 1.81.2" is the second beta of 1.81, and the FM-1 firmware that goes with it has the same number.
 
 Default repo: ~/research/bribeluge/public (public repo clone). Takes the single .bin in its firmware/
 folder and the preset folders in presets/, and writes into bribeluge/download/:
@@ -36,17 +37,23 @@ if FLAGS - {"--beta", "--not-the-beta"}:
 BETA = "--beta" in FLAGS
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 REPO = pathlib.Path(args[0] if args else os.path.expanduser("~/research/bribeluge/public" + ("-beta" if BETA else "")))
-bins = sorted((REPO / "firmware").glob("deluge-bribes-v*.bin"))
+bins = sorted((REPO / "firmware").glob("deluge-bribes-*.bin"))
 if len(bins) != 1:
     sys.exit(f"expected exactly one bin in {REPO / 'firmware'}, found {[b.name for b in bins]}")
 src = bins[0]
-named = re.fullmatch(r"deluge-bribes-v(\d+(?:\.\d+)+)(-beta\d+)?\.bin", src.name)
+official = re.fullmatch(r"deluge-bribes-v(\d+(?:\.\d+)+)\.bin", src.name)
+beta = re.fullmatch(r"deluge-bribes-beta-(\d+(?:\.\d+)+)\.(\d+)\.bin", src.name)
+named = beta or official
 if not named:
-    sys.exit(f"{src.name}: expected deluge-bribes-v1.81.bin, or deluge-bribes-v1.81-beta1.bin for a beta")
-if BETA != bool(named.group(2)):
+    sys.exit(f"{src.name}: expected deluge-bribes-v1.81.bin, or deluge-bribes-beta-1.81.2.bin for a beta")
+if BETA != bool(beta):
     sys.exit(f"{src.name} is {'an official' if BETA else 'a beta'} name: " +
-             ("a beta is called deluge-bribes-v1.81-beta1.bin" if BETA else "run with --beta, or rename it to go official"))
-version = named.group(1) + (named.group(2) or "")
+             ("a beta is called deluge-bribes-beta-1.81.2.bin" if BETA else "run with --beta, or rename it to go official"))
+# version: "1.80" or "beta 1.81.2" as latest.json and beta.json say it. label: in text. slug: in file names and tags
+number = f"{beta.group(1)}.{beta.group(2)}" if beta else official.group(1)
+version = f"beta {number}" if beta else number
+label = version if beta else f"v{version}"
+slug = f"beta-{number}" if beta else f"v{number}"
 base = tuple(int(x) for x in named.group(1).split("."))
 data = src.read_bytes()
 sha = hashlib.sha256(data).hexdigest()
@@ -61,25 +68,27 @@ def slot(name):
     f = out / name
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"version": None}
 def vbase(v):
+    if v.startswith("beta "):                 # beta 1.81.2 is 1.81's second beta
+        return tuple(int(x) for x in v[5:].split(".")[:-1])
     return tuple(int(x) for x in v.split("-")[0].split("."))
 live_official, live_beta = slot("latest.json"), slot("beta.json")
 notes = []
 if BETA:
     if live_official["version"] and base <= vbase(live_official["version"]):
-        sys.exit(f"beta v{version} isn't newer than the official v{live_official['version']}")
+        sys.exit(f"{version} isn't newer than the official v{live_official['version']}")
     bmd = REPO / "BETA.md"
-    this = named.group(2)[1:]
+    this = number
     for l in bmd.read_text(encoding="utf-8").splitlines() if bmd.exists() else []:
         if not l.startswith("- "):
             continue
-        m = re.fullmatch(r"- \*\*(.+?)\*\* \((beta\d+)\): (.+)", l.strip())
+        m = re.fullmatch(r"- \*\*(.+?)\*\* \((\d+(?:\.\d+)+)\): (.+)", l.strip())
         if not m:
-            sys.exit(f"BETA.md line isn't '- **Name** (beta1): what it does': {l}")
+            sys.exit(f"BETA.md line isn't '- **Name** (1.81.2): what it does': {l}")
         notes.append({"name": m[1], "in": m[2], "text": m[3]})
     if this not in {n["in"] for n in notes}:
         sys.exit(f"{bmd} needs at least one line for {this}: '- **Name** ({this}): what it does'")
 elif live_beta["version"] and vbase(live_beta["version"]) == base and live_beta["sha256"] != sha and "--not-the-beta" not in FLAGS:
-    sys.exit(f"{src.name} isn't the same bin as the live beta v{live_beta['version']}, which is what people tested. "
+    sys.exit(f"{src.name} isn't the same bin as the live {live_beta['version']}, which is what people tested. "
              "Put the new build out as another beta, or pass --not-the-beta if Mitch said to skip that.")
 
 # ---- presets: every folder under presets/KITS and presets/SYNTHS, as they sit on the SD card ----
@@ -113,7 +122,7 @@ THIS IS A BETA. You may experience some bugs. Report them at
 https://github.com/thisisbribery/deluge-bribes-v1/issues or email thisisbribery@gmail.com
 The latest official version is at https://www.thisisbribery.com/bribeluge/#download
 """ if BETA else ""
-install = f"""BRIBELUGE v{version}
+install = f"""BRIBELUGE {label}
 Custom firmware for the Synthstrom Deluge, with its presets.
 Guide: https://www.thisisbribery.com/bribeluge/#install
 Manual: https://www.thisisbribery.com/bribeluge/manual/
@@ -188,13 +197,13 @@ LICENCE AND CREDIT
   preset folders and in the manual.
 """
 
-folder = f"Bribeluge-v{version}"
+folder = f"Bribeluge-{slug}"
 zname = f"{folder}.zip"
 KEEP = 3                                      # this version and the two before it
 def vkey(f):
     m = re.search(r"v(\d+(?:\.\d+)+)", f.name)
     return tuple(int(x) for x in m.group(1).split(".")) if m else ()
-ours = [f for f in out.glob("*-v*.*") if f.suffix in (".bin", ".zip")]
+ours = [f for f in [*out.glob("*-v*.*"), *out.glob("*-beta-*.*")] if f.suffix in (".bin", ".zip")]
 betas = [f for f in ours if "-beta" in f.name]
 officials = [f for f in ours if "-beta" not in f.name]
 if BETA:
@@ -225,11 +234,11 @@ with zipfile.ZipFile(out / zname, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as
 zdata = (out / zname).read_bytes()
 
 # the presets on their own: the PRESETS steps from INSTALL.txt, no firmware
-pfolder = f"Bribeluge-presets-v{version}"
+pfolder = f"Bribeluge-presets-{slug}"
 pname = f"{pfolder}.zip"
 pinstall = install[:install.index("1. FIRMWARE")].replace(
     "Custom firmware for the Synthstrom Deluge, with its presets.",
-    "The presets on their own, for a card that already has Bribeluge v" + version + ".\nThe firmware is in Bribeluge-v" + version + ".zip.")
+    "The presets on their own, for a card that already has Bribeluge " + label + ".\nThe firmware is in " + zname + ".")
 pinstall = re.sub(r"  " + re.escape(src.name) + r"\n      The firmware.\n", "", pinstall)
 pinstall += install[install.index("2. PRESETS"):install.index("START IT") - 3].replace("2. PRESETS", "1. PRESETS", 1).replace(
     "3. WAVETABLES", "2. WAVETABLES").replace("    " + src.name + "\n", "")
@@ -252,7 +261,7 @@ pdata = (out / pname).read_bytes()
 total = sum(count(top, n) for top in groups for n in groups[top])
 (out / ("beta.json" if BETA else "latest.json")).write_text(json.dumps({
     "version": version,
-    **({"notes": notes} if BETA else {}),
+    **({"tag": slug, "notes": notes} if BETA else {}),
     "file": f"/bribeluge/download/{src.name}",
     "name": src.name,
     "bytes": len(data),
@@ -272,8 +281,8 @@ if not BETA and (not live_beta["version"] or vbase(live_beta["version"]) <= base
         old.unlink()
     (out / "beta.json").write_text(json.dumps({"version": None}, indent=2) + "\n")
     if live_beta["version"]:
-        print(f"beta v{live_beta['version']} is now official: Beta slot emptied")
-print(f"bribeluge {'BETA' if BETA else 'official'} v{version}: {src.name} ({len(data)} bytes) sha256 {sha[:16]}...")
+        print(f"{live_beta['version']} is now official: Beta slot emptied")
+print(f"bribeluge {'' if BETA else 'official '}{label}: {src.name} ({len(data)} bytes) sha256 {sha[:16]}...")
 print(f"  {zname}: {len(zdata) // 1024} KB, {total} presets in "
       + ", ".join(f"{top}/{n} {count(top, n)}" for top in groups for n in groups[top]))
 print(f"  {pname}: {len(pdata) // 1024} KB, presets only")
