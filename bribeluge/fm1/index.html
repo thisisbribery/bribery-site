@@ -82,6 +82,8 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
 
 
 .lb-prose{margin-top:clamp(20px,3vw,36px)}
+#what .bx-rows{margin-bottom:clamp(10px,2vw,20px)}
+#what .bx-steps{margin:0 0 24px}
 .dev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:20px;padding:16px 18px;border-left:4px solid var(--line2);background:var(--soft);color:var(--body);max-width:68ch}
 .dev::before{content:"";grid-row:1/span 2;width:14px;height:14px;border-radius:50%;background:var(--line2)}
 .dev b{font-weight:900;font-size:clamp(18px,1.6vw,22px);color:var(--ink)}
@@ -124,9 +126,37 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
   <section class="bx-section" id="what" style="padding-top:0">
     <div class="bx-sec-head"><h2>What it does</h2></div>
     <div class="lb-prose">
-      <p>A busy song can use up the Deluge's CPU. The FM-1 has a decent chip of its own and a USB port, so I've written firmware that lets it take tracks off the Deluge.</p>
-      <p>The Deluge sends the notes and settings over USB. The FM-1 makes the sound and sends it back, and it comes out of the Deluge's outputs as usual. If you pull the cable, the Deluge goes back to playing everything itself.</p>
-      <p>One of my test songs runs the Deluge at about 85% CPU on its own, and 44% with the FM-1 plugged in. How much you get back depends on the song. Samples always stay on the Deluge.</p>
+      <p>Your FM-1 is flashed to be a second brain for the Deluge. It hosts synth voices and takes on their CPU load. The Deluge sends the notes and settings over USB, and the FM-1 makes the sound and sends it back.</p>
+    </div>
+    <dl class="bx-rows">
+      <div><dt>About 40 voices</dt><dd>That's around 30 synth notes, with a kit or two on top. It can take up to about 40% of the Deluge's CPU off it. One of my test songs went from 85% to 44%. How much you get back depends on the song and the patches</dd></div>
+      <div><dt>About 70% of a synth patch</dt><dd>Voices, oscillators, envelopes, most LFOs, filters, saturation, crush, compression and EQ. The time-based and mod effects stay on the Deluge: delay, reverb, chorus and so on</dd></div>
+      <div><dt>Every synth without samples</dt><dd>All the Deluge's and Bribeluge's synths and drum engines go across. Samples and wavetables can't. The sound is very close: almost all of the 1,440 presets I measured are within 1 dB of the Deluge, and I haven't been able to hear a difference so far</dd></div>
+      <div><dt>The whole USB port</dt><dd>Satellite mode uses all of it to send notes and audio back and forth</dd></div>
+      <div><dt>Four outputs</dt><dd>You can send any synth or kit on the FM-1 to the FM-1's own output, in stereo or on one side, while everything else comes out of the Deluge. As far as I know, that's the first true four output setup for the Deluge. Tracks sent there go without the Deluge's delay, reverb and mod effects</dd></div>
+      <div><dt>The FM-1's screen</dt><dd><b>HOME</b> is a load meter: the Bribery smile, with how busy the FM-1 is. <b>SEL</b> lists the tracks it's playing. <b>GLO</b> mirrors the Deluge's screen as an OLED, which is perfect if yours is a 7SEG</dd></div>
+    </dl>
+
+    <div class="lb-step" id="workflow">
+      <h3>Workflow</h3>
+      <p>Literally business as usual, which is what I love most about it.</p>
+      <ol class="bx-steps">
+        <li><div>Turn on <b>FM-1 SATELLITE</b> in the Deluge's <b>COMMUNITY FEATURES</b> menu. On a 7SEG that's <b>FEAT</b>, then <b>SATL</b>.</div></li>
+        <li><div>Make a synth track or a Bribeluge kit as normal.</div></li>
+        <li><div>Go into its sound menu and turn on <b>SATELLITE</b> (<b>SATL</b>).</div></li>
+        <li><div>Leave it in the Deluge's mix, or pick one of the FM-1's outputs in <b>SATELLITE OUT</b> (<b>OUT</b>), right after it.</div></li>
+      </ol>
+      <p>From there the Deluge works as normal and you never have to touch the FM-1. Pad shortcuts, gold knobs and buttons all do what they always did. The FM-1 just handles the voices and CPU of those tracks.</p>
+      <p>If the cable comes out, its tracks switch back to the Deluge on the next note. If a track doesn't fit, the Deluge says <b>FULL</b> and plays that one itself. If the FM-1's CPU gets too busy, it hands effects back to the Deluge first, then lets go of the oldest notes.</p>
+    </div>
+
+    <div class="lb-step" id="cost">
+      <h3>Cost</h3>
+      <dl class="bx-rows">
+        <div><dt>Deluge CPU</dt><dd>About 3 to 5% with the satellite on. About 0.03% with it switched off</dd></div>
+        <div><dt>Latency</dt><dd>About 11 ms there and back. Sequenced notes are sent early, so they stay in time. Notes you play by hand, arpeggios and notes with a probability come about 11 ms late, and so does everything on the FM-1 while the Deluge follows an external clock</dd></div>
+        <div><dt>Money</dt><dd>The cost of an FM-1!</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -218,7 +248,7 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
   </section>
 
   <section class="bx-section" style="padding-top:0">
-    <p class="bx-fine">The FM-1 is made by M-VAVE and the Deluge by Synthstrom Audible. This is an unofficial modification. It isn't affiliated with, endorsed by or supported by either of them, and it may affect your warranty. If you have a problem, put the factory firmware back on before you contact them. BribeFM1 and this installer are built on <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a> by Leo Kuroshita (Hügelton Instruments) and <a href="https://github.com/ruppert/fmini-1" target="_blank" rel="noopener">FMini-1</a> by Guilherme Ruppert, and shared under <a href="LICENSE.txt">GPL-3.0</a>.</p>
+    <p class="bx-fine">The FM-1 is made by M-VAVE and the Deluge by Synthstrom Audible. This is an unofficial modification. It isn't affiliated with, endorsed by or supported by either of them, and it may affect your warranty. If you have a problem, put the factory firmware back on before you contact them. BribeFM1 and this installer are built on <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a> by Leo Kuroshita (Hügelton Instruments) and <a href="https://github.com/ruppert/fmini-1" target="_blank" rel="noopener">FMini-1</a> by Guilherme Ruppert, and shared under <a href="LICENSE.txt">GPL-3.0</a>. The source, with everyone it builds on, is at <a href="https://github.com/thisisbribery/bribefm1" target="_blank" rel="noopener">thisisbribery/bribefm1</a>.</p>
   </section>
 </main>
 
