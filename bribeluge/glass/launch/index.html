@@ -1883,7 +1883,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
   </details>
 
   <div class="cx-chrome">
-    <footer><a href="/bribeluge/glass/">Glass v67: help and info</a></footer>
+    <footer><a href="/bribeluge/glass/">Glass v68: help and info</a></footer>
   </div>
 </main>
 
@@ -1921,6 +1921,8 @@ var FAMILY_NAME = {
 };
 var OUTPUT_TYPES = ["SYNTH", "KIT", "MIDI", "CV", "AUDIO"];
 var SYNTH_MODES = ["Subtractive", "Fm", "Ringmod", "303"];
+// Synths of their own that run as an oscillator type of a subtractive sound: osc 1's type, then name, family, drawing
+var OSC_SYNTHS = { 6: ["WAVE", "Wavetable synth", "wave"], 7: ["BRIBERSAW", "Nine saw stack synth", "bribersaw"], 8: ["CHIP", "Old sound chips synth", "chip"] };
 var OSC_TYPES = ["SINE", "TRIANGLE", "SQUARE", "ANALOG SQUARE", "SAW", "ANALOG SAW", "WAVETABLE", "BRIBERSAW", "CHIP", "SAMPLE", "DX7",
   "DRUM SYNTH", "INPUT L", "INPUT R", "INPUT STEREO"];
 var RINGS_MODELS = ["modal", "sympathetic", "string", "FM", "chord"];
@@ -2154,7 +2156,7 @@ function artKeyFor(family, s) {
   if (s.synthMode === 1) return "fm";
   if (s.synthMode === 2) return "ring";
   if (s.synthMode === 3) return s.engineSub === 1 ? "tb303v2" : "tb303";
-  return s.osc0 === 6 ? "wave" : "subt";
+  return OSC_SYNTHS[s.osc0] ? OSC_SYNTHS[s.osc0][2] : "subt";
 }
 // Picker options that are instruments or kit types (English, or the 7-seg text when the English isn't certain)
 // The drawing for a picker option: exact name, else by its first letters (7-seg texts are cut short)
@@ -2864,9 +2866,10 @@ function render() {
   var family = info[1];
   var key = artKeyFor(family, state);
   if (key !== lastHeroArt) { $("heroArt").innerHTML = art(key); lastHeroArt = key; }
-  $("family").textContent = FAMILY_NAME[family] || family;
+  var own = family === "deluge" && state.synthMode === 0 && OSC_SYNTHS[state.osc0];
+  $("family").textContent = own ? own[1] : FAMILY_NAME[family] || family;
   var engineText = info[0];
-  if (family === "deluge") engineText = pick(SYNTH_MODES, state.synthMode);
+  if (family === "deluge") engineText = own ? own[0] : pick(SYNTH_MODES, state.synthMode);
   if (family === "rings") engineText += " " + pick(RINGS_MODELS, state.engineSub);
   if (family === "tb303" && state.engineSub === 1) engineText = "303 V2";
   $("engine").textContent = engineText;
