@@ -1883,7 +1883,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
   </details>
 
   <div class="cx-chrome">
-    <footer><a href="/bribeluge/glass/">Glass v68: help and info</a></footer>
+    <footer><a href="/bribeluge/glass/">Glass v69: help and info</a></footer>
   </div>
 </main>
 
@@ -2156,8 +2156,11 @@ function artKeyFor(family, s) {
   if (s.synthMode === 1) return "fm";
   if (s.synthMode === 2) return "ring";
   if (s.synthMode === 3) return s.engineSub === 1 ? "tb303v2" : "tb303";
-  return OSC_SYNTHS[s.osc0] ? OSC_SYNTHS[s.osc0][2] : "subt";
+  return oscSynth(s) ? oscSynth(s)[2] : "subt";
 }
+// Which of them a subtractive sound is. The state only carries osc 1's type; the WAVE panel is also up when only osc 2
+// is a wavetable (whatever osc 1 is), so with that panel up it's WAVE
+function oscSynth(s) { return s.synthMode === 0 ? OSC_SYNTHS[lastPanelWhich === 3 ? 6 : s.osc0] : null; }
 // Picker options that are instruments or kit types (English, or the 7-seg text when the English isn't certain)
 // The drawing for a picker option: exact name, else by its first letters (7-seg texts are cut short)
 function optionArt(name) {
@@ -2866,7 +2869,7 @@ function render() {
   var family = info[1];
   var key = artKeyFor(family, state);
   if (key !== lastHeroArt) { $("heroArt").innerHTML = art(key); lastHeroArt = key; }
-  var own = family === "deluge" && state.synthMode === 0 && OSC_SYNTHS[state.osc0];
+  var own = family === "deluge" && oscSynth(state);
   $("family").textContent = own ? own[1] : FAMILY_NAME[family] || family;
   var engineText = info[0];
   if (family === "deluge") engineText = own ? own[0] : pick(SYNTH_MODES, state.synthMode);
@@ -5755,7 +5758,9 @@ function showPanel(m) {
   if (wavet.open) wtDraw();
   showDrumPanels(m);
   panelExtras();
+  var wasWave = lastPanelWhich === 3;
   lastPanelWhich = m.open ? m.which : 0;
+  if (wasWave !== (lastPanelWhich === 3)) { render(); soundEngine(); } // The title goes by the WAVE panel too
   drawOscBits();
   $("track").classList.toggle("panel-on", allPanels().some(function (P) { return P.open; }));
 }
