@@ -1,11 +1,41 @@
 {
-  "version": "beta 1.81.2",
-  "tag": "beta-1.81.2",
+  "version": "beta 1.81.3",
+  "tag": "beta-1.81.3",
   "notes": [
+    {
+      "name": "Mixer on Glass",
+      "in": "1.81.3",
+      "text": "a strip for every track in the song, with level, pan, filter, reverb, delay, saturation, mute and solo, working both ways. Tap MIXER on the song page, or hold LEVEL/PAN and press KEYBOARD in song view or the arranger. Try it on a song with several clips per track, and check the levels stay put when you launch another clip."
+    },
+    {
+      "name": "Lock on Glass",
+      "in": "1.81.3",
+      "text": "LOCK keeps Glass on one track while you work on another on the Deluge. Press it again to go back to following."
+    },
+    {
+      "name": "The Deluge's buttons on Glass",
+      "in": "1.81.3",
+      "text": "SONG, CLIP, SELECT, SHIFT, the track types with their presets, BACK, UNDO and REDO, in a row under the top bar. You can make new tracks from there too."
+    },
+    {
+      "name": "Gold knobs on MIDI tracks",
+      "in": "1.81.3",
+      "text": "Glass shows the CC on each gold knob, and you can tap a knob's name to put another one on it."
+    },
+    {
+      "name": "Update message on Glass",
+      "in": "1.81.3",
+      "text": "a line across the top when your firmware is older than the latest official version, or isn't Bribeluge."
+    },
+    {
+      "name": "Smaller firmware file",
+      "in": "1.81.3",
+      "text": "about 450 KB less, as part of it now unpacks when the Deluge starts. If it doesn't start, tell me whether you have an OLED or 7SEG Deluge and put your last version back the usual way."
+    },
     {
       "name": "FM-1 satellite",
       "in": "1.81.2",
-      "text": "an M-VAVE FM-1 on the Deluge's USB port plays synth and kit tracks for it, and the sound comes back into the Deluge's mix. It needs BribeFM1 beta 1.81.2 on the FM-1: the installer is linked below. Turn on FM-1 SATELLITE in COMMUNITY FEATURES (FEAT, then SATL), then SATELLITE (SATL) in a track's sound menu. Try it on your busiest song and compare the CPU with the cable in and out."
+      "text": "an M-VAVE FM-1 on the Deluge's USB port plays synth and kit tracks for it, and the sound comes back into the Deluge's mix. It needs BribeFM1 beta 1.81.3 on the FM-1 (the same file as 1.81.2, so there's nothing to install if you have that): the installer is linked below. Turn on FM-1 SATELLITE in COMMUNITY FEATURES (FEAT, then SATL), then SATELLITE (SATL) in a track's sound menu. Try it on your busiest song and compare the CPU with the cable in and out."
     },
     {
       "name": "Outputs 3 and 4",
@@ -58,39 +88,39 @@
       "text": "with a default synth type set, SHIFT + SYNTH on a MIDI, CV or empty kit track opened one type too far. It now opens on the one you chose."
     }
   ],
-  "file": "/bribeluge/download/deluge-bribes-beta-1.81.2.bin",
-  "name": "deluge-bribes-beta-1.81.2.bin",
-  "bytes": 2668560,
-  "sha256": "228f5b7d15f7a2723a223e412cc2c3201c0f455026998536ebb1b349e8e939c5",
+  "file": "/bribeluge/download/deluge-bribes-beta-1.81.3.bin",
+  "name": "deluge-bribes-beta-1.81.3.bin",
+  "bytes": 2221332,
+  "sha256": "edfd7d938886cbc4389aa9762f9b6ffc2ea65e75ef3ed0bd8dfa1d939f6a7120",
   "zip": {
-    "file": "/bribeluge/download/Bribeluge-beta-1.81.2.zip",
-    "name": "Bribeluge-beta-1.81.2.zip",
-    "bytes": 4146529,
-    "sha256": "53d0f2c1e3d7edc0d1ae8af6c7d2d2b348b73d8945bd9fa538c928a436c1103d",
+    "file": "/bribeluge/download/Bribeluge-beta-1.81.3.zip",
+    "name": "Bribeluge-beta-1.81.3.zip",
+    "bytes": 4154639,
+    "sha256": "5633c5084660659c7e09d26fb7176088e96cd2188994ec9cee47026db6f95361",
     "presets": 1351
   },
   "presets_zip": {
-    "file": "/bribeluge/download/Bribeluge-presets-beta-1.81.2.zip",
-    "name": "Bribeluge-presets-beta-1.81.2.zip",
+    "file": "/bribeluge/download/Bribeluge-presets-beta-1.81.3.zip",
+    "name": "Bribeluge-presets-beta-1.81.3.zip",
     "bytes": 2437911,
-    "sha256": "38efc1b1421b583901b107cd7355a63b4651fc32ee5450af7a85a925baa6738d",
+    "sha256": "a8cb8568716834d410ea34caf7dba13a51f00d950220e26064886315f0c8e902",
     "presets": 1351
   },
   "files": [
     {
       "label": "firmware + presets",
-      "file": "/bribeluge/download/Bribeluge-beta-1.81.2.zip",
-      "name": "Bribeluge-beta-1.81.2.zip"
+      "file": "/bribeluge/download/Bribeluge-beta-1.81.3.zip",
+      "name": "Bribeluge-beta-1.81.3.zip"
     },
     {
       "label": ".bin only",
-      "file": "/bribeluge/download/deluge-bribes-beta-1.81.2.bin",
-      "name": "deluge-bribes-beta-1.81.2.bin"
+      "file": "/bribeluge/download/deluge-bribes-beta-1.81.3.bin",
+      "name": "deluge-bribes-beta-1.81.3.bin"
     },
     {
       "label": "presets only",
-      "file": "/bribeluge/download/Bribeluge-presets-beta-1.81.2.zip",
-      "name": "Bribeluge-presets-beta-1.81.2.zip"
+      "file": "/bribeluge/download/Bribeluge-presets-beta-1.81.3.zip",
+      "name": "Bribeluge-presets-beta-1.81.3.zip"
     }
   ]
 }
