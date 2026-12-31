@@ -19,6 +19,7 @@
   };
   var NAV = [
     ["Bribeluge", "/bribeluge/", "bribeluge"],
+    ["BribeFM1", "/bribeluge/fm1/", "fm1"],
     ["Seal Eggs", "/sealeggs/", "sealeggs"],
     ["Stolperbeats", "/stolperbeats/", "stolperbeats"],
     ["Bribestages", "/bribestages/", "stages"],
