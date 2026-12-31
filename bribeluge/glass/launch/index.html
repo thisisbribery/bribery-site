@@ -10,294 +10,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<style data-bx="classic">
-:root{
-  --bg:#121417; --panel:#1a1d21; --ink:#e9e7e2; --muted:#9aa0a8; --line:#2c3036; --soft:#22262b;
-  --pink:#ff1fd6; --pink-glow:rgba(255,31,214,.45); --accent:var(--pink);
-  --teal:#19ffe0; --ok:#69db7c; --bad:#ff8787; --warn:#ffa94d;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-y:scroll}
-button,select{font:600 15px var(--sans);border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--accent);color:var(--panel);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button.secondary,select{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-select{font-weight:500}
-.label{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-
-/* Top bar: always on screen. Fixed heights throughout, so nothing below it moves as the text changes. */
-#bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.barin{max-width:1180px;margin:0 auto;padding:8px 14px}
-.row1{display:flex;align-items:center;gap:10px;height:62px}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
-.brand span{color:var(--pink)}
-.coin{display:block;width:30px;height:30px;perspective:220px;flex:0 0 auto}
-.coin-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:coinspin 4s steps(24) infinite}
-.coin img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(2px)}
-.coin .back{transform:rotateY(180deg) translateZ(2px)}
-.coin .edge{display:block;position:absolute;left:50%;top:8%;width:4px;height:84%;margin-left:-2px;background:linear-gradient(#9a9a9a,#6f6f6f 50%,#4a4a4a);transform:rotateY(90deg)}
-@keyframes coinspin{to{transform:rotateY(360deg)}}
-@media (prefers-reduced-motion:reduce){.coin-inner{animation:none}}
-.group{display:flex;align-items:center;gap:6px}
-.tbtn{width:48px;height:44px;padding:0;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center}
-.tbtn svg{width:20px;height:20px}
-#tPlay.on{background:#1f3b26;border-color:var(--ok);color:var(--ok);box-shadow:0 0 12px rgba(105,219,124,.35)}
-#tRec{color:#ff4d4d}
-#tRec.on{background:#3b1717;border-color:#ff4d4d;box-shadow:0 0 12px rgba(255,77,77,.4)}
-#tempo{font:700 20px var(--mono);min-width:92px;text-align:right;color:var(--ink)}
-#tempo small{display:block;font:500 10px var(--mono);color:var(--muted);letter-spacing:.1em;text-align:right;margin-top:-2px}
-#metro{width:8px;height:8px;border-radius:50%;background:var(--line)} #metro.on{background:var(--pink)}
-#mirror{background:#060607;border:1px solid var(--line);border-radius:10px;padding:5px 8px;display:flex;align-items:center;gap:8px;height:52px}
-#mirror svg{width:96px;height:auto;display:block}
-.seg{fill:#2a0f0f} .seg.on{fill:#ff3b2f;filter:drop-shadow(0 0 3px rgba(255,59,47,.7))}
-#oled{width:112px;height:42px;image-rendering:pixelated;display:none;background:#000;border-radius:3px}
-.mode{display:flex;flex-direction:column;gap:2px}
-.mode button{padding:2px 6px;font-size:10px;border-radius:5px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
-.mode button.on{background:var(--pink);color:var(--panel);border-color:var(--pink)}
-.nav{margin-left:auto}
-#nSelect{height:44px;padding:0 22px;border-radius:22px;font:700 14px var(--sans);letter-spacing:.06em}
-.conn{display:flex;align-items:center;gap:6px}
-.conn select{max-width:130px;padding:8px 10px;font-size:13px}
-.conn button{padding:8px 12px;font-size:13px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--bad);flex:0 0 auto}
-.dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)} .dot.warn{background:var(--warn)}
-/* Readout: name and value, one line each, fixed height */
-.row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;height:92px;padding:2px 2px 8px}
-#menuName{font-size:20px;font-weight:600;color:var(--muted);height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fullText{font-size:48px;font-weight:800;line-height:1.1;height:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
-.side{text-align:right;min-width:0;max-width:44vw}
-#popupText{font-size:22px;font-weight:700;color:var(--pink);height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#rawText{color:var(--muted);font:12px var(--mono);height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#statusText{color:var(--muted);font:12px var(--mono);height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-main{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
-/* One panel at a time in the stage, so panels opening don't push others around */
-.stage{min-height:62vh}
-.panel{display:none} .panel.show{display:block}
-.phead{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-height:34px}
-.phead .label{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.phead button{padding:7px 13px;font-size:13.5px}
-.hint{color:var(--muted);font-size:13px;margin:0 0 10px}
-
-/* Pickers */
-#pickerTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-#pickerTiles.art{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-.tile{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 12px;font:700 18px var(--sans);color:var(--ink);min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:border-color .15s,box-shadow .15s}
-.tile svg{width:100%;height:auto;display:block}
-.tile.sel{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink),0 0 16px var(--pink-glow)}
-.tile.tapped{opacity:.6}
-
-/* Browser */
-#browserList{height:56vh;overflow-y:auto;border-radius:10px;border:1px solid var(--line)}
-.item{padding:12px 14px;font-size:18px;border-bottom:1px solid var(--line);display:flex;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.item:last-child{border-bottom:0}
-.item .n{color:var(--muted);font:13px var(--mono);min-width:38px;padding-top:4px}
-.item.folder{color:var(--muted)} .item.folder .n{color:var(--pink)}
-.item.sel{background:color-mix(in srgb,var(--pink) 14%,var(--panel));color:var(--ink);box-shadow:inset 4px 0 0 var(--pink)}
-.item.tapped{opacity:.55}
-
-/* Waveform */
-.badge{font:600 11px var(--mono);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
-.badge.on{color:#2a0020;background:var(--pink);border-color:var(--pink)}
-#waveCanvas{width:100%;height:46vh;min-height:240px;display:block;border-radius:10px;background:#0c0d10;border:1px solid var(--line);touch-action:none}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font:12px var(--mono);color:var(--muted);min-height:20px}
-#waveDiag{font:12px var(--mono);color:var(--warn);margin-top:6px;min-height:18px;white-space:pre-wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-
-/* Track: engine and knobs */
-#hero{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
-#heroArt{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;aspect-ratio:16/10;display:flex;align-items:center}
-#heroArt svg{width:100%;height:auto;display:block}
-#engine{font-size:38px;font-weight:800;line-height:1.05;margin:2px 0;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#preset{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#rowname{font-size:15px;color:var(--muted);height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#knobs{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.kgroup{padding:8px 6px 4px}
-.kgroup{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px}
-.kgroup .label{margin:0 0 6px 2px}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:0}
-.knob{background:none;border:1px solid transparent;border-radius:10px;padding:2px 0 0;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:0;font:inherit}
-.knob svg{width:58px;height:58px}
-.knob .kv{font:700 17px var(--mono);height:22px;line-height:22px}
-.knob .kn{font:600 12px var(--sans);color:var(--muted);height:45px;line-height:1.25;text-align:center;overflow:hidden;width:100%;padding:0 1px;overflow-wrap:normal;word-break:normal}
-.knob.open{border-color:var(--pink);box-shadow:0 0 12px var(--pink-glow);background:color-mix(in srgb,var(--pink) 10%,transparent)}
-.knob.open .kn{color:var(--ink)}
-.knob.tapped{opacity:.6}
-.knob.cant{opacity:.28;filter:grayscale(1);cursor:not-allowed}
-.kgroup.engine{border-color:color-mix(in srgb,var(--pink) 35%,var(--line))}
-.kgroup.engine .label{color:var(--pink)}
-.knob.switch{justify-content:center;gap:6px;padding-top:8px}
-.kgroup.switches .kgrid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
-.knob .sw{min-width:56px;max-width:100%;overflow:hidden;text-overflow:ellipsis;height:30px;padding:0 10px;border-radius:15px;background:#2a2d33;border:1px solid var(--line);font:700 14px var(--sans);display:grid;place-items:center;white-space:nowrap}
-.knob.switch.open .sw{background:var(--pink);color:var(--panel);border-color:var(--pink)}
-.knob.cant .kv{visibility:hidden}
-/* Gold knobs: the 8 mod buttons and their two knobs, as on the Deluge, in a gold frame */
-:root{--gold:#e3b04b;--gold-glow:rgba(227,176,75,.45)}
-.frame{border-radius:14px;padding:10px 12px 8px;margin-top:14px}
-.frame > .label{margin:0 0 8px 2px}
-#gold{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 5%,var(--soft))}
-#gold > .label{color:var(--gold)}
-.goldgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-.gcol{border:1px solid transparent;border-radius:10px;padding:4px 0 2px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.gcol.on{border-color:var(--gold);box-shadow:0 0 12px var(--gold-glow);background:color-mix(in srgb,var(--gold) 12%,transparent)}
-.gled{display:flex;align-items:center;gap:6px;font:700 12px var(--mono);color:var(--muted);height:18px}
-.gled i{width:9px;height:9px;border-radius:50%;background:#3a3420;border:1px solid #5a4d2a}
-.gcol.on .gled{color:var(--gold)}
-.gcol.on .gled i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px var(--gold)}
-.gcol .knob{width:100%;pointer-events:none}
-.gcol .knob .kn{height:45px}
-.gcol .knob.none{opacity:.35}
-.gtag{font:700 10px var(--mono);letter-spacing:.08em;color:var(--gold);height:13px;line-height:13px;text-transform:uppercase}
-/* The engine's own controls, in a brighter frame */
-#special{border:2px solid var(--pink);box-shadow:0 0 14px var(--pink-glow);background:color-mix(in srgb,var(--pink) 4%,var(--soft))}
-#special > .label{color:var(--pink)}
-#special .kgroup{background:none;border:0;padding:0 0 4px}
-#special .kgroup + .kgroup{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
-/* Clip state as the hardware pads: green playing (breathing), red stopped, blue soloed, flashing while armed */
-:root{--pad-play:#2bd94a;--pad-stop:#e8322f;--pad-solo:#2f7bff}
-@keyframes breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
-@keyframes armflash{0%,49%{opacity:1}50%,100%{opacity:.08}}
-.steps{display:grid;grid-template-columns:repeat(32,1fr);gap:1px;height:16px;position:relative;margin-top:4px}
-.steps i{background:rgba(255,255,255,.07);border-radius:1px}
-.steps i.on{background:var(--c,#ff1fd6)}
-.steps .ph{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;box-shadow:0 0 6px #fff;display:none;left:0}
-#rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}
-.row{border-radius:10px;padding:8px;font-size:12.5px;background:var(--soft);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.row svg{width:100%;height:auto;display:block}
-.row b{font:600 11px var(--mono);color:var(--muted)}
-.row.sel{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink),0 0 12px var(--pink-glow)}
-.row.sel b{color:var(--pink)}
-#kitSamples{margin-top:14px}
-#kitSamples .label{margin-bottom:8px}
-.kslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
-.ksrow{display:grid;grid-template-columns:12px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;
-  padding:8px 10px;border-radius:9px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font:inherit}
-.ksled{grid-row:1/3;width:12px;height:12px;border-radius:50%;background:#2c3036}
-.ksrow.on .ksled{background:var(--pink);box-shadow:0 0 10px var(--pink-glow)}
-.ksn{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ksf{font:12px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ksrow.sel{border-color:var(--pink);box-shadow:inset 3px 0 0 var(--pink)}
-.ksrow.tapped{opacity:.6}
-
-/* Song */
-.sections{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.sections button{padding:6px 12px;font-size:13px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.clips{display:flex;flex-direction:column;gap:6px;height:52vh;overflow-y:auto}
-.clip{display:grid;grid-template-columns:10px 1fr auto auto;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);font:inherit}
-.clip .sw{width:10px;height:34px;border-radius:4px}
-.clip .cn{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clip .co{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clip .sec{font:600 12px var(--mono);color:var(--muted)}
-.clip .st{font:700 11px var(--mono);letter-spacing:.08em;border-radius:6px;padding:2px 8px;border:1px solid var(--line);color:var(--muted)}
-.clip{grid-template-columns:10px minmax(0,1fr) auto 26px 26px}
-.secpad{width:22px;height:22px;border-radius:5px;background:#000}
-.clip .led{width:22px;height:22px;border-radius:5px;background:var(--pad-stop);box-shadow:0 0 8px rgba(232,50,47,.45)}
-.clip.playing .led{background:var(--pad-play);box-shadow:0 0 10px rgba(43,217,74,.6)}
-.clip.soloing .led{background:var(--pad-solo);box-shadow:0 0 10px rgba(47,123,255,.6)}
-.clip.pending .led{animation:armflash .44s steps(1) infinite}
-.clip.playing{border-color:color-mix(in srgb,var(--pad-play) 60%,var(--line))}
-.clip.current{box-shadow:inset 4px 0 0 var(--pink)}
-.clip.tapped,.gh.tapped,.ablock.tapped,.an.tapped{opacity:.55}
-/* the launch pad at the end of a clip row: its own button once a tap on the row opens the clip */
-.clip .go{width:44px;height:40px;margin:-6px -9px;padding:0;background:transparent;border:0;border-radius:0;display:grid;place-items:center;cursor:pointer}
-.clip .go:hover .led{outline:1px solid var(--ink)}
-.songinfo{font:12px var(--mono);color:var(--muted);margin:-2px 0 10px}
-button.gh{background:transparent;border:0;border-radius:0;cursor:pointer;min-width:0}
-button.gh:hover{color:var(--pink)}
-.cell[data-i]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.nav-open .ablock{cursor:pointer}
-.nav-open .ablock:hover{opacity:1;outline:1px solid #fff}
-.nav-open .alane .an{cursor:pointer}
-.nav-open .alane .an:hover{color:var(--pink)}
-@keyframes blink{50%{opacity:.25}}
-.grid{display:grid;gap:6px;overflow:auto;height:52vh;align-content:start}
-.gh{font:600 11px var(--mono);color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px}
-.gs{font:600 11px var(--mono);color:var(--muted);display:grid;place-items:center}
-.cell{min-height:52px;border-radius:9px;border:1px solid var(--line);background:#16181c;padding:4px 6px;font:600 11px var(--sans);color:#0b0b0d;text-align:left;overflow:hidden}
-.cell.empty{background:transparent;border-style:dashed;cursor:default}
-.cell{display:flex;flex-direction:column;justify-content:space-between}
-.cell.dim{filter:brightness(.38) saturate(.7)}
-.cell.playing{box-shadow:0 0 12px var(--cg,transparent)}
-.cell.current{animation:breathe 1.2s ease-in-out infinite}
-.cell.pending{animation:armflash .44s steps(1) infinite}
-.cell .steps{height:10px;margin-top:2px}
-.cell .steps i{background:rgba(0,0,0,.25)} .cell .steps i.on{background:rgba(0,0,0,.75)}
-.arr{display:flex;flex-direction:column;gap:4px;height:52vh;overflow-y:auto;position:relative}
-.alane{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;height:34px;flex:0 0 auto}
-.alane .an{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.alane.muted .an{color:var(--muted);text-decoration:line-through}
-.atrack{position:relative;height:28px;background:#0c0d10;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.ablock{position:absolute;top:3px;bottom:3px;border-radius:4px;min-width:2px;overflow:hidden;opacity:.9}
-.ablock i{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.55)}
-.atrack{height:30px}
-.arrinfo{font:12px var(--mono);color:var(--muted);margin:-4px 0 8px}
-#arrHead{position:absolute;top:0;bottom:0;width:2px;background:#fff;display:none;pointer-events:none;box-shadow:0 0 6px #fff}
-
-/* Firmware selector: STOCK (community 1.3, no mods) or BRIBELUGE. The green dot marks what the Deluge answered as. */
-.fwbox{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 auto}
-.fwlink{font:600 11px var(--sans);color:var(--pink);text-decoration:none;white-space:nowrap;line-height:1}
-.fwlink:hover{text-decoration:underline}
-.fw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:0 0 auto}
-.fw button{border-radius:0;padding:0 11px;height:36px;font:700 11.5px var(--mono);letter-spacing:.08em;background:var(--soft);color:var(--muted);position:relative}
-.fw button + button{border-left:1px solid var(--line)}
-.fw button.on{background:var(--pink);color:var(--panel)}
-.fw button.det::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 6px var(--ok)}
-/* Stock mode: only what stock firmware can do, everything else hidden */
-#stock{display:none}
-body.stock #stock{display:block}
-body.stock .stage,body.stock #nBack,body.stock #nLeft,body.stock #nRight,body.stock #nSelect,body.stock #metro,
-body.stock #menuName,body.stock #fullText,body.stock #popupText,body.stock #rawText{display:none}
-body.stock #segsvg,body.stock #oled{display:none!important}
-body.stock .row2{height:auto;padding:0 2px 6px;display:block}
-body.stock .side{max-width:none;text-align:left}
-#bigMirror{display:flex;justify-content:center;align-items:center;background:#060607;min-height:180px}
-#bigSeg{width:100%;max-width:560px;height:auto;display:block}
-#bigOled{width:100%;max-width:960px;aspect-ratio:128/48;image-rendering:pixelated;display:none;background:#000;border-radius:6px}
-.sbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:14px}
-.sbtns button{height:52px;background:var(--soft);color:var(--ink);border:1px solid var(--line);font-size:15px}
-.sbtns button:active,.sbtns button.held{background:var(--pink);color:var(--panel);border-color:var(--pink)}
-#followHead{display:flex;align-items:baseline;gap:12px;margin:18px 2px 8px}
-#followHead .hint{margin:0}
-#followKnobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-#followKnobs .knob{touch-action:none;cursor:ns-resize}
-#followKnobs .knob.unk .kv{color:var(--muted)}
-#followKnobs .knob.absent{opacity:.3}
-#followKnobs .knob.drag{border-color:var(--pink);box-shadow:0 0 12px var(--pink-glow)}
-#stockSetup{margin-top:18px}
-#stockSetup summary{font-weight:600;color:var(--ink)}
-#stockSetup ol{margin:10px 0 0;padding-left:22px;color:var(--ink);font-size:15px}
-#stockSetup li{margin:6px 0}
-#stockSetup code{font:600 13px var(--mono);color:var(--pink)}
-.chans{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;align-items:center}
-.chans label{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
-.chans select{padding:6px 10px}
-.learn{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:10px}
-.learn div{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:6px 6px 6px 12px;font-size:14px}
-.learn small{font:12px var(--mono);color:var(--muted)}
-.learn button{padding:6px 12px;font-size:13px}
-.upsell{margin-top:16px;color:var(--muted);font-size:14px}
-.upsell a{color:var(--pink)}
-
-details{margin-top:18px} summary{color:var(--muted);cursor:pointer;font-size:14px}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:12px 0 0;font-size:14px}
-dt{color:var(--muted)} dd{margin:0;font-family:var(--mono)}
-#log{font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all;color:var(--muted);max-height:260px;overflow:auto;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:10px;margin-top:10px}
-footer{color:var(--muted);font-size:13px;margin-top:22px}
-footer a{color:var(--pink)}
-@media (max-width:900px){
-  .brand b{display:none} #tempo{min-width:70px;font-size:16px} .conn select{max-width:90px}
-  #fullText{font-size:36px;height:42px} .row2{height:80px} #hero{grid-template-columns:120px 1fr} #engine{font-size:28px}
-}
-@media (max-width:640px){
-  .row1{flex-wrap:wrap;height:auto;row-gap:6px} .nav{margin-left:0} #mirror svg{width:72px}
-}
-
-</style>
-<style data-bx="new">
+<style>
 /* BRIBERY look: pure black, hot pink, hairline rules, sharp corners, mono labels, heavy headings.
-   Every layout and show/hide rule of the classic sheet has a counterpart here (the app's JS relies on them). */
+   The app's JS relies on the layout and show/hide rules here. */
 :root{
   --bg:#000; --panel:#000; --ink:#f4f1ec; --muted:#9a9097; --line:#2a2228; --soft:#0d0a0c; --soft2:#151014;
   --pink:#ff1fd6; --pink-glow:rgba(255,31,214,.45); --accent:var(--pink);
@@ -353,34 +68,69 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
 .mode{display:flex;flex-direction:column;gap:2px}
 .mode button{padding:2px 6px;font:700 9.5px var(--mono);letter-spacing:.1em;border-radius:0;background:#000;color:var(--muted);border:1px solid var(--line)}
 .mode button.on{background:var(--pink);color:#000;border-color:var(--pink)}
-.nav{margin-left:auto}
-/* SONG: out of the clip, back to song view. Lit while song view (or the arranger) is up. Only on firmware that takes it. */
-#nSong{display:none;height:44px;padding:0 16px;border-radius:0;background:#000;border:1px solid var(--line);color:var(--ink);font:800 13px var(--mono);letter-spacing:.14em;flex:0 0 auto}
-body.nav #nSong{display:block}
-#nSong:hover{border-color:var(--pink)}
-#nSong.on{color:var(--pink);border-color:var(--pink);box-shadow:0 0 14px var(--pink-glow)}
-#nSong.tapped{opacity:.6}
-body.stock #nSong{display:none}
-#nSelect{height:44px;padding:0 22px;border-radius:0;font:800 14px var(--mono);letter-spacing:.14em}
-#nSelect:hover{box-shadow:0 0 18px var(--pink-glow)}
-.conn{display:flex;align-items:center;gap:6px}
+/* The Deluge's own buttons: a small cap that lights, its name printed under it */
+#deck{display:flex;align-items:stretch;gap:2px;flex:0 0 auto}
+#deck button{display:none;flex:0 0 auto;width:52px;height:44px;padding:5px 0 0;border:0;border-radius:0;background:none;color:#c9ccd2;flex-direction:column;align-items:center;gap:4px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;touch-action:manipulation}
+#deck i{display:grid;place-items:center;width:32px;height:22px;border-radius:5px;font:800 14px/1 var(--mono);font-style:normal;color:#8a8f98;background:linear-gradient(#33363c,#1d1f23);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px #000,0 0 0 2px #2b2d32}
+#deck i svg{width:15px;height:15px}
+#deck button:hover i{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px #000,0 0 0 2px var(--pink)}
+#deck button:active i,#deck button.tapped i{background:#1d1f23;transform:translateY(1px)}
+#deck button.on{color:#fff}
+#deck button.on i{color:#3a1500;background:linear-gradient(#ffd9a0,#ff9d3c);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 1px #000,0 0 14px rgba(255,157,60,.65)}
+#deck button:disabled{opacity:.32;cursor:default}
+#deck .gap{width:1px;margin:4px 6px;background:var(--line)}
+#deck #nBack,#deck #nLeft,#deck #nSelect,#deck #nRight,body.nav #deck #nSong,body.deck #deck button{display:flex}
+body:not(.deck) #deck .gap,body.stock #deck{display:none!important}
+#deck #nLeft,#deck #nRight{width:42px}
+/* The select knob: round, ringed in pink */
+#deck #nSelect i{width:28px;height:28px;margin:-3px 0;border-radius:50%;color:#fff;background:radial-gradient(circle at 50% 35%,#4a4d54,#1b1d21);box-shadow:0 0 0 2px var(--pink),0 0 12px var(--pink-glow)}
+#deck #nSelect{color:var(--pink)}
+#deck button.open i{color:#000;background:var(--pink);box-shadow:0 0 0 1px #000,0 0 14px var(--pink-glow)}
+/* A type's list */
+#deckMenu{position:absolute;z-index:20;background:#0b080a;border:1.5px solid var(--pink);box-shadow:0 10px 30px #000,0 0 18px var(--pink-glow);padding:10px;width:max-content;max-width:100%}
+#deckMenu .dg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#deckMenu .dg + .dg{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#deckMenu .dl{width:92px;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#deckMenu button{height:44px;padding:0 14px;background:#000;color:var(--ink);border:1px solid var(--line);font:800 12px var(--mono);letter-spacing:.06em}
+#deckMenu button:hover{border-color:var(--pink);color:var(--pink)}
+/* UPDATE */
+#update{display:flex;align-items:center;justify-content:center;background:var(--pink);min-height:44px;animation:updflash 1.2s steps(1) infinite}
+#update[hidden]{display:none}
+#update a{flex:1 1 auto;text-align:center;padding:10px 0 10px 44px;color:inherit;font:900 14px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+#update button{width:44px;height:44px;padding:0;background:none;color:inherit;font-size:22px}
+@keyframes updflash{0%,59%{background:var(--pink);color:#000}60%,100%{background:#26001f;color:var(--pink)}}
+@keyframes lockglow{0%,100%{box-shadow:0 0 6px var(--pink-glow);background:var(--pink)}50%{box-shadow:0 0 0 2px var(--pink),0 0 26px 4px var(--pink);background:#ff7be6}}
+@media (prefers-reduced-motion:reduce){#update,body.locked #nLock{animation:none!important}#update{color:#000}}
+#lockLine{position:relative;display:flex;gap:12px;align-items:center;min-width:0;height:46px}
+#lockLine #menuName{flex:1 1 auto;min-width:0}
+#lockBar{display:flex;gap:8px;align-items:center;flex:0 0 auto;min-width:0}
+body:not(.deck) #lockBar,body.stock #lockBar{display:none}
+body.stock #lockLine{height:28px}
+#lockSeg{display:flex;flex:0 0 auto;border:1px solid var(--line)}
+#lockSeg button{height:26px;padding:0 10px;border:0;border-radius:0;background:#000;color:var(--dim, #8a8f98);font:800 11px var(--mono);letter-spacing:.1em;display:flex;align-items:center;gap:5px}
+#lockSeg button svg{width:12px;height:12px}
+#nMirror{color:var(--ink)!important;background:#1b1e23!important}
+body.locked #nMirror{color:var(--dim, #8a8f98)!important;background:#000!important}
+body.locked #nLock{position:relative;z-index:1;color:#000;background:var(--pink);animation:lockglow 1.1s ease-in-out infinite}
+#lockSeg button.tapped{opacity:.6}
+#lockChip{display:none;height:26px;padding:0 10px;border-radius:0;background:#000;border:1px dashed var(--pink);color:var(--pink);font:700 11px var(--mono);letter-spacing:.06em;min-width:0;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+body.locked #lockChip{display:block}
+#lockChip.flash{background:var(--pink);color:#000}
+/* Play and the screen on one line, the select knob and the port on the next, where one line would run off the side */
+@media (min-width:641px) and (max-width:1080px){.barin .row1{flex-wrap:wrap;height:auto;row-gap:6px;padding-bottom:4px}}
+@media (max-width:900px){#deck{gap:0}#deck button{width:46px;letter-spacing:.02em}#deck .gap{margin:4px 3px}}
+@media (max-width:700px){#deck{flex:1 1 100%;justify-content:space-between}#deck button{flex:1 1 0;width:auto;min-width:0;font-size:9px;letter-spacing:0}#deck .gap{display:none}#deck i{width:26px}#lockLine{height:auto;flex-wrap:wrap;row-gap:6px}#lockBar{flex-wrap:wrap;row-gap:6px}#lockChip{max-width:100%}body.locked #lockChip{flex:1 1 100%}}
+/* The row in two where one runs off the side: SONG to SHIFT, then the track types and BACK */
+@media (max-width:1080px){#lockLine{height:auto;align-items:flex-start;padding-bottom:4px}#lockBar{padding-top:9px;flex-direction:column;align-items:flex-start}#lockChip{max-width:136px}#deck{flex:0 1 auto;flex-wrap:wrap;row-gap:4px}body.deck #deck .gap.brk{display:block!important;flex:0 0 100%;height:0;margin:0}body:not(.mixing) #bar .row2{height:auto;min-height:110px}}
+@media (max-width:700px){#deckMenu .dl{width:100%}body:not(.mixing) #bar .row2{display:block;min-height:0;padding-bottom:8px}.row2 .side{max-width:none}#lockBar{padding-top:0;flex:1 1 100%;flex-direction:row}#lockChip{max-width:200px}body.locked #lockChip{flex:0 1 auto}#deck{flex:1 1 100%;justify-content:flex-start}#deck button{flex:1 1 34px}#deck #nLeft,#deck #nRight{width:auto}}
+.conn{display:flex;align-items:center;gap:6px;margin-left:auto}
 .conn select{max-width:130px;height:40px;padding:0 10px;font-size:13px}
 .conn button{height:40px;padding:0 14px;font-size:12px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--bad);flex:0 0 auto}
 .dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)} .dot.warn{background:var(--warn)}
 
-/* firmware selector, styled like the site's New / Classic switch */
-.fwbox{display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:0 0 auto}
-.fwlink{font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pink);text-decoration:none;white-space:nowrap;line-height:1}
-.fwlink:hover{text-decoration:underline}
-.fw{display:flex;border:1.5px solid var(--pink);border-radius:0;overflow:hidden;flex:0 0 auto}
-.fw button{flex:1 1 auto;border-radius:0;padding:0 11px;height:34px;font:800 11px var(--mono);letter-spacing:.12em;background:#000;color:var(--pink);position:relative}
-.fw button + button{border-left:1.5px solid var(--pink)}
-.fw button.on{background:var(--pink);color:#000}
-.fw button.det::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 6px var(--ok)}
-
 /* readout */
-.row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;height:92px;padding:2px 0 10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;height:110px;padding:2px 0 10px}
 #menuName{font:700 13px/28px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--pink);height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fullText{font-size:50px;font-weight:900;line-height:1.08;height:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.035em;text-transform:uppercase}
 .side{text-align:right;min-width:0;max-width:44vw}
@@ -462,6 +212,7 @@ main{max-width:1600px;margin:0 auto;padding:0 var(--cx-pad) 40px}
 .frame > .label{margin:0 0 10px 2px}
 #gold{border:1px solid var(--gold);box-shadow:inset 0 3px 0 var(--gold);background:#070502}
 #gold > .label{color:var(--gold)}
+#goldHint{font-size:13px;line-height:1.4;color:var(--gold);margin:0 0 10px}
 .goldgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
 .gcol{border:1px solid transparent;border-radius:0;padding:4px 0 2px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .gcol + .gcol{border-left-color:#2a2414}
@@ -609,12 +360,11 @@ main footer a{color:var(--pink)}
 /* fit the top bar at tablet landscape: brand text only on wide screens */
 @media (min-width:1400px){ .brand b{display:block} }
 @media (max-width:1180px){
-  .row1{gap:8px} #tempo{min-width:72px;font-size:19px} .conn select{max-width:110px} #nSelect{padding:0 16px}
-  #nSong{padding:0 9px;letter-spacing:.06em;font-size:12px}
+  .row1{gap:8px} #tempo{min-width:72px;font-size:19px} .conn select{max-width:110px}
 }
 @media (max-width:900px){
   #tempo{min-width:64px;font-size:16px} .conn select{max-width:90px}
-  #fullText{font-size:36px;height:42px} .row2{height:80px} #hero{grid-template-columns:130px 1fr;gap:16px} #engine{font-size:34px}
+  #fullText{font-size:36px;height:42px} .row2{height:98px} #hero{grid-template-columns:130px 1fr;gap:16px} #engine{font-size:34px}
 }
 @media (max-width:640px){
   .row1{flex-wrap:wrap;height:auto;row-gap:8px;padding-bottom:4px} .nav{margin-left:0} #mirror svg{width:72px}
@@ -633,27 +383,22 @@ main footer a{color:var(--pink)}
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 <style>
-/* Both modes: the site pieces added to the app (intro band, beta link, in-app style switch) and the installed-app rules */
+/* The site pieces added to the app and the installed-app rules */
 .cx-fwlinks{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1}
 .cx-fwlinks .cx-beta{all:unset;cursor:pointer;font:600 11px var(--sans);color:var(--pink);white-space:nowrap;line-height:1;-webkit-tap-highlight-color:transparent}
 .cx-fwlinks .cx-beta:hover{text-decoration:underline}
 .cx-fwlinks .cx-beta:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-html[data-mode="new"] .cx-fwlinks{justify-content:center}
-html[data-mode="new"] .cx-fwlinks .cx-beta{font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.cx-fwlinks{justify-content:center}
+.cx-fwlinks .cx-beta{font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .cx-chrome{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:22px}
-.cx-chrome .bx-mode{border-radius:0}
-html[data-mode="classic"] .cx-chrome .bx-mode{border-width:1px;border-radius:8px;overflow:hidden}
 .cx-chrome .cx-beta2{all:unset;cursor:pointer;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pink);padding:6px 0;-webkit-tap-highlight-color:transparent}
 .cx-chrome .cx-beta2:hover{text-decoration:underline}
 .cx-chrome footer{margin:0!important;flex:1 1 320px}
 
-/* classic mode in the browser: room to scroll the last controls clear of the floating New / Classic switch */
-html[data-mode="classic"] main{padding-bottom:72px}
 
-/* installed app (fullscreen / standalone): no site bar, intro, site footer or floating switch; the switch is in the app's footer */
+/* installed app (fullscreen / standalone): no site bar, intro or site footer */
 @media (display-mode:standalone),(display-mode:fullscreen){
-  .bx-foot,.bx-mode-float{display:none!important}
-  html[data-mode="classic"] main{padding-bottom:40px}
+  .bx-foot{display:none!important}
 }
 
 </style>
@@ -1637,6 +1382,24 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #knobs .knob.drag,#special .knob.drag{border-color:var(--pink);box-shadow:0 0 12px var(--pink-glow)}
 .gcol .knob{pointer-events:auto;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
 .gcol .knob.none{pointer-events:none}
+/* A MIDI track: tap an empty knob, or a knob's name, for the CC list */
+.gcol .knob.pick .kn{color:var(--gold);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.gcol .knob.pick.none{pointer-events:auto;cursor:pointer;opacity:1}
+.gcol .knob.pick.none .ks{opacity:.35}
+.gcol .knob.picking{outline:1.5px solid var(--gold);box-shadow:0 0 14px var(--gold-glow)}
+#gold{position:relative}
+#ccMenu{position:absolute;z-index:15;left:12px;right:12px;background:#0b0803;border:1.5px solid var(--gold);box-shadow:0 10px 30px #000,0 0 18px var(--gold-glow);padding:10px}
+#ccMenu .ch{display:flex;align-items:center;justify-content:space-between;font:800 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+#ccMenu .cl{max-height:300px;overflow-y:auto;overscroll-behavior:contain}
+#ccMenu .cg{display:flex;flex-wrap:wrap;gap:6px}
+#ccMenu .cg + .cg{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#ccMenu .cg.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+#ccMenu button{height:44px;padding:0 12px;background:#000;color:var(--ink);border:1px solid var(--line);font:800 12px var(--mono)}
+#ccMenu .nums button{padding:0}
+#ccMenu button small{color:var(--muted);font:700 11px var(--mono);margin-left:6px}
+#ccMenu button:hover{border-color:var(--gold)}
+#ccMenu button.on{background:var(--gold);border-color:var(--gold);color:#000}
+#ccMenu button.on small{color:#000}
 .gcol .knob.drag{outline:1px solid var(--gold);box-shadow:0 0 12px var(--gold-glow)}
 </style>
 <style>
@@ -1661,10 +1424,9 @@ html[data-mode="classic"] main{padding-bottom:72px}
 #nav button.gold.on::before{background:var(--gold)}
 #nav button.stagei{color:var(--accent)}
 #nav.away button.tr{opacity:.35;pointer-events:none}
-html[data-mode="new"] #nav button{border-radius:0}
+#nav button{border-radius:0}
 body:not(.stock){padding-left:var(--navw)}
 body.stock #nav{display:none}
-html[data-mode="classic"] body:not(.stock) .bx-mode-float{left:calc(var(--navw) + 10px)}
 .navflash{animation:navflash .9s ease-out}
 @keyframes navflash{0%{box-shadow:0 0 0 3px var(--accent),0 0 26px var(--pink-glow)}100%{box-shadow:0 0 0 3px transparent,0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){.navflash{animation:none}}
@@ -1701,8 +1463,8 @@ html[data-mode="classic"] body:not(.stock) .bx-mode-float{left:calc(var(--navw) 
 #menu .mopts button.sel{background:var(--accent);color:#000;border-color:var(--accent)}
 #menu .mcol.leaf{flex-basis:320px}
 #menu .mhint{color:var(--muted);font-size:13px;margin:8px 2px 0}
-html[data-mode="new"] #menu .mcol,html[data-mode="new"] #menu .mi,html[data-mode="new"] #menu .mopts button{border-radius:0}
-html[data-mode="new"] #menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+#menu .mcol,#menu .mi,#menu .mopts button{border-radius:0}
+#menu .mi{font:700 14px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 #nav button.mnav{font-size:10px;letter-spacing:.04em;min-height:38px}
 @media (max-width:700px){#menu .mcol{flex-basis:78%} #menu .mcol.leaf{flex-basis:88%} #menu .mval{font-size:30px}}
 </style>
@@ -1868,6 +1630,73 @@ body.waiting #hero{display:none}
 @keyframes waitFlash{0%,58%{opacity:1}59%,100%{opacity:.12}}
 @media (prefers-reduced-motion:reduce){#waitc .wface,#waitc .wtxt,#hello .hface.charge,#hello .htex{animation:none}}
 </style>
+<style>
+/* MIXER: a strip per track. Top to bottom: name, mute and solo, saturation, delay, reverb, filter, pan, level fader */
+#songMix{display:none}
+body.mix #songMix{display:block}
+#songMix{border:2px solid var(--pink);color:var(--pink);font-weight:900;letter-spacing:.12em;box-shadow:0 0 14px var(--pink-glow)}
+#songMix:hover{background:var(--pink);color:#000}
+body.mixing .side,body.mixing #fullText{display:none}
+body.mixing .row2{height:auto;min-height:0;display:block;padding:2px 2px 8px}
+body.mixing .barin{max-width:none}
+body.mixing main{max-width:none}
+#mixer .phead{margin-bottom:10px}
+#mixer.card{padding-bottom:0}
+#mixStrips{display:flex;overflow-x:auto;overflow-y:hidden;border-top:1px solid var(--line);border-left:1px solid var(--line);height:var(--mixh,560px);
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
+.mst{flex:1 0 104px;max-width:190px;display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mst .mname{all:unset;box-sizing:border-box;display:block;width:100%;height:40px;padding:0 8px;border-top:4px solid var(--c);cursor:pointer;touch-action:pan-x;
+  font:800 13px/36px var(--sans);letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent}
+.mst .mname{text-transform:uppercase}
+.mst .mname:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.mst.cur .mname{color:var(--pink)}
+.mst.tapped .mname{opacity:.55}
+.mst .mbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 6px 6px}
+.mst .mbtns button{height:36px;padding:0;border-radius:0;background:#000;border:1px solid var(--line);color:var(--muted);font:800 12px var(--mono);letter-spacing:.08em}
+.mst .mbtns button.m.on{background:var(--pad-stop,#e8322f);border-color:var(--pad-stop,#e8322f);color:#000}
+.mst .mbtns button.s.on{background:var(--pad-solo,#2f7bff);border-color:var(--pad-solo,#2f7bff);color:#000}
+.mst.armed .mbtns button.m{animation:armflash .44s steps(1) infinite}
+.mc{position:relative;margin:0 6px 6px;height:38px;flex:0 0 auto;touch-action:none;cursor:ew-resize}
+.mc .mbar{position:absolute;left:0;right:0;bottom:0;height:20px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.mc .mf{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--pink) 38%,#000)}
+.mc .mh{position:absolute;top:0;bottom:0;width:5px;margin-left:-2px;background:var(--pink)}
+.mc .ml,.mc .mv{position:absolute;top:1px;line-height:15px;white-space:nowrap;pointer-events:none}
+.mc .ml{left:1px;font:700 10.5px/15px var(--mono);letter-spacing:.06em;color:var(--muted)}
+.mc .mv{right:1px;font:800 12px/15px var(--mono);color:var(--ink)}
+.mc.off .mv{color:var(--muted)}
+.mc.off .mh{background:var(--muted)}
+.mc.drag .mbar{border-color:var(--pink);box-shadow:0 0 14px var(--pink-glow)}
+.mc.drag .ml{color:var(--ink)}
+.mc.drag .mh{background:var(--pink)}
+.mc.pan .mbar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--muted)}
+.mc.filt{height:48px}
+.mc.filt .mbar{height:30px}
+.mc.filt .mh{width:9px;margin-left:-4px}
+.mc.filt .ml,.mc.filt .mv{font:700 10.5px/15px var(--mono);letter-spacing:.02em;color:var(--ink)}
+.mc.gone{visibility:hidden}
+.mlev{display:flex;justify-content:space-between;align-items:baseline;margin:0 6px;height:26px;flex:0 0 auto}
+.mlev .ml{font:700 10.5px/26px var(--mono);letter-spacing:.06em;color:var(--muted)}
+.mlev .mv{font:800 21px/26px var(--mono);letter-spacing:-.03em;color:var(--ink)}
+.mst.quiet .mlev .mv{color:var(--muted)}
+.mfad{position:relative;flex:1 1 auto;min-height:150px;margin:0 6px 6px;background:var(--soft);border:1px solid var(--line);touch-action:none;cursor:ns-resize;overflow:hidden}
+.mfad .rail{position:absolute;left:0;right:0;top:15px;bottom:15px}
+.mfad .rail::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 10%)}
+.mfad .mf{position:absolute;left:0;right:0;bottom:-15px;background:color-mix(in srgb,var(--c) 55%,#000)}
+.mfad .mh{position:absolute;left:0;right:0;height:26px;margin-bottom:-13px;background:var(--ink);box-shadow:0 0 0 1px #000}
+.mfad .mh::after{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:#000}
+.mfad.drag{border-color:var(--pink);box-shadow:0 0 14px var(--pink-glow)}
+.mfad.drag .mh{background:var(--pink)}
+.mst.quiet .mfad .mf{background:var(--line)}
+.mst.quiet .mfad .mh{background:var(--muted)}
+.mst.quiet .mfad.drag .mh{background:var(--pink)}
+.mst .mnone{flex:1 1 auto;margin:2px 6px 6px;display:grid;place-items:center;text-align:center;font:600 11px/1.5 var(--mono);color:var(--muted);border:1px dashed var(--line)}
+#mixEmpty{padding:24px 4px;color:var(--muted)}
+/* Portrait and phones: the select knob and the screen mirror give their room to the faders */
+@media (max-width:900px){body.mixing #mirror{display:none}}
+@media (max-width:700px){.mst{flex-basis:92px} body.mixing #mixer .phead button{padding:0 12px}}
+@media (max-height:700px){.mst .mname{height:34px;line-height:30px} .mst .mbtns button{height:30px} .mc{height:32px;margin-bottom:4px} .mc .mbar{height:16px} .mc.filt{height:38px} .mc.filt .mbar{height:22px}}
+</style>
 </head>
 <body data-bx-page="companion" data-bx-no-top class="waiting">
 <div id="hello" aria-hidden="true"><div class="hglow"></div><h1 class="hword bx-mega bx-glitch" data-text="BRIBELUGE">BRIBELUGE</h1><div class="hcon">CONNECTED</div><div class="hface"></div><canvas id="helloGrains"></canvas><div class="hhit"></div><div class="htex"></div></div>
@@ -1876,19 +1705,12 @@ body.waiting #hero{display:none}
 setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.className) h.hidden = true; }, 4000);
 </script>
 <nav id="nav" aria-label="Sections"><div class="nhead">NAV</div></nav>
-<div id="bar"><div class="barin">
+<div id="bar"><div id="update" hidden><a href="/bribeluge/" target="_blank" rel="noopener" id="updateText"></a><button type="button" id="updateHide" aria-label="Hide">&times;</button></div><div class="barin">
   <div class="row1">
     <a class="brand" href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener" title="Mods by Bribery">
       <span class="coin" aria-hidden="true"><span class="coin-inner"><img src="/assets/coin-front.png" alt=""><span class="edge"></span><img class="back" src="/assets/coin-back.png" alt=""></span></span>
       <b>Bribeluge <span>Glass</span></b>
     </a>
-    <div class="fwbox">
-      <div class="fw" role="group" aria-label="Firmware on the Deluge">
-        <button id="fwStock" title="Stock community firmware 1.3: screen mirror, MIDI Follow knobs, learned commands">STOCK</button>
-        <button id="fwBribes" title="Bribeluge firmware: all of Glass">BRIBELUGE</button>
-      </div>
-      <div class="cx-fwlinks"><a class="fwlink" href="/bribeluge/glass/" title="Setup steps, credits and how it talks to the Deluge">Help</a></div>
-    </div>
     <div class="group">
       <button class="tbtn" id="tPlay" aria-label="Play"><svg viewBox="0 0 20 20"><path d="M5 3 L17 10 L5 17 Z" fill="currentColor"/></svg></button>
       <button class="tbtn" id="tRec" aria-label="Record"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5" fill="currentColor"/></svg></button>
@@ -1899,13 +1721,6 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
       <canvas id="oled" width="128" height="48"></canvas>
       <div class="mode"><button id="mode7">7SEG</button><button id="modeOled">OLED</button></div>
     </div>
-    <button id="nSong" title="Leave the clip for song view, as the SONG button">SONG</button>
-    <div class="group nav">
-      <button class="tbtn" id="nBack" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M8 4 L3 9 L8 14 M3 9 H12 A5 5 0 0 1 12 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="tbtn" id="nLeft" aria-label="Select knob left"><svg viewBox="0 0 20 20"><path d="M12 4 L6 10 L12 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button id="nSelect">SELECT</button>
-      <button class="tbtn" id="nRight" aria-label="Select knob right"><svg viewBox="0 0 20 20"><path d="M8 4 L14 10 L8 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
     <div class="conn">
       <span class="dot" id="dot" title="Connection"></span>
       <select id="port" aria-label="Deluge port"></select>
@@ -1914,7 +1729,18 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
   </div>
   <div class="row2">
     <div style="min-width:0">
+      <div id="lockLine">
+    <div id="lockBar">
+      <div id="lockSeg" role="group" aria-label="Glass screen mode">
+        <button id="nMirror" title="MIRROR: Glass follows the Deluge">MIRROR</button>
+        <button id="nLock" title="LOCK: Glass stays on this page while you play something else on the Deluge. Again: back to MIRROR"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="1.5" fill="currentColor"/><path d="M7 9 V6 A3 3 0 0 1 13 6 V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>LOCK</button>
+      </div>
+      <button id="lockChip" title="What the Deluge is on. Tap to go back to MIRROR."></button>
+    </div>
+    <div id="deck" role="group" aria-label="Deluge buttons"></div>
+    <div id="deckMenu" hidden></div>
       <div id="menuName"></div>
+      </div>
       <div id="fullText">-</div>
     </div>
     <div class="side">
@@ -1970,11 +1796,16 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
     </section>
 
     <section id="song" class="card panel">
-      <div class="phead"><div class="label" id="songTitle">Song</div></div>
+      <div class="phead"><div class="label" id="songTitle">Song</div><button class="secondary" id="songMix">Mixer</button></div>
       <div class="sections" id="sections"></div>
       <div class="songinfo" id="songInfo"></div>
       <div id="songBody"></div>
       <div id="usbrSong" class="usbr" style="display:none"></div>
+    </section>
+
+    <section id="mixer" class="card panel">
+      <div class="phead"><div class="label">Mixer</div><button class="secondary" id="mixSong">Song</button></div>
+      <div id="mixStrips"></div>
     </section>
 
     <section id="track" class="card panel show">
@@ -2008,7 +1839,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
       <div id="bsawp" class="cpanel dk arc"></div>
       <div id="chipp" class="cpanel dk arc"></div>
       <div id="brashp" class="cpanel dk"></div>
-      <div id="gold" class="frame" style="display:none"><div class="label">Gold knobs</div><div class="goldgrid"></div></div>
+      <div id="gold" class="frame" style="display:none"><div class="label">Gold knobs</div><div id="goldHint" hidden></div><div class="goldgrid"></div><div id="ccMenu" hidden></div></div>
       <div id="sound" class="cpanel dk snd"></div>
       <div id="special" class="frame" style="display:none"><div class="label"></div><div class="sbody"></div></div>
       <div id="knobs"></div>
@@ -2052,8 +1883,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
   </details>
 
   <div class="cx-chrome">
-    <div class="bx-mode cx-modein" role="group" aria-label="Page style"><button type="button" data-m="new">New</button><button type="button" data-m="classic">Classic</button></div>
-  <footer>Bribeluge Glass v66 (formerly Companion) by <a href="https://www.instagram.com/thisisbribery/" target="_blank" rel="noopener">Bribery</a>. Runs entirely in your browser. <a href="/bribeluge/glass/LICENSE.txt" target="_blank" rel="noopener">PolyForm Noncommercial</a>. The screen mirror and MIDI Follow it builds on come from the <a href="/bribeluge/glass/#credits">Deluge Community firmware</a>. Not affiliated with or endorsed by Synthstrom Audible.</footer>
+    <footer><a href="/bribeluge/glass/">Glass v67: help and info</a></footer>
   </div>
 </main>
 
@@ -2063,9 +1893,11 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
 // 3 <hi> <lo> move the browser there, 4 press SELECT, 5 press BACK, 6 <marker> <hi> <lo> drag a waveform marker,
 // 7 <x> <y> open a shortcut pad's setting, 8 <cmd> top bar (0 play, 1 record, 2 select, 3 back, 4 left, 5 right),
 // 9 <hi> <lo> launch or stop a session clip, 10 <section> launch a section, 13 <id> <hi> <lo> move a BRUNO106 panel
-// control, 14 <id> <hi> <lo> a BROPHET one.
+// control, 14 <id> <hi> <lo> a BROPHET one. From v1.81: 31 <kind> <..> open a clip, 32 mirror / lock, 33 <button> <how> the
+// Deluge's buttons, 34 <button> <knob> <cc> a CC on a MIDI track's gold knob, 35 <from> ask for CC names, 36 to 38 the mixer.
 // In: 0x42 STATE, 0x43 KIT_ROWS, 0x44 TEXT, 0x45 PICKER, 0x46 BROWSER, 0x47 BROWSER_SEL, 0x48 WAVEFORM, 0x49 PLAYHEAD,
-// 0x4A PARAMS, 0x4B TRANSPORT, 0x4C OUTPUTS, 0x4D CLIPS, 0x4E ARRANGER, 0x4F ARRANGER_POS, 0x5C USB, 0x5D FEATURES (v1.72+), 0x56 PANEL (BRUNO106 / BROPHET / WAVE / TRIBE / CYC / LXR / GIN), 0x57 WTABLE, 0x58 WTPOS.
+// 0x4A PARAMS, 0x4B TRANSPORT, 0x4C OUTPUTS, 0x4D CLIPS, 0x4E ARRANGER, 0x4F ARRANGER_POS, 0x5C USB, 0x5D FEATURES (v1.72+), 0x56 PANEL (BRUNO106 / BROPHET / WAVE / TRIBE / CYC / LXR / GIN), 0x57 WTABLE, 0x58 WTPOS,
+// 0x5E LOCK, 0x5F MIXER, 0x60 SHOW MIXER, 0x61 CC NAMES (v1.81).
 // Display mirror: 00 <2 keep alive | 3 force | 5 OLED view, hardware display untouched (v1.71+)> out, 0x41 7-seg digits / 0x40 OLED frame in. 4 (swap) is never sent.
 var HDR = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x02];
 
@@ -2443,7 +2275,78 @@ function oledViewCheck() {
 }
 
 
-function tx(bytes) { if (output) output.send(HDR.concat(bytes, [0xF7])); }
+function tx(bytes) {
+  // Locked away from the hardware: these open a screen on the Deluge for the sound IT edits, not the one Glass shows.
+  // 06 marker drag, 07 SHIFT + pad, 0B kit row sample, 18 touch + open setting, 19/1A menu, 1C open setting, 1D pick
+  if (lockAway() && bytes[0] === 0x03 && [0x06, 0x07, 0x0B, 0x18, 0x19, 0x1A, 0x1C, 0x1D].indexOf(bytes[1]) >= 0) {
+    lockChipFlash("UNLOCK TO OPEN ON THE DELUGE");
+    return;
+  }
+  if (output) output.send(HDR.concat(bytes, [0xF7]));
+}
+
+// ---- MIRROR / LOCK. MIRROR follows the Deluge; LOCK keeps Glass on the page it shows. On a track the firmware
+// (LOCK 0x5E, Bribeluge v1.74+) sends that track's state and takes Glass's edits for it, whatever the hardware is on.
+var lockOn = false, lockStage = "track", lockFw = false, lockFwState = null, lockFlashUntil = 0;
+function lockAway() {
+  if (!lockOn || lockStage !== "track" || !lockFwState || !lockFwState.locked) return false;
+  var hwView = transport ? transport.view : 4;
+  return lockFwState.index !== outputsCurrent || (hwView >= 1 && hwView <= 3);
+}
+function lockWhere() {
+  var hwView = transport ? transport.view : 4;
+  if (picker) return "PICKER OPEN";
+  if (browser) return "BROWSER OPEN";
+  if (menuOpen()) return "MENU OPEN";
+  if (wave) return "SAMPLE VIEW";
+  if (hwView >= 1 && hwView <= 3) return hwView === 3 ? "ARRANGER" : "SONG VIEW";
+  var o = (typeof outputs !== "undefined" && outputs) ? outputs[outputsCurrent] : null;
+  return o && o.name ? String(o.name).toUpperCase() : "A TRACK";
+}
+function lockChipShow() {
+  var chip = $("lockChip");
+  if (!chip || Date.now() < lockFlashUntil) return;
+  chip.textContent = "DELUGE: " + lockWhere();
+}
+function lockChipFlash(text) {
+  var chip = $("lockChip");
+  if (!chip) return;
+  lockFlashUntil = Date.now() + 1600;
+  chip.textContent = text;
+  chip.classList.add("flash");
+  setTimeout(function () { chip.classList.remove("flash"); lockFlashUntil = 0; lockChipShow(); }, 1600);
+}
+function setLockOn(on) {
+  lockOn = on;
+  document.body.classList.toggle("locked", on);
+  updateStage();
+}
+function toggleLock() {
+  if (lockOn) {
+    if (lockFw && lockStage === "track") tx([0x03, 0x20, 0]);
+    lockFwState = null;
+    setLockOn(false);
+    return;
+  }
+  // Only Glass's own pages lock: a menu, picker, browser or waveform belongs to the Deluge
+  var here = stageNow === "vpick" ? "track" : stageNow;
+  if (here !== "track" && here !== "song" && here !== "mixer") { lockChipFlash("CLOSE IT ON THE DELUGE FIRST"); return; }
+  lockStage = here;
+  if (here === "track" && lockFw && state && state.track !== 0x3FFF) {
+    tx([0x03, 0x20, 1, (state.track >> 7) & 0x7F, state.track & 0x7F, state.row & 0x7F]);
+  }
+  setLockOn(true);
+}
+function lockMessage(m) {
+  lockFw = true;
+  lockFwState = m;
+  // The firmware let go (the track or song went away, or a new page subscribed): back to MIRROR
+  if (lockOn && lockStage === "track" && !m.locked) {
+    setLockOn(false);
+    if (m.dropped) lockChipFlash("LOCK RELEASED");
+  }
+  lockChipShow();
+}
 
 // ---- Follow the Deluge: when the hardware changes what the stage shows, put the right part of it on screen, so nothing
 // needs scrolling to find. A menu, browser, waveform or song view opens at the top, its selection in view. The track
@@ -2543,7 +2446,7 @@ function keepMain() { if (stageNow === "track" && performance.now() < mainUntil)
 // is lit as the page scrolls. A menu, browser, waveform or song view on the stage is listed above them.
 var NAV_KNOB = { "Oscillators": "OSC", "Filters": "FILTER", "Envelope 1": "ENV 1", "Envelope 2": "ENV 2", "Voice": "VOICE",
   "Effects": "FX", "LFOs": "LFO" };
-var NAV_STAGE = { vpick: "PICK", menu: "MENU", picker: "PICK", browser: "BROWSE", wave: "WAVE", song: "SONG" };
+var NAV_STAGE = { vpick: "PICK", menu: "MENU", picker: "PICK", browser: "BROWSE", wave: "WAVE", song: "SONG", mixer: "MIXER" };
 var navKey = "", navEls = [], navPinned = null, navPinUntil = 0, navRaf = 0;
 function shown(el) { return !!el && el.style.display !== "none" && el.getClientRects().length > 0; }
 // The sections the track has, in page order (measured with the track showing, else by what it holds)
@@ -2732,15 +2635,24 @@ function menuNavKey() {
 var picker = null, browser = null, wave = null, transport = null;
 function updateStage() {
   var view = transport ? transport.view : 4;
-  var which = picker ? "picker" : browser ? "browser" : vpOn() ? "vpick" : menuOpen() ? "menu" : wave ? "wave" : (view >= 1 && view <= 3) ? "song" : "track";
+  var which = picker ? "picker" : browser ? "browser" : vpOn() ? "vpick" : menuOpen() ? "menu" : wave ? "wave" : (view >= 1 && view <= 3) ? (mixOpen && canMix() ? "mixer" : "song") : "track";
+  // LOCK: the page stays put. Glass's own type picker still opens; the Deluge's menus, pickers, browsers and
+  // waveform stay on the Deluge (the chip says so)
+  var asked = (picker || browser) && (deckSeen || Date.now() - deckAsked < 5000);
+  if (deckSeen && !asked) deckAsked = Date.now(); // One can lead to another (type, category, presets)
+  deckSeen = !!asked;
+  if (lockOn && !asked) which = vpOn() ? "vpick" : lockStage === "mixer" && !canMix() ? "song" : lockStage;
+  lockChipShow();
+  deckShow();
   leaveStage(which);
-  ["picker", "browser", "vpick", "menu", "wave", "song", "track"].forEach(function (id) {
+  ["picker", "browser", "vpick", "menu", "wave", "song", "mixer", "track"].forEach(function (id) {
     var el = $(id), on = id === which;
     if (el.classList.contains("show") !== on) el.classList.toggle("show", on);
   });
   if (which === "vpick") renderVpick();
   if (which === "wave") drawWave();
   if (which === "song") renderSong();
+  mixShow(which === "mixer");
   followStage(which);
   navSoon();
 }
@@ -5851,8 +5763,15 @@ var GOLD_TAGS = { "6,0": "Custom 1", "7,1": "Custom 2", "7,0": "Custom 3" };
 var goldCols = null;
 function showGold(g) {
   var box = $("gold");
-  if (!g.open) { box.style.display = "none"; return; }
+  goldLast = g;
+  if (!g.open) { ccMenu(-1); box.style.display = "none"; return; }
   box.style.display = "";
+  var picks = !!g.midi && fwLevel >= 4; // Firmware that takes a CC for a knob from here
+  // A new MIDI track has no CCs on its knobs: show them empty, and say how to fill them
+  $("goldHint").hidden = !(picks || (g.midi && g.knobs.some(function (k) { return k.none; })));
+  $("goldHint").textContent = picks ? "Tap an empty knob to give it a CC, or a knob's name to change it"
+    : "To put a CC on a knob, on the Deluge: press its button (1 to 8), hold the gold knob down and turn SELECT";
+  if (ccAt >= 0 && (!picks || ccTrack !== ccTrackNow())) ccMenu(-1); // Another track is up
   var grid = box.querySelector(".goldgrid");
   if (!goldCols) {
     goldCols = [];
@@ -5879,6 +5798,7 @@ function showGold(g) {
     colEl.classList.toggle("on", g.mode === c);
     var knobsEl = colEl.querySelectorAll(".knob");
     for (var u = 0; u < 2; u++) {
+      g.knobs[c * 2 + u].pick = picks; g.knobs[c * 2 + u].num = g.ccs ? g.ccs[c * 2 + u] : 127;
       goldDev[c * 2 + (1 - u)] = g.knobs[c * 2 + u];
       renderGold(c, 1 - u);
     }
@@ -5890,25 +5810,27 @@ function showGold(g) {
 var goldDev = [], goldHold = [], goldLocal = [], goldDirty = {}, goldTimer = 0, goldDragEnd = 0;
 function goldEl(button, which) { return goldCols ? goldCols[button].querySelectorAll(".knob")[1 - which] : null; }
 function goldHeld(i) { return goldHold[i] === Infinity || (goldHold[i] || 0) > performance.now(); }
-function goldRange(e) { return e.cable ? [-192, 64] : [-64, 64]; }
+// On a MIDI track the knobs hold CCs (flag 8), shown as they're sent: 0 to 127.
+function goldRange(e) { return e.cable ? [-192, 64] : [-64, e.cc ? 63 : 64]; }
 function goldKnobPos(e) { return e.cable ? Math.round(e.pos * 256 / 127) - 192 : e.pos - 64; }
 function goldDraw(el, e, kp) {
   var pos = e.cable ? Math.round((kp + 192) * 127 / 256) : Math.min(127, kp + 64);
-  var v = Math.round((kp + 64) / 128 * 50) - (e.bipolar && !e.cable ? 25 : 0); // As the Deluge shows it
+  var v = e.cc ? pos : Math.round((kp + 64) / 128 * 50) - (e.bipolar && !e.cable ? 25 : 0); // As the Deluge shows it
   el.querySelector(".ks").innerHTML = knobSvg(pos, e.bipolar, "#e3b04b");
   el.querySelector(".kv").textContent = (e.bipolar && v > 0 ? "+" : "") + v;
 }
 function renderGold(button, which) {
   var i = button * 2 + which, e = goldDev[i], el = goldEl(button, which); if (!e || !el) return;
   var held = goldHeld(i) && !e.none;
-  var key = (held ? "held" : e.pos + ":" + e.value) + ":" + e.bipolar + ":" + e.cable + ":" + e.none + ":" + e.name;
+  var key = (held ? "held" : e.pos + ":" + e.value) + ":" + e.bipolar + ":" + e.cable + ":" + e.none + ":" + e.cc + ":" + e.pick + ":" + e.name;
   if (el.getAttribute("data-k") === key) return;
   el.setAttribute("data-k", key);
   if (!held) {
     el.querySelector(".ks").innerHTML = knobSvg(e.none ? 0 : e.pos, e.bipolar, "#e3b04b");
     el.querySelector(".kv").textContent = e.none ? "" : (e.bipolar && e.value > 0 ? "+" : "") + e.value;
   }
-  el.querySelector(".kn").textContent = e.name; // As the Deluge's OLED names it
+  el.querySelector(".kn").textContent = e.none && e.pick ? "+ CC" : e.name; // As the Deluge's OLED names it
+  el.classList.toggle("pick", !!e.pick);
   el.classList.toggle("none", e.none);
   el.title = e.none ? "" : "Drag up or down to turn";
 }
@@ -5921,8 +5843,79 @@ function goldSend(i, kp) {
     Object.keys(d).forEach(function (k) { var q = d[k] + 8192; tx([0x03, 0x11, k >> 1, k & 1, (q >> 7) & 0x7F, q & 0x7F]); });
   }, 25);
 }
+// ---- A CC for a MIDI track's gold knob (03 22 <button> <knob> <cc>, numbered as the Deluge does: 120 pitch bend, 121
+// channel pressure, 122 mod wheel, 127 none). The names come from the track's MIDI device file, a part at a time
+// (03 23 <from>, answered by 0x61); a device can hide the CCs it has no name for, as its own list on the Deluge does.
+var goldLast = null, ccAt = -1, ccTrack = "", ccNames = {}, ccHide = false, ccNext = 127, ccAsk = 0, ccTries = 0;
+var CC_OWN = [[127, "None"], [120, "Pitch bend"], [122, "Mod wheel"], [121, "Channel pressure"]];
+function ccTrackNow() { var o = outputs && outputs[outputsCurrent]; return lockOn ? "lock" : outputsCurrent + ":" + (o ? o.name : ""); }
+function ccWant(from) {
+  clearTimeout(ccAsk); ccNext = from;
+  if (from > 119 || ccAt < 0) return;
+  tx([0x03, 0x23, from]);
+  ccAsk = setTimeout(function () { if (++ccTries < 4) ccWant(from); }, 700); // The Deluge had no room to answer
+}
+function ccMenu(i) {
+  var box = $("ccMenu");
+  if (goldCols) goldCols.forEach(function (c) { c.querySelectorAll(".knob").forEach(function (k) { k.classList.remove("picking"); }); });
+  clearTimeout(ccAsk);
+  if (i < 0 || i === ccAt) { ccAt = -1; box.hidden = true; box.innerHTML = ""; return; }
+  ccAt = i; ccTrack = ccTrackNow(); ccNames = {}; ccHide = false; ccTries = 0;
+  ccDraw(); box.hidden = false;
+  var el = goldEl(i >> 1, i & 1); el.classList.add("picking");
+  box.style.top = el.offsetTop + el.offsetHeight + 4 + "px"; // Under its knob, over the ones below
+  ccWant(0);
+  box.scrollIntoView({ block: "nearest" });
+}
+function ccDraw() {
+  var box = $("ccMenu"), e = goldDev[ccAt], old = box.querySelector(".cl"), top = old ? old.scrollTop : 0;
+  if (!e) return;
+  box.innerHTML = '<div class="ch"><span></span><button type="button" aria-label="Close">&times;</button></div><div class="cl"></div>';
+  box.querySelector(".ch span").textContent = "Button " + ((ccAt >> 1) + 1) + ", " + (ccAt & 1 ? "upper" : "lower") + " knob";
+  box.querySelector(".ch button").onclick = function () { ccMenu(-1); };
+  var list = box.querySelector(".cl"), named = [], nums = [];
+  for (var c = 0; c < 120; c++) {
+    if (c === 1) continue; // The mod wheel, with its own button
+    if (ccNames[c]) named.push([c, ccNames[c], c]); else if (!ccHide || c === e.num) nums.push([c, String(c)]);
+  }
+  [[CC_OWN, ""], [named, ""], [nums, " nums"]].forEach(function (p) {
+    if (!p[0].length) return;
+    var g = document.createElement("div"); g.className = "cg" + p[1];
+    p[0].forEach(function (o) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = o[1]; b.dataset.cc = o[0];
+      if (o[2] !== undefined) { var n = document.createElement("small"); n.textContent = o[2]; b.appendChild(n); }
+      b.classList.toggle("on", (e.none ? 127 : e.num) === o[0]);
+      b.onclick = function () {
+        var at = ccAt, same = ccTrack === ccTrackNow();
+        ccMenu(-1);
+        if (at >= 0 && same) tx([0x03, 0x22, at >> 1, at & 1, o[0]]);
+      };
+      g.appendChild(b);
+    });
+    list.appendChild(g);
+  });
+  list.scrollTop = top;
+}
+function showCcNames(m) {
+  if (ccAt < 0 || m.from !== ccNext) return; // Closed since, or an answer that came twice
+  m.names.forEach(function (n) { ccNames[n[0]] = n[1]; });
+  ccHide = m.hide; ccTries = 0;
+  if (m.names.length || m.hide) ccDraw();
+  ccWant(m.next);
+}
+document.addEventListener("pointerdown", function (e) {
+  if (ccAt >= 0 && !e.target.closest("#ccMenu") && !e.target.closest(".knob.pick")) ccMenu(-1);
+});
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ccAt >= 0) ccMenu(-1); });
 function goldTouch(el, button, which) {
   var i = button * 2 + which, drag = null;
+  el.addEventListener("click", function (ev) {
+    var e = goldDev[i];
+    var hit = document.elementFromPoint(ev.clientX, ev.clientY); // (the drag has the pointer, so ev.target is the knob)
+    if (!e || !e.pick || !(e.none || (hit && hit.closest(".kn"))) || performance.now() - goldDragEnd < 400) return;
+    ev.stopPropagation(); // Not a press of its mod button
+    ccMenu(i);
+  });
   el.addEventListener("pointerdown", function (ev) {
     var e = goldDev[i];
     if (!e || e.none || (ev.pointerType === "mouse" && ev.button !== 0)) return;
@@ -5974,11 +5967,359 @@ function showTransport(t) {
   $("tempo").innerHTML = (bpm >= 1000 || bpm % 1 === 0 ? String(Math.round(bpm)) : bpm.toFixed(2).replace(/0$/, "")) +
     "<small>BPM</small>";
   // SONG shows on firmware that can leave a clip from here (v1.59 on), lit while song view or the arranger is up
-  var hadNav = document.body.classList.contains("nav");
+  var hadNav = document.body.classList.contains("nav"), hadMix = document.body.classList.contains("mix");
+  document.body.classList.toggle("mix", canMix()); // The MIXER button, on firmware that has the mixer
   document.body.classList.toggle("nav", !!t.nav);
-  $("nSong").classList.toggle("on", t.view >= 1 && t.view <= 3);
-  if (t.view !== prevView) updateStage();
+  deckShow();
+  if (t.view !== prevView || hadMix !== canMix()) updateStage();
   else if (hadNav !== !!t.nav) renderSong();
+}
+
+// ---- The Deluge's buttons (host 03 21, firmware feature level 3), in the order they have on it: SONG and CLIP, the
+// select knob with SHIFT, the track types, then BACK, UNDO and REDO. SONG and CLIP go there from anywhere, menus and
+// browsers included. A track type opens a small list: a new track, or this one, plain, from presets, or by type. Lit
+// as on the Deluge. Older firmware has SONG, SELECT and BACK only.
+function deckArt(d) { return '<svg viewBox="0 0 20 20"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+var DECK = [
+  { id: "nSong", name: "SONG", n: 0, tip: "Song view, from anywhere. In song view: the arranger, and back" },
+  { id: "nClip", name: "CLIP", n: 1, tip: "The clip you were in, from anywhere" }, 0,
+  { id: "nLeft", name: "", top: 4, art: "M12 4 L6 10 L12 16", tip: "Select knob left" },
+  { id: "nSelect", name: "SELECT", top: 2, n: 10, art: "M10 10 L10 4.5", tip: "Press the select knob. SHIFT first: the Deluge's settings" },
+  { id: "nRight", name: "", top: 5, art: "M8 4 L14 10 L8 16", tip: "Select knob right" },
+  { id: "nShift", name: "SHIFT", tip: "Then SELECT: the Deluge's settings" }, null,
+  { id: "nSynth", name: "SYNTH", n: 2, type: 0, types: "Synth types" }, { id: "nKit", name: "KIT", n: 3, type: 1, types: "Drum machines" },
+  { id: "nMidi", name: "MIDI", n: 4, type: 2 }, { id: "nCv", name: "CV", n: 5, type: 3 },
+  { id: "nAudio", name: "AUDIO", n: 6, type: 4 }, 0,
+  { id: "nBack", name: "BACK", n: 7, art: "M16 10 H4 M9 5 L4 10 L9 15", tip: "Out of a menu, a level at a time, then to song view" },
+  { id: "nUndo", name: "UNDO", n: 8, art: "M7 4 L3 8 L7 12 M3 8 H12 A4 4 0 0 1 12 16 H8", tip: "Undo the last change" },
+  { id: "nRedo", name: "REDO", n: 9, art: "M13 4 L17 8 L13 12 M17 8 H8 A4 4 0 0 0 8 16 H12", tip: "Redo" }];
+// What a type is wanted for, as the firmware numbers it
+var HOW = { THIS: 0, TYPES: 1, PRESETS: 2, NEW: 3, NEW_TYPES: 4, NEW_PRESETS: 5 };
+var deckShift = false, deckOpen = null, deckBusy = 0, deckAsked = 0, deckSeen = false;
+function hasDeck() { return fwLevel >= 3 && fwMode !== "stock"; }
+function deckBuild() {
+  DECK.forEach(function (b) {
+    var e = document.createElement(b ? "button" : "span");
+    if (!b) { e.className = b === null ? "gap brk" : "gap"; $("deck").appendChild(e); return; }
+    e.id = b.id; e.type = "button"; e.title = b.tip || "";
+    if (!b.name) e.setAttribute("aria-label", b.tip);
+    e.innerHTML = "<i></i><span>" + (b.name || "&nbsp;") + "</span>";
+    if (b.art) e.firstChild.innerHTML = deckArt(b.art);
+    e.onclick = function () { deckTap(b, e); };
+    $("deck").appendChild(e);
+  });
+  deckShow();
+}
+function deckTap(b, el) {
+  if (b.id === "nShift") { deckShift = !deckShift; deckShow(); return; }
+  if (b.type !== undefined) { deckMenu(deckOpen === b ? null : b, el); return; }
+  deckMenu(null);
+  flashTap(el);
+  if (b.id === "nSelect" && deckShift && hasDeck()) tx([0x03, 0x21, b.n, 1]);
+  else if (b.top !== undefined) tx([0x03, 0x08, b.top]);
+  else if ((b.id === "nSong" || b.id === "nBack") && mixOpen && stageNow === "mixer" && !lockOn) openMixer(false); // Out of the mixer first
+  else if (hasDeck()) tx([0x03, 0x21, b.n, 0]);
+  else tx([0x03, 0x08, b.id === "nSong" ? 6 : 3]);
+  deckShift = false;
+  deckShow();
+}
+// The list under a track type. MIDI, CV and AUDIO in song view have one thing to do, so they just do it
+function deckMenu(b, el) {
+  var box = $("deckMenu");
+  deckOpen = null;
+  box.hidden = true; box.innerHTML = "";
+  if (b) {
+    var view = transport ? transport.view : 4, o = outputs[outputsCurrent], type = o ? o.type : -1;
+    // A clip is up, on a track that can change type
+    var here = view >= 4 && view <= 7 && type !== 4 && b.type !== 4, name = b.name;
+    var rows = [["New track", [["New " + name, HOW.NEW]].concat(b.types ? [["From presets", HOW.NEW_PRESETS], [b.types, HOW.NEW_TYPES]] : [])]];
+    var mine = b.types ? [["Presets", HOW.PRESETS], [b.types, HOW.TYPES]] : [];
+    if (type !== b.type) mine.unshift(["Change to " + name, HOW.THIS]);
+    if (here && mine.length) rows.unshift(["This track", mine]);
+    if (rows.length === 1 && rows[0][1].length === 1) { deckSend(b, rows[0][1][0][1], el); return; }
+    deckOpen = b;
+    rows.forEach(function (r) {
+      var g = document.createElement("div"); g.className = "dg";
+      g.innerHTML = '<span class="dl"></span>'; g.firstChild.textContent = r[0];
+      r[1].forEach(function (c) {
+        var x = document.createElement("button"); x.type = "button"; x.textContent = c[0]; x.dataset.how = c[1];
+        x.onclick = function () { deckSend(b, c[1], el); };
+        g.appendChild(x);
+      });
+      box.appendChild(g);
+    });
+    box.style.left = "0"; // Measured with the whole line to spread over
+    box.hidden = false;
+    // Under its button, kept on the page
+    var line = $("lockLine").getBoundingClientRect(), at = el.getBoundingClientRect(), w = box.offsetWidth;
+    box.style.left = Math.max(0, Math.min(at.left - line.left, line.width - w)) + "px";
+    box.style.top = at.bottom - line.top + 4 + "px";
+  }
+  deckShow();
+}
+function deckSend(b, how, el) {
+  deckMenu(null);
+  if (Date.now() - deckBusy < 700) return; // A double tap isn't two tracks
+  deckBusy = Date.now();
+  if (how !== HOW.THIS && how !== HOW.NEW) deckAsked = Date.now(); // A picker or browser is coming: shown under LOCK too
+  flashTap(el);
+  tx([0x03, 0x21, b.n, how]);
+}
+document.addEventListener("pointerdown", function (e) {
+  if (deckOpen && !e.target.closest("#deckMenu") && !e.target.closest("#" + deckOpen.id)) deckMenu(null);
+});
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && deckOpen) deckMenu(null); });
+function deckShow() {
+  if (lockOn && fwLevel >= 0 && !hasDeck()) setLockOn(false); // Another Deluge, on firmware that can't lock
+  var view = transport ? transport.view : 4, over = !!(picker || browser || menuOpen());
+  // The track the Deluge is on, which under LOCK isn't the one on this page
+  var o = outputs && outputs[outputsCurrent], type = o ? o.type : state ? state.outType : -1;
+  document.body.classList.toggle("deck", hasDeck());
+  DECK.forEach(function (b) {
+    if (!b) return;
+    var e = $(b.id), on = false;
+    if (b.id === "nSong") on = view >= 1 && view <= 3;
+    else if (b.id === "nClip") on = view >= 4 && view <= 7;
+    else if (b.id === "nShift") on = deckShift;
+    else if (b.type !== undefined) {
+      on = view >= 4 && view <= 7 && type === b.type;
+      e.classList.toggle("open", deckOpen === b);
+      e.setAttribute("aria-expanded", deckOpen === b);
+      e.title = b.name + (b.types ? " tracks: new, presets, " + b.types.toLowerCase() : " tracks");
+    }
+    else if (b.id === "nUndo" || b.id === "nRedo") e.disabled = over; // The Deluge's BACK would close what's open instead
+    e.classList.toggle("on", on);
+  });
+}
+
+// ---- Mixer: a strip per track, from the song page's MIXER button. The Deluge sends MIXER (0x5F) while this page is
+// open and takes moves back. Faders and bars move from where they are, never jump to the finger; slide off across the
+// control for finer moves; double tap goes back to the default. A move changes the track in every one of its clips.
+var MIX = { LEVEL: 0, PAN: 1, HPF: 2, LPF: 3, REVERB: 4, DELAY: 5, SAT: 6 };
+var mixOpen = false, mixOn = false, mixVals = {}, mixEls = {}, mixKey = "", mixHold = {}, mixDirty = {}, mixTimer = 0;
+function canMix() { return !!(transport && transport.mix) && fwMode !== "stock"; }
+function openMixer(on) {
+  mixOpen = on;
+  if (lockOn && (lockStage === "song" || lockStage === "mixer")) lockStage = on ? "mixer" : "song";
+  updateStage();
+}
+function mixShow(on) {
+  document.body.classList.toggle("mixing", on);
+  if (on) { mixBuild(); mixFit(); }
+  if (on === mixOn) return;
+  mixOn = on;
+  tx([0x03, 0x24, on ? 2 : 0]); // 2 = every strip, now
+}
+// The strips fill the room below the top bar
+function mixFit() {
+  if (!$("mixer").classList.contains("show")) return;
+  var top = $("mixStrips").getBoundingClientRect().top + window.scrollY;
+  $("mixStrips").style.setProperty("--mixh", Math.max(430, window.innerHeight - top - 12) + "px");
+}
+window.addEventListener("resize", mixFit);
+function mixMessage(m) {
+  Object.keys(mixVals).forEach(function (t) { if (+t >= m.count) delete mixVals[t]; });
+  var now = Date.now();
+  m.strips.forEach(function (st) {
+    var had = mixVals[st.track];
+    // A control under a finger, or just let go, keeps the finger's value: the Deluge's answer to it is still coming
+    if (had) st.v = st.v.map(function (v, c) { return mixHold[st.track + ":" + c] > now ? had.v[c] : v; });
+    mixVals[st.track] = st;
+  });
+  mixBuild();
+}
+function mixBuild() {
+  if (!$("mixer").classList.contains("show")) return;
+  // Left to right as the grid's columns: the first track is the rightmost
+  var order = [];
+  for (var i = outputs.length - 1; i >= 0; i--) if (mixVals[i]) order.push(i);
+  var key = order.map(function (t) {
+    var o = outputs[t];
+    return [t, o.type, o.name, mixVals[t].flags & 7].join(":");
+  }).join("|");
+  if (key !== mixKey || !$("mixStrips").children.length) {
+    mixKey = key; mixEls = {};
+    var box = $("mixStrips"); box.innerHTML = "";
+    if (!order.length) box.innerHTML = '<div id="mixEmpty">No tracks yet</div>';
+    order.forEach(function (t) { box.appendChild(mixStrip(t)); });
+    mixFit();
+  }
+  mixDraw();
+}
+function mixStrip(t) {
+  var o = outputs[t], flags = mixVals[t].flags, el = document.createElement("div"), E = { root: el, ctl: {} };
+  el.className = "mst"; el.style.setProperty("--c", rgb(o));
+  var nm = document.createElement("button"); nm.type = "button"; nm.className = "mname";
+  nm.textContent = o.name || (o.type === 2 ? "MIDI" : o.type === 3 ? "CV" : "Track " + (t + 1)); nm.title = "Open " + nm.textContent;
+  nm.onclick = function () {
+    if (transport && transport.view === 3) { if (arranger && arranger.lanes[t] && arranger.lanes[t].length) openInstance(t, 0, el); return; }
+    var c = trackClip(t); if (c >= 0) openClip(c, el);
+  };
+  el.appendChild(nm);
+  var btns = document.createElement("div"); btns.className = "mbtns";
+  [["m", "M", "Mute", 0], ["s", "S", "Solo", 1]].forEach(function (b) {
+    var x = document.createElement("button"); x.type = "button"; x.className = b[0]; x.textContent = b[1];
+    x.title = b[2]; x.setAttribute("aria-label", b[2] + " " + nm.textContent);
+    x.onclick = function () { tx([0x03, 0x26, t, b[3]]); };
+    btns.appendChild(x); E[b[0]] = x;
+  });
+  el.appendChild(btns);
+  mixEls[t] = E;
+  if (!(flags & 1)) {
+    var none = document.createElement("div"); none.className = "mnone";
+    none.textContent = o.type === 2 ? "MIDI" : o.type === 3 ? "CV" : "NO CLIP";
+    el.appendChild(none);
+    return el;
+  }
+  [[MIX.SAT, "SAT", "Saturation"], [MIX.DELAY, "DELAY", "Delay"], [MIX.REVERB, "REV", "Reverb"]].forEach(function (b) { el.appendChild(mixBar(t, E, b[0], b[1], b[2])); });
+  el.appendChild(mixFilter(t, E, flags));
+  el.appendChild(mixBar(t, E, MIX.PAN, "PAN", "Pan"));
+  var f = document.createElement("div"); f.className = "mfad"; f.title = "Level";
+  f.innerHTML = '<div class="rail"><div class="mf"></div><div class="mh"></div></div>';
+  var lv = document.createElement("div"); lv.className = "mlev"; lv.innerHTML = '<span class="ml">LEVEL</span><span class="mv"></span>';
+  el.appendChild(lv); E.lev = lv.querySelector(".mv");
+  E.ctl[MIX.LEVEL] = f;
+  mixDrag(t, f, true, function () { return MIX.LEVEL; });
+  el.appendChild(f);
+  return el;
+}
+function mixBar(t, E, c, label, title) {
+  var b = document.createElement("div"); b.className = "mc" + (c === MIX.PAN ? " pan" : ""); b.title = title;
+  b.innerHTML = '<div class="mbar"><div class="mf"></div><div class="mh"></div></div><span class="ml">' + label + '</span><span class="mv"></span>';
+  E.ctl[c] = b;
+  mixDrag(t, b, false, function () { return c; });
+  return b;
+}
+// One bar, two ends: the high pass comes in from the left, the low pass from the right, the lit part is what's heard
+function mixFilter(t, E, flags) {
+  var b = document.createElement("div"), hp = (flags & 2) !== 0, lp = (flags & 4) !== 0;
+  b.className = "mc filt" + (hp || lp ? "" : " gone"); b.title = "Filter: high pass from the left, low pass from the right";
+  b.innerHTML = '<div class="mbar"><div class="mf"></div>' + (hp ? '<div class="mh h"></div>' : "") + (lp ? '<div class="mh l"></div>' : "") +
+    '</div><span class="ml"></span><span class="mv"></span>';
+  E.filt = b; E.hp = hp; E.lp = lp;
+  if (hp || lp) mixDrag(t, b, false, function (e) {
+    if (!hp) return MIX.LPF;
+    if (!lp) return MIX.HPF;
+    var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, v = mixVals[t].v;
+    return Math.abs(x - v[MIX.HPF] / PANEL_MAX) <= Math.abs(x - v[MIX.LPF] / PANEL_MAX) ? MIX.HPF : MIX.LPF;
+  });
+  return b;
+}
+function mixSet(t, c, v) {
+  var st = mixVals[t]; if (!st) return;
+  // The filter's two ends meet but don't cross, so a sweep never silences the track
+  if (c === MIX.HPF && mixEls[t].lp) v = Math.min(v, Math.max(st.v[MIX.LPF], st.v[MIX.HPF]));
+  if (c === MIX.LPF && mixEls[t].hp) v = Math.max(v, Math.min(st.v[MIX.HPF], st.v[MIX.LPF]));
+  v = Math.max(0, Math.min(PANEL_MAX, Math.round(v)));
+  mixHold[t + ":" + c] = Date.now() + 600;
+  if (st.v[c] === v) return;
+  st.v[c] = v; mixDirty[t + ":" + c] = [t, c];
+  mixDrawStrip(t);
+  if (!mixTimer) mixTimer = setTimeout(mixFlush, 16);
+}
+function mixFlush() {
+  mixTimer = 0;
+  Object.keys(mixDirty).forEach(function (k) {
+    var t = mixDirty[k][0], c = mixDirty[k][1]; if (!mixVals[t]) return;
+    var v = mixVals[t].v[c];
+    tx([0x03, 0x25, t, c, v >> 7, v & 0x7F]);
+  });
+  mixDirty = {};
+}
+function mixDrag(t, el, vertical, which) {
+  var d = null, lastTap = 0;
+  el.addEventListener("pointerdown", function (e) {
+    if (d || !mixVals[t] || e.button > 0) return;
+    e.preventDefault();
+    try { el.setPointerCapture(e.pointerId); } catch (err) { /* Pointer already gone: moves still reach it */ }
+    var c = which(e);
+    d = { id: e.pointerId, c: c, v: mixVals[t].v[c], x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false };
+    d.len = vertical ? el.querySelector(".rail").clientHeight : el.clientWidth;
+    mixHold[t + ":" + c] = Date.now() + 60000;
+    el.classList.add("drag");
+  });
+  el.addEventListener("pointermove", function (e) {
+    if (!d || e.pointerId !== d.id) return;
+    var along = vertical ? d.y - e.clientY : e.clientX - d.x;
+    var off = vertical ? Math.abs(e.clientX - d.x0) : Math.abs(e.clientY - d.y0);
+    d.x = e.clientX; d.y = e.clientY;
+    if (!d.moved) {
+      if (Math.abs(vertical ? e.clientY - d.y0 : e.clientX - d.x0) < 4) { d.x = d.x0; d.y = d.y0; return; }
+      d.moved = true;
+    }
+    var fine = off < 70 ? 1 : off < 150 ? 0.4 : 0.15; // Away across the control: finer
+    d.v = Math.max(0, Math.min(PANEL_MAX, d.v + along / d.len * PANEL_MAX * fine));
+    mixSet(t, d.c, d.v);
+    mixHold[t + ":" + d.c] = Date.now() + 60000;
+  });
+  function up(e) {
+    if (!d || (e && e.pointerId !== undefined && e.pointerId !== d.id)) return;
+    var c = d.c, tap = !d.moved && e.type === "pointerup";
+    d = null; el.classList.remove("drag");
+    mixHold[t + ":" + c] = Date.now() + 600;
+    if (!tap) { lastTap = 0; return; }
+    if (Date.now() - lastTap > 350) { lastTap = Date.now(); return; }
+    lastTap = 0;
+    (el.classList.contains("filt") ? [MIX.HPF, MIX.LPF] : [c]).forEach(function (r) {
+      delete mixHold[t + ":" + r]; delete mixDirty[t + ":" + r];
+      tx([0x03, 0x26, t, 8 + r]);
+    });
+  }
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { el.addEventListener(ev, up); });
+  // The mouse wheel, a step at a time, only on the level: the bars leave it to the page
+  if (vertical) el.addEventListener("wheel", function (e) {
+    if (!mixVals[t] || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    e.preventDefault(); mixSet(t, MIX.LEVEL, mixVals[t].v[MIX.LEVEL] - Math.sign(e.deltaY) * PANEL_MAX / 100);
+  }, { passive: false });
+}
+function mixDraw() {
+  var anySolo = Object.keys(mixVals).some(function (t) { return mixVals[t].flags & 16; });
+  Object.keys(mixEls).forEach(function (t) { mixDrawStrip(+t, anySolo); });
+}
+// 0 to 50, as the Deluge shows its settings
+function mix50(v) { return Math.round(v / PANEL_MAX * 50); }
+function mixDrawStrip(t, anySolo) {
+  var E = mixEls[t], st = mixVals[t]; if (!E || !st) return;
+  if (outputs[t]) E.root.style.setProperty("--c", rgb(outputs[t])); // Changes with the notes in rows view
+  if (anySolo !== undefined) {
+    var muted = (st.flags & 8) !== 0, solo = (st.flags & 16) !== 0;
+    E.m.classList.toggle("on", muted); E.s.classList.toggle("on", solo);
+    E.m.setAttribute("aria-pressed", muted); E.s.setAttribute("aria-pressed", solo);
+    E.root.classList.toggle("quiet", anySolo ? !solo : muted);
+    E.root.classList.toggle("armed", (st.flags & 32) !== 0);
+    E.root.classList.toggle("cur", t === outputsCurrent);
+  }
+  [MIX.SAT, MIX.DELAY, MIX.REVERB].forEach(function (c) {
+    var b = E.ctl[c]; if (!b) return;
+    var pc = st.v[c] / PANEL_MAX * 100;
+    b.querySelector(".mf").style.width = b.querySelector(".mh").style.left = pc.toFixed(2) + "%";
+    b.querySelector(".mv").textContent = st.v[c] ? mix50(st.v[c]) : "OFF";
+    b.classList.toggle("off", !st.v[c]);
+  });
+  var p = E.ctl[MIX.PAN];
+  if (p) {
+    var x = st.v[MIX.PAN] / PANEL_MAX * 100, n = mix50(st.v[MIX.PAN]) - 25, f = p.querySelector(".mf");
+    f.style.left = Math.min(50, x).toFixed(2) + "%"; f.style.width = Math.abs(x - 50).toFixed(2) + "%";
+    p.querySelector(".mh").style.left = x.toFixed(2) + "%";
+    p.querySelector(".mv").textContent = !n ? "C" : n < 0 ? "L" + -n : "R" + n;
+    p.classList.toggle("off", !n);
+  }
+  if (E.filt && (E.hp || E.lp)) {
+    var a = E.hp ? st.v[MIX.HPF] / PANEL_MAX * 100 : 0, z = E.lp ? st.v[MIX.LPF] / PANEL_MAX * 100 : 100;
+    var ff = E.filt.querySelector(".mf");
+    ff.style.left = a.toFixed(2) + "%"; ff.style.width = Math.max(0, z - a).toFixed(2) + "%";
+    if (E.hp) E.filt.querySelector(".h").style.left = "clamp(4px," + a.toFixed(2) + "%,calc(100% - 5px))";
+    if (E.lp) E.filt.querySelector(".l").style.left = "clamp(4px," + z.toFixed(2) + "%,calc(100% - 5px))";
+    E.filt.querySelector(".ml").textContent = E.hp ? "HP " + mix50(st.v[MIX.HPF]) : "";
+    E.filt.querySelector(".mv").textContent = E.lp ? "LP " + mix50(st.v[MIX.LPF]) : "";
+  }
+  var l = E.ctl[MIX.LEVEL];
+  if (l) {
+    var q = (st.v[MIX.LEVEL] / PANEL_MAX * 100).toFixed(2);
+    l.querySelector(".mh").style.bottom = q + "%";
+    l.querySelector(".mf").style.height = "calc(" + q + "% + 15px)";
+    E.lev.textContent = mix50(st.v[MIX.LEVEL]);
+  }
 }
 
 // ---- Song: rows view (one clip per row, as the Deluge lists them), grid view (tracks across, sections down),
@@ -6051,7 +6392,7 @@ function renderSong() {
     Array.prototype.forEach.call(body.querySelectorAll(".clip"), function (el) {
       var c = clips[+el.getAttribute("data-i")], o = outputs[c.output];
       el.querySelector(".cn").textContent = c.name || (o ? o.name : "Clip");
-      el.querySelector(".co").textContent = (o ? o.name : "") + (c.audio ? " · audio" : "");
+      el.querySelector(".co").textContent = (o && c.name ? o.name : "") + (c.audio ? " · audio" : "");
       var i = +el.getAttribute("data-i");
       // As on the Deluge: the row opens the clip, the pad at its end launches or stops it. On firmware that can't
       // open a clip from here, the whole row launches as it always did.
@@ -6479,33 +6820,59 @@ function onChannelMessage(ev, id) {
 }
 
 // ---- Firmware: the page asks for the companion feed on connect. Stock firmware ignores the request, so 1.5 s of
-// silence means stock. A tap on the selector overrides the guess and is remembered.
-var fwMode = "bribes", fwDetected = null, fwChosen = stored("fw"), detectTimer = null;
+// silence means it isn't Bribeluge (or is too old to answer), and the page says so across the top. STOCK mode, the
+// page for community firmware, isn't offered any more: nothing calls setFw("stock").
+var fwMode = "bribes", fwDetected = null, detectTimer = null;
 function setFw(m) {
   fwMode = m;
   document.body.classList.toggle("stock", m === "stock");
-  $("fwStock").classList.toggle("on", m === "stock");
-  $("fwBribes").classList.toggle("on", m === "bribes");
   if (m === "stock") {
     buildFollowKnobs();
     $("tPlay").classList.toggle("on", clockPlaying); $("tRec").classList.remove("on");
     $("tempo").innerHTML = "-<small>BPM</small>";
   } else if (output) send(0);
   updateStage();
+  deckShow();
 }
 function setDetected(m) {
   fwDetected = m;
   if (m === "stock") { try { helloAnswered(false); } catch (err) { /* Never in the way */ } }
-  $("fwStock").classList.toggle("det", m === "stock");
-  $("fwBribes").classList.toggle("det", m === "bribes");
-  if (!fwChosen && m !== fwMode) setFw(m);
+  updateShow();
 }
 function startDetect() {
   clearTimeout(detectTimer);
   fwDetected = null;
-  $("fwStock").classList.remove("det"); $("fwBribes").classList.remove("det");
+  updateShow();
   detectTimer = setTimeout(function () { if (fwDetected === null) setDetected("stock"); }, 1500);
 }
+
+// ---- UPDATE, across the very top: this Deluge's firmware is older than the official one on the site, or isn't
+// Bribeluge at all. Firmware sends its version from feature level 3 on. Before that only its age is known: level 1 is
+// v1.72 to beta 1.81.2, no level at all is older. The site's latest.json says what's official, so a release moves this
+// along by itself.
+var fwVersion = null, fwLatest = [1, 80, 0], fwAskedAt = 0, updateHid = false;
+var FW_SAYS = [1, 81, 0]; // The first official version that can say which one it is
+function versionOf(t) { var m = /(\d+)\.(\d+)(?:\.(\d+))?/.exec(t || ""); return m ? [+m[1], +m[2], +(m[3] || 0)] : null; }
+function older(a, b) { for (var i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; }
+function versionName(v) { return "v" + v[0] + "." + v[1] + (v[2] ? "." + v[2] : ""); }
+function updateWhy() {
+  if (location.hash === "#update") return "old"; // To see it
+  if (!output || fwDetected === null) return "";
+  if (fwDetected === "stock") return "none";
+  if (fwVersion) return older(fwVersion, fwLatest) ? "old" : "";
+  if (fwLevel >= 1) return older(fwLatest, FW_SAYS) ? "" : "old";
+  return fwAskedAt && Date.now() - fwAskedAt > 4000 ? "old" : ""; // The level comes with the first messages
+}
+function updateShow() {
+  var why = updateHid ? "" : updateWhy(), bar = $("update");
+  if (bar.dataset.why === why) return;
+  bar.dataset.why = why; bar.hidden = !why;
+  $("updateText").textContent = why === "none" ? "This Deluge isn't running Bribeluge. Get the firmware"
+    : "Update: your firmware is out of date. Get " + versionName(fwLatest);
+  setTimeout(mixFit, 0);
+}
+if (window.fetch) fetch("/bribeluge/download/latest.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
+  .then(function (j) { var v = versionOf(j.version); if (v) { fwLatest = v; updateShow(); } }).catch(function () { /* Offline: the one above */ });
 
 function escapeHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -6604,7 +6971,7 @@ function learnLayout(m) {
   if (m.kind === "panel" && (m.which === 19 || (m.which === 18 && fwLayout === 0))) setLayout(2);
 }
 // A new connection: nothing known yet
-function resetLayout() { fwLevel = -1; lastSoundRaw = lastPanelRaw = null; fwLayout = 2; }
+function resetLayout() { fwLevel = -1; fwVersion = null; fwAskedAt = Date.now(); deckShow(); lastSoundRaw = lastPanelRaw = null; fwLayout = 2; }
 
 // Exposed for offline tests
 function parse(d) {
@@ -6689,18 +7056,29 @@ function parse(d) {
   if (kind === 0x4B) {
     var tf = d[8];
     return { kind: "transport", playing: (tf & 1) !== 0, recording: (tf & 2) !== 0, arrangement: (tf & 4) !== 0,
-      metronome: (tf & 8) !== 0, nav: (tf & 32) !== 0, bpm: (d[9] << 14) | (d[10] << 7) | d[11], view: d[12] };
+      metronome: (tf & 8) !== 0, nav: (tf & 32) !== 0, mix: (tf & 64) !== 0, bpm: (d[9] << 14) | (d[10] << 7) | d[11], view: d[12] };
   }
   if (kind === 0x4C) {
     var oc = d[8], ol = { kind: "outputs", current: d[9], list: [] }, oj = 10;
     for (var oo = 0; oo < oc; oo++) {
       var ent = { type: d[oj], muted: (d[oj + 1] & 1) !== 0, soloing: (d[oj + 1] & 2) !== 0, active: (d[oj + 1] & 4) !== 0,
         r: d[oj + 2], g: d[oj + 3], b: d[oj + 4] };
-      var on2 = readName(d, oj + 5); ent.name = on2.text; oj = on2.next;
+      var on2 = readName(d, oj + 5); ent.name = on2.text || (ent.type === 2 ? "MIDI" : ent.type === 3 ? "CV" : ""); oj = on2.next;
       ol.list.push(ent);
     }
     ol.ok = d[oj] === 0xF7;
     return ol;
+  }
+  if (kind === 0x5F) {
+    // MIXER: tracks in the song, strips in this message, then per strip its track, flags and seven 14-bit values
+    var mx = { kind: "mixer", count: d[8], strips: [] }, mi = 10;
+    for (var ms = 0; ms < d[9]; ms++) {
+      var st = { track: d[mi], flags: d[mi + 1], v: [] };
+      for (var mv = 0; mv < 7; mv++) st.v.push((d[mi + 2 + mv * 2] << 7) | d[mi + 3 + mv * 2]);
+      mx.strips.push(st); mi += 16;
+    }
+    mx.ok = d[mi] === 0xF7;
+    return mx;
   }
   if (kind === 0x5C) {
     // USB, v1.77+: 0x40, mode now (0 stereo, 1 off, 2 multitrack), the setting, flags (1 host sending, 2 host
@@ -6819,11 +7197,13 @@ function parse(d) {
     if (!gd.open) return gd;
     var gi = 10;
     for (var gq = 0; gq < 16; gq++) {
-      var ge = { bipolar: (d[gi] & 1) !== 0, cable: (d[gi] & 2) !== 0, none: (d[gi] & 4) !== 0, pos: d[gi + 1],
+      var ge = { bipolar: (d[gi] & 1) !== 0, cable: (d[gi] & 2) !== 0, none: (d[gi] & 4) !== 0, cc: (d[gi] & 8) !== 0, pos: d[gi + 1],
         value: ((d[gi + 2] << 7) | d[gi + 3]) - 8192 };
       var gn = readName(d, gi + 4); ge.name = gn.text; gi = gn.next;
       gd.knobs.push(ge);
     }
+    gd.midi = d[gi] === 1; // Then the knobs' 16 CC numbers
+    if (gd.midi) gd.ccs = Array.prototype.slice.call(d, gi + 1, gi + 17);
     return gd;
   }
   if (kind === 0x51) return { kind: "beat", phase: ((d[8] << 7) | d[9]) / 16384 };
@@ -6868,7 +7248,14 @@ function parse(d) {
     t.ok = d[j] === 0xF7;
     return t;
   }
-  if (kind === 0x5D) return { kind: "features", version: d[7], level: d[8] }; // Firmware with a feature level (see fwLayout)
+  if (kind === 0x5E) return { kind: "lock", version: d[7], locked: d[8] === 1, index: (d[9] << 7) | d[10], row: d[11], dropped: d[12] === 1 };
+  if (kind === 0x60) return { kind: "showMixer", version: d[7], open: d[8] === 1 }; // LEVEL/PAN + KEYBOARD on the Deluge
+  if (kind === 0x61) {
+    var cn = { kind: "ccNames", from: d[8], next: d[9], hide: d[10] === 1, names: [] }, ci = 12;
+    for (var cq = 0; cq < d[11]; cq++) { var cm = readName(d, ci + 1); cn.names.push([d[ci], cm.text]); ci = cm.next; }
+    return cn;
+  }
+  if (kind === 0x5D) return { kind: "features", version: d[7], level: d[8], fw: d.length >= 13 ? [d[9], d[10], d[11]] : null }; // Firmware with a feature level (see fwLayout)
   if (kind === 0x43) {
     var count = d[8], list = [];
     for (var r = 0; r < count; r++) list.push(d[9 + r]);
@@ -6878,7 +7265,7 @@ function parse(d) {
 }
 
 
-var QUIET = { playhead: 1, wave: 1, transport: 1, arrangerPos: 1, params: 1, clips: 1, clipPos: 1, arranger: 1, outputs: 1,
+var QUIET = { mixer: 1, playhead: 1, wave: 1, transport: 1, arrangerPos: 1, params: 1, clips: 1, clipPos: 1, arranger: 1, outputs: 1,
   beat: 1, kitActive: 1, gold: 1, panel: 1, wtable: 1, wtpos: 1 };
 function onMessage(ev) {
   if (ev.data[0] !== 0xF0) { onChannelMessage(ev, input ? input.id : ""); return; }
@@ -6925,7 +7312,7 @@ function onMessage(ev) {
   case "playhead": wavePlayheads = m.heads; drawWave(); return;
   case "params": showParams(m); keepMain(); return;
   case "transport": if (fwMode !== "stock") showTransport(m); return;
-  case "outputs": outputs = m.list; outputsCurrent = m.current; renderSong(); renderUsb(); return;
+  case "outputs": outputs = m.list; outputsCurrent = m.current; mixBuild(); renderSong(); renderUsb(); lockChipShow(); deckShow(); if (ccAt >= 0 && ccTrack !== ccTrackNow()) ccMenu(-1); return;
   case "usb": if (m.ok) { usbState = m; renderUsb(); } return;
   case "clips": clips = m.list; renderSong(); return;
   case "arranger": arranger = m; renderSong(); return;
@@ -6933,6 +7320,7 @@ function onMessage(ev) {
   case "clipPos": clipPos = m.pos; placeClipHeads(); return;
   case "diag": $("waveDiag").textContent = m.text; return;
   case "gold": showGold(m); return;
+  case "ccNames": showCcNames(m); return;
   case "sound": if (m.ok) showSound(m); return;
   case "panel": if (!m.open || m.ok) { showPanel(m); panelKind = m.open ? m.which : 0; followTrack(); } return;
   case "wtable": if (m.ok) wtTable(m); return;
@@ -6940,8 +7328,14 @@ function onMessage(ev) {
   case "beat": beatAt = { phase: m.phase, time: performance.now() }; return;
   case "kitSamples": showKitSamples(m.rows); return;
   case "kitActive": showKitActive(m.bits); return;
+  case "lock": lockMessage(m); return;
+  case "mixer": if (m.ok) mixMessage(m); return;
+  case "showMixer": if (canMix() && !(lockOn && lockStage === "track")) openMixer(m.open); return; // LOCK keeps its track
   case "features":
     fwLevel = m.level;
+    fwVersion = m.fw;
+    deckShow(); updateShow();
+    if (goldLast) showGold(goldLast); // Its knobs may take a CC now
     if (m.level >= 1) setLayout(2); // Level 1 is layout 2; a later level is newer than this page knows: its newest
     return;
   case "state":
@@ -7389,6 +7783,8 @@ function connect() {
     keepAlive = setInterval(function () {
       if (!output || !input) { setStatus(noDelugeText(), "bad"); return; }
       if (fwMode === "bribes") send(1);
+      if (mixOn) tx([0x03, 0x24, 1]);
+      updateShow();
       sendDisplay(false);
       var age = Date.now() - lastMessageAt;
       if (fwMode === "stock") setStatus("Connected to " + (output ? output.name : "?") + ", stock firmware" +
@@ -7406,21 +7802,23 @@ $("bLoad").onclick = function () { tx([0x03, 0x04]); };
 $("bBack").onclick = function () { tx([0x03, 0x05]); };
 // Top bar: transport and the select knob, as the Deluge's own buttons
 // In STOCK mode, play and record send their learned commands instead
-[["tPlay", 0, 102], ["tRec", 1, 103], ["nSelect", 2], ["nBack", 3], ["nLeft", 4], ["nRight", 5]].forEach(function (b) {
+deckBuild();
+[["tPlay", 0, 102], ["tRec", 1, 103]].forEach(function (b) {
   $(b[0]).onclick = function () {
     if (fwMode === "stock") { if (b[2]) pressCommand(b[2]); }
     else tx([0x03, 0x08, b[1]]);
   };
 });
-// SONG: out of the clip (or the menu over it) to song view. Already there, the Deluge leaves it be.
-$("nSong").onclick = function () { flashTap($("nSong")); tx([0x03, 0x08, 6]); };
+$("songMix").onclick = function () { openMixer(true); };
+$("mixSong").onclick = function () { openMixer(false); };
+$("nLock").onclick = function () { flashTap($("nLock")); toggleLock(); };
+$("updateHide").onclick = function () { updateHid = true; updateShow(); };
+$("nMirror").onclick = function () { flashTap($("nMirror")); if (lockOn) toggleLock(); };
+$("lockChip").onclick = function () { if (lockOn) toggleLock(); };
 followCh = +stored("followCh") || 15;
 cmdCh = +stored("cmdCh") || 16;
 buildChannels();
 buildCommands();
-[["fwStock", "stock"], ["fwBribes", "bribes"]].forEach(function (b) {
-  $(b[0]).onclick = function () { fwChosen = b[1]; store("fw", b[1]); if (fwMode !== b[1]) setFw(b[1]); };
-});
 
 // Once MIDI with SysEx has been allowed, connect on launch without a tap
 if (navigator.permissions && navigator.permissions.query) {
@@ -7434,19 +7832,13 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 buildMirror();
 buildMirror("bigSeg");
 setScreenMode("7seg");
-setFw(fwChosen || "bribes");
+setFw("bribes");
 $("heroArt").innerHTML = art("none");
 $("mode7").onclick = function () { wantScreen("7seg"); };
 $("modeOled").onclick = function () { wantScreen("oled"); };
 $("port").onchange = function () { if (midi) usePort(); };
 updateStage();
 if (typeof module !== "undefined") module.exports = { parse: parse, art: art, ART: ART };
-</script>
-<script>
-// New / Classic switch in the app footer (the site bar and the floating switch are hidden when installed)
-Array.prototype.forEach.call(document.querySelectorAll(".cx-modein button"), function (b) {
-  b.addEventListener("click", function () { if (window.BRIBERY) window.BRIBERY.setMode(b.getAttribute("data-m")); });
-});
 </script>
 </body>
 </html>

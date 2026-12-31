@@ -3,8 +3,8 @@
     python3 scripts/glass_to_repo.py [path/to/bribes-companion]
 
 The site copy (bribeluge/glass/launch/) is the source of truth. The repo copy is the same page made to run on its own,
-outside the site: no site shell (/assets/site.css + site.js, the New page style and its New / Classic switch), local
-icons and coin, and links that point back at thisisbribery.com. This script makes those changes and nothing else, so
+outside the site: no site shell (/assets/site.css + site.js and the rules for it), local icons and coin, and links that
+point back at thisisbribery.com. This script makes those changes and nothing else, so
 a rerun with nothing new gives no diff. Every rewrite must match: if the site page changed shape, it stops and says
 which one, rather than writing a half-converted page.
 
@@ -38,36 +38,26 @@ sub("site icons",
     r'<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64\.png">\n'
     r'<link rel="apple-touch-icon" href="/assets/apple-touch-icon\.png">',
     '<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">')
-# Styles: the classic sheet only; the New sheet, the site shell and the both-modes rules go
-sub("classic style tag", r'<style data-bx="classic">', "<style>")
-sub("New style, site shell and both-modes rules",
-    r'\n<style data-bx="new">.*?</style>\n<link rel="stylesheet" href="/assets/site\.css">\n'
-    r'<script src="/assets/site\.js"></script>\n<style>\n/\* Both modes:.*?</style>\n',
+# Styles: the site shell and the rules for it go
+sub("site shell and its rules",
+    r'\n<link rel="stylesheet" href="/assets/site\.css">\n<script src="/assets/site\.js"></script>\n<style>\n.*?</style>\n',
     "\n", flags=re.S)
 # The page's own body class (waiting, v54+) stays; only the site's data attributes go
 sub("body attributes", r'<body data-bx-page="companion" data-bx-no-top( class="[^"]*")?>', r"<body\1>")
 # The coin is in the repo's own assets/
 sub("coin images", r'src="/assets/coin-(front|back)\.png"', r'src="assets/coin-\1.png"', count=2)
-# Top bar: the Help link (a site page) becomes the firmware link
-sub("help link",
-    r'<div class="cx-fwlinks"><a class="fwlink" href="/bribeluge/glass/"[^>]*>Help</a></div>',
-    f'<a class="fwlink" href="{FIRMWARE}" target="_blank" rel="noopener">Get Bribeluge firmware</a>')
 sub("get the firmware link", r'<a href="/bribeluge/" target="_blank" rel="noopener">Get the firmware</a>',
     f'<a href="{FIRMWARE}" target="_blank" rel="noopener">Get the firmware</a>')
-# Footer: out of the New / Classic chrome
-sub("footer chrome",
-    r'  <div class="cx-chrome">\n    <div class="bx-mode cx-modein"[^\n]*</div>\n  (<footer>.*?</footer>)\n  </div>\n',
-    r"  \1\n", flags=re.S)
-sub("New / Classic switch script",
-    r'<script>\n// New / Classic switch in the app footer.*?</script>\n', "", flags=re.S)
+# Footer: out of the site's chrome
+sub("footer chrome", r'  <div class="cx-chrome">\n\s*(<footer>.*?</footer>)\n  </div>\n', r"  \1\n", flags=re.S)
 # Everything else that points into the site, absolute (\" for links inside JS strings)
 sub("site links", r'(href=\\?"|")/(assets|bribeluge)/', r"\1" + ORIGIN + r"/\2/", count=0)
 
-left = [p for p in ("data-bx", "cx-", "/assets/site", "BRIBERY.", 'href="/', '"/assets/', '"/bribeluge/')
+left = [p for p in ("data-bx", ".cx-", 'class="cx-', "/assets/site", "BRIBERY.", 'href="/', '"/assets/', '"/bribeluge/')
         if p in s]
 if left:
     sys.exit(f"glass_to_repo: site-only pieces still in the page: {left}")
-version = re.search(r"Bribeluge Glass (v\d+)", s).group(1)
+version = re.search(r"Glass (v\d+): help", s).group(1)
 (REPO / "index.html").write_text(s, encoding="utf-8")
 
 # sw.js: the site's cache name, so installed copies of the repo page refresh too

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BRIBELUGE GLASS · Deluge second screen · BRIBERY</title>
-<meta name="description" content="Bribeluge Glass: a second screen for the Synthstrom Deluge over USB MIDI, built on the Deluge Community firmware's SysEx display mirror and MIDI Follow.">
+<meta name="description" content="Bribeluge Glass: a second screen for the Synthstrom Deluge over USB MIDI, built on the Deluge Community firmware's SysEx display mirror.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="BRIBELUGE GLASS">
 <meta property="og:description" content="A second screen for the Synthstrom Deluge on a phone, tablet or laptop, over USB.">
@@ -66,13 +66,14 @@
     <p class="bx-fka" style="font:500 11.5px var(--bx-mono);letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin:10px 0 22px">Formerly known as Companion</p>
     <div class="bx-hero-grid">
       <div>
-        <p class="bx-lede">A second screen for the Synthstrom Deluge on a phone, tablet or laptop, over USB. The display spelled out in full, knobs and engine drawings, waveforms with draggable markers, a song view you can tap, the Deluge's menus whole page, every setting of the sound laid out by section, picture pickers for engines and effect types, a panel for every engine, drawn like the machine it comes from, and every track's USB audio bus at a glance. Built on the <a href="#credits" style="color:var(--bx-pink)">Deluge Community firmware</a>.</p>
+        <p class="bx-lede">A second screen for the Synthstrom Deluge on a phone, tablet or laptop, over USB. The display spelled out in full, knobs and engine drawings, waveforms with draggable markers, a song view you can tap, the Deluge's menus whole page, every setting of the sound laid out by section, picture pickers for engines and effect types, a panel for every engine, drawn like the machine it comes from, every track's USB audio bus at a glance, and a mixer for the whole song. Built on the <a href="#credits" style="color:var(--bx-pink)">Deluge Community firmware</a>.</p>
         <div class="cx-ctas">
           <a class="bx-btn bx-solid cx-launch" href="/bribeluge/glass/launch/">Launch Glass</a>
-          <small>Chrome or Edge. Works with Bribeluge v1.32+ and stock community firmware 1.3.</small>
+          <small>Chrome or Edge. Works with Bribeluge v1.32 and later.</small>
         </div>
         <div class="bx-ctas" style="margin-top:18px">
           <a class="bx-btn" href="#panels">The panels</a>
+          <a class="bx-btn" href="#mixer">Mixer and lock</a>
           <a class="bx-btn" href="#connect">Connect steps</a>
           <a class="bx-btn" href="#protocol">How it talks</a>
           <a class="bx-btn" href="/bribeluge/">Get the firmware</a>
@@ -163,6 +164,23 @@
   </section>
 
 
+  <section class="bx-section" id="mixer">
+    <div class="bx-sec-head">
+      <h2>Mixer, lock and buttons</h2>
+      <p>Needs Bribeluge beta 1.81.3 or later. On older firmware these stay hidden and the rest works as before.</p>
+    </div>
+    <dl class="bx-rows">
+      <div><dt>Mixer</dt><dd>A strip for every track in the song: level, pan, filter, reverb, delay, saturation, mute and solo, both ways, with the faders in the tracks' colours. Press MIXER on the song page, or hold LEVEL/PAN and press KEYBOARD on the Deluge in song view or the arranger. A move changes the track in all of its clips by the same amount. MIDI and CV tracks have mute and solo only.</dd></div>
+      <div><dt>Mirror and lock</dt><dd>MIRROR follows the Deluge. LOCK keeps Glass on the track it's showing while you work on another. Press it again to go back.</dd></div>
+      <div><dt>The Deluge's buttons</dt><dd>SONG, CLIP, the select knob, SHIFT, SYNTH, KIT, MIDI, CV, AUDIO, BACK, UNDO and REDO. SYNTH and KIT open a list, to change this track or make a new one, plain, from the presets or by type.</dd></div>
+      <div><dt>MIDI tracks</dt><dd>The sixteen gold knobs with the CC each one sends, named from the track's MIDI device file if it has one. Tap a knob's name to put another CC on it.</dd></div>
+    </dl>
+    <div class="cx-gal" style="margin-top:clamp(20px,3vw,32px)">
+        <figure><a href="/assets/companion/mixer.webp"><img src="/assets/companion/mixer-sm.webp" srcset="/assets/companion/mixer-sm.webp 800w, /assets/companion/mixer.webp 1201w" sizes="(max-width:760px) 100vw, 50vw" width="1201" height="685" loading="lazy" alt="The mixer in Bribeluge Glass: eight tracks with coloured faders"></a><figcaption><b>MIXER</b>Eight tracks, one of them MIDI and one muted.</figcaption></figure>
+        <figure><a href="/assets/companion/midi-knobs.webp"><img src="/assets/companion/midi-knobs-sm.webp" srcset="/assets/companion/midi-knobs-sm.webp 800w, /assets/companion/midi-knobs.webp 1202w" sizes="(max-width:760px) 100vw, 50vw" width="1202" height="618" loading="lazy" alt="A MIDI track's gold knobs in Bribeluge Glass, with the list of CCs open"></a><figcaption><b>GOLD KNOBS ON A MIDI TRACK</b>Choosing a CC for one of the knobs. The named ones come from the MIDI device file.</figcaption></figure>
+    </div>
+  </section>
+
   <section class="bx-section" id="connect">
     <div class="bx-sec-head">
       <h2>Connect your Deluge</h2>
@@ -194,7 +212,7 @@
       <li><div><b>Click Connect</b> in the top bar, then <b>Allow</b> when the browser asks to control your MIDI devices.</div></li>
       <li><div><b>You're live.</b> Until then the pink smiley spins under WAITING TO CONNECT; now it grins, glitches into flying pixel blocks and BRIBELUGE says CONNECTED. The Deluge port is picked for you and the light turns green. Your DAW can keep using the Deluge at the same time.</div></li>
     </ol>
-    <p class="bx-note"><b>Firmware:</b> everything works with <a class="cx-a" href="/bribeluge/">Bribeluge</a> v1.32 or later. Plain community firmware 1.3 works in <b>STOCK</b> mode after a one-time MIDI Follow setup, listed in the app once you pick STOCK. The STOCK / BRIBELUGE switch picks itself when the Deluge answers.</p>
+    <p class="bx-note"><b>Firmware:</b> Glass needs <a class="cx-a" href="/bribeluge/">Bribeluge</a>, v1.32 or later. The newer parts need newer versions. If your firmware is out of date, or isn't Bribeluge, a line across the top of the app says so. STOCK mode, which gave the plain community firmware a page of MIDI Follow knobs, was removed in Glass v67.</p>
   </section>
 
   <section class="bx-section" id="credits" style="padding-top:0">
@@ -206,8 +224,7 @@
       <li><b>Deluge Community firmware.</b> Synthstrom Audible open-sourced the Deluge firmware, and the community keeps it going at <a href="https://github.com/SynthstromAudible/DelugeFirmware" target="_blank" rel="noopener">SynthstromAudible/DelugeFirmware</a> (GPL-3.0). Bribeluge is a fork of it, and Glass talks to the Deluge through features it added.</li>
       <li><b>Screen over SysEx, by <a href="https://github.com/bfredl" target="_blank" rel="noopener">bfredl</a>.</b> The OLED and 7SEG mirror Glass shows is the community firmware's display-over-SysEx feature (2023), first shown in bfredl's <a href="https://bfredl.github.io/delugeclient/app.html" target="_blank" rel="noopener">delugeclient</a>. Glass unpacks the same stream: 7-to-8 bit packing with run-length encoding, the inverse of the firmware's <code>pack_8to7_rle</code>.</li>
       <li><b>DEx, by <a href="https://github.com/silicakes/deluge-extensions" target="_blank" rel="noopener">silicakes</a>.</b> The best general Deluge web client (MIT), and the reference for how Glass drives the mirror (keep-alive, display swap). No DEx code is included; Glass is written from scratch.</li>
-      <li><b>MIDI Follow.</b> A community firmware feature. In STOCK mode every knob in Glass is a MIDI Follow CC, using the firmware's default map.</li>
-      <li><b>What Bribeluge adds.</b> Extra SysEx messages under the same header, for track state, kit rows, pickers, the browser, waveforms, params, transport, clips, the arranger, the engine panels, the menu, every setting of the sound and USB audio routing. These only exist in Bribeluge.</li>
+      <li><b>What Bribeluge adds.</b> Extra SysEx messages under the same header, for track state, kit rows, pickers, the browser, waveforms, params, transport, clips, the arranger, the engine panels, the menu, every setting of the sound, USB audio routing, the mixer, the lock, the Deluge's buttons and MIDI tracks' gold knobs. These only exist in Bribeluge.</li>
       <li><b>Licence.</b> Glass is Bribery's own code, licensed under the <a href="/bribeluge/glass/LICENSE.txt">PolyForm Noncommercial License 1.0.0</a> plus two additional permissions: you can make and sell music with it, and Synthstrom Audible may use it commercially with credit. Free to use, study, change and share; don't sell it. The Bribeluge firmware it talks to is a separate program and stays GPL-3.0.</li>
     </ul>
   </section>
@@ -221,8 +238,7 @@
       <div><dt>Transport</dt><dd>Plain USB MIDI, through the browser's Web MIDI with SysEx permission. No OSC, no NRPN, no custom USB driver. Any of the Deluge's USB MIDI ports works.</dd></div>
       <div><dt>Header</dt><dd>Community SysEx with Synthstrom's manufacturer ID: <span class="cx-hex">F0 00 21 7B 01 02 &hellip; F7</span>, where <span class="cx-hex">02</span> is the display command. Older docs and clients show <span class="cx-hex">F0 7D</span>: that was the developer ID the community used until February 2024, when it moved to the official Synthstrom ID.</dd></div>
       <div><dt>Screen mirror</dt><dd>Out: <span class="cx-hex">00 02</span> keep alive, <span class="cx-hex">00 03</span> force a full frame, <span class="cx-hex">00 04</span> swap 7SEG / OLED (the Deluge's own display changes; Glass doesn't send it), <span class="cx-hex">00 05</span> OLED view keep alive (Bribeluge v1.71+: a 7SEG Deluge keeps its 7SEG running and renders the OLED picture for Glass only; <span class="cx-hex">00 02</span> / <span class="cx-hex">03</span> go back to the 7SEG mirror). In: <span class="cx-hex">40</span> OLED frame (packed + RLE, full or a page range), <span class="cx-hex">41</span> 7SEG digits. Works on stock community firmware 1.3.</dd></div>
-      <div><dt>Bribeluge state</dt><dd>Out: <span class="cx-hex">03 &lt;mode&gt;</span> after the header (subscribe, keep alive, picker, browser, SELECT / BACK, markers, pads, transport, clips, panels, knobs, the menu, the sound's settings, USB routing). In: <span class="cx-hex">42</span> to <span class="cx-hex">5D</span> (<span class="cx-hex">5D</span> FEATURES from v1.72: how the firmware numbers its filter and oscillator lists; <span class="cx-hex">59</span> CPU and <span class="cx-hex">70</span> RAM map are for the firmware's bench tool). Bribeluge only.</dd></div>
-      <div><dt>Knobs in STOCK</dt><dd>MIDI Follow CCs on the Follow channel, with the Deluge's feedback coming back the same way.</dd></div>
+      <div><dt>Bribeluge state</dt><dd>Out: <span class="cx-hex">03 &lt;mode&gt;</span> after the header (subscribe, keep alive, picker, browser, SELECT / BACK, markers, pads, transport, clips, panels, knobs, the menu, the sound's settings, USB routing, lock, buttons, mixer). In: <span class="cx-hex">42</span> to <span class="cx-hex">61</span> (<span class="cx-hex">5D</span> FEATURES from v1.72: how the firmware numbers its filter and oscillator lists, and from v1.81 which version it is; <span class="cx-hex">59</span> CPU and <span class="cx-hex">70</span> RAM map are for the firmware's bench tool). Bribeluge only.</dd></div>
       <div><dt>Tempo and play light</dt><dd>MIDI clock from the Deluge: tempo from 24 ticks per beat, play from start / continue / stop.</dd></div>
     </dl>
     <details class="cx-proto" id="own-client" open>
@@ -297,12 +313,33 @@ Bribeluge Glass (Bribeluge only)
   out  03 1C &lt;which&gt;        open SYNTH MODE (0) or an oscillator type (1, 2)
   out  03 1D &lt;option&gt; &lt;leave&gt;  pick an option of the open setting
   out  03 1E &lt;track&gt; &lt;bus&gt;  set a track's USB bus (v1.77+, the community firmware's multitrack): 0 main mix, 1-3 channels 3-4, 5-6, 7-8
+
+  From here to 03 26: beta 1.81.3 and later. Check for FEATURES level 4 first
+  out  03 1F 00 &lt;hi&gt; &lt;lo&gt;   open a session clip
+  out  03 1F 01 &lt;track&gt; &lt;n&gt; open the clip of a track's nth place in the arranger
+  out  03 20 00             MIRROR: follow the Deluge
+  out  03 20 01 &lt;hi&gt; &lt;lo&gt; &lt;row&gt;  LOCK to a track (its place in OUTPUTS) and kit row (7F none)
+  out  03 21 &lt;button&gt; &lt;how&gt;  a button: 0 SONG, 1 CLIP, 2 SYNTH, 3 KIT, 4 MIDI, 5 CV, 6 AUDIO, 7 BACK, 8 UNDO, 9 REDO,
+                            10 SELECT (how 1 = with SHIFT). For 2 to 6, how is 0 change this track, 1 pick its type,
+                            2 its presets, 3 new track, 4 new then type, 5 new then presets
+  out  03 22 &lt;button&gt; &lt;knob&gt; &lt;cc&gt;  put a CC on a MIDI track's gold knob (knob 1 upper, 0 lower; cc 0-119, 120 pitch
+                            bend, 121 channel pressure, 122 mod wheel, 127 none)
+  out  03 23 &lt;cc&gt;           ask for the track's CC names from that one on (answered by 61)
+  out  03 24 &lt;n&gt;            the mixer: 2 open and send every strip, 1 keep it coming (every second), 0 close
+  out  03 25 &lt;track&gt; &lt;control&gt; &lt;hi&gt; &lt;lo&gt;  move a strip: 0 level, 1 pan, 2 HPF, 3 LPF, 4 reverb, 5 delay, 6 saturation
+  out  03 26 &lt;track&gt; &lt;action&gt;  0 mute, 1 solo, 8 + control puts that control back to its default
   in   42 STATE   43 KIT_ROWS   44 TEXT      45 PICKER     46 BROWSER
   in   47 BROWSER_SEL           48 WAVEFORM  49 PLAYHEAD   4A PARAMS
   in   4B TRANSPORT  4C OUTPUTS 4D CLIPS     4E ARRANGER   4F ARRANGER_POS
   in   56 PANEL (every engine)   57 WTABLE   58 WTPOS     59 CPU
   in   5A MENU   5B SOUND (every setting of the sound)   5C USB AUDIO (v1.77+: 40 marker, then each track's bus)   70 RAMMAP
-  in   5D FEATURES &lt;version&gt; &lt;level&gt;  once per subscription (v1.72+): level 1 = filter list with CHIP and BRASH101, CHIP before SAMPLE in the osc list</pre>
+  in   5D FEATURES &lt;version&gt; &lt;level&gt;  once per subscription (v1.72+): level 1 = filter list with CHIP and BRASH101, CHIP before SAMPLE in the osc list
+                            level 4 (v1.81): takes 03 1F to 03 26, and the Bribeluge version follows as three numbers
+  in   5E LOCK              &lt;version&gt; &lt;locked&gt; &lt;track hi&gt; &lt;lo&gt; &lt;row&gt; &lt;dropped&gt;
+  in   5F MIXER             &lt;version&gt; &lt;tracks&gt; &lt;strips&gt;, then per strip its track, flags and the seven controls, two bytes
+                            each. Flags: 1 has controls, 2 HPF, 4 LPF, 8 muted, 16 solo, 32 about to start or stop
+  in   60 SHOW MIXER        &lt;version&gt; &lt;1 open, 0 close&gt;, from LEVEL/PAN + KEYBOARD
+  in   61 CC NAMES          &lt;version&gt; &lt;from&gt; &lt;next, 7F at the end&gt; &lt;hides unnamed&gt; &lt;count&gt;, then each CC, length and name</pre>
     </details>
     <p class="bx-prose" style="margin-top:18px">The firmware side is in <a href="https://github.com/thisisbribery/DelugeFirmware/blob/bribes/src/deluge/hid/hid_sysex.cpp" target="_blank" rel="noopener">hid_sysex.cpp</a> on the Bribeluge branch. The app is one unminified HTML file: <a href="/bribeluge/glass/launch/">open it</a> and view source.</p>
   </section>
