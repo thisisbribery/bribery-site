@@ -20,8 +20,11 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 .m-hero .bx-mega{font-size:19vw}
 .m-which{margin:22px 0 0;max-width:72ch;font-size:16px;line-height:1.55;color:#d8d1d5}
 .m-which a{color:var(--bx-pink)}
-.m-toc li i{font-style:normal;font:700 9.5px var(--bx-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bx-pink);margin-left:.5em}
-.m-toc a.on i{color:inherit}
+.m-beta{display:inline-block;font:700 10px/1 var(--bx-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bx-black);background:var(--bx-pink);padding:3px 5px;vertical-align:.14em;white-space:nowrap}
+.m-doc h2 .m-beta{font-size:14px;padding:5px 8px;vertical-align:.5em}
+.m-doc h3 .m-beta{font-size:11.5px;vertical-align:.25em}
+.m-toc .m-beta{font-size:9px;padding:2px 4px;margin-left:.3em;color:var(--bx-black)}
+.m-toc a.on .m-beta{background:var(--bx-black);color:var(--bx-pink)}
 .m-hero .bx-ctas{margin-top:clamp(18px,3vw,28px)}
 .m-wrap{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:0 var(--bx-gutter)}
 
@@ -33,10 +36,10 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 .m-toc h2{margin:0 0 10px;font:700 12px var(--bx-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--bx-muted)}
 .m-toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--bx-line)}
 .m-toc li a{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:7px 0;border-bottom:1px solid var(--bx-line);text-decoration:none;color:#cfc8cd;font-size:14.5px;line-height:1.3}
-.m-toc li a span{font:600 11.5px/1.5 var(--bx-mono);color:var(--bx-pink)}
+.m-toc li a>span{font:600 11.5px/1.5 var(--bx-mono);color:var(--bx-pink)}
 .m-toc li a:hover{color:var(--bx-pink)}
 .m-toc li a.on{color:var(--bx-black);background:var(--bx-pink);padding-inline:8px}
-.m-toc li a.on span{color:var(--bx-black)}
+.m-toc li a.on>span{color:var(--bx-black)}
 .m-toc .m-none{display:none;padding:10px 0;color:var(--bx-muted);font-size:14px}
 
 /* article */
@@ -102,13 +105,13 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
   <p class="bx-kicker">Bribeluge {{VERSION}} <span>/</span> Deluge firmware <span>/</span> Full manual</p>
   <h1 class="bx-mega bx-glitch" data-text="MANUAL" data-fit><span class="bx-fit">MANUAL</span></h1>
   <div class="bx-ctas">
-    <a class="bx-btn bx-solid" href="#download" data-bx-download{{CHANNEL}}>Download</a>
+    <a class="bx-btn bx-solid" href="#download" data-bx-download>Download</a>
+    <a class="bx-btn" href="#download" data-bx-download data-bx-channel="beta" data-bx-beta-slot hidden>Get the beta</a>
     <a class="bx-btn" href="#install">Install</a>
     <a class="bx-btn" href="#quick-reference">Quick reference</a>
     <a class="bx-btn" href="/bribeluge/">Feature overview</a>
   </div>
-{{SWITCH}}
-</header>
+{{NOTE}}</header>
 
 <div class="m-wrap">
   <details class="m-toc" id="toc" open>

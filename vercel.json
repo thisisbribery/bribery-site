@@ -27,6 +27,16 @@
       "permanent": true
     },
     {
+      "source": "/bribeluge/manual/beta",
+      "destination": "/bribeluge/manual/",
+      "permanent": false
+    },
+    {
+      "source": "/bribeluge/manual/beta/",
+      "destination": "/bribeluge/manual/",
+      "permanent": false
+    },
+    {
       "source": "/bribeluge/companion",
       "destination": "/bribeluge/glass/",
       "permanent": true
