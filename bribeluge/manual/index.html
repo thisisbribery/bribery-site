@@ -174,6 +174,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><a href="#49-palm"><span>49</span><div>PALM <span class="m-beta">Beta</span></div></a></li>
 <li><a href="#50-chord-follow"><span>50</span><div>Chord Follow <span class="m-beta">Beta</span></div></a></li>
 <li><a href="#51-synth-limiter"><span>51</span><div>Synth limiter <span class="m-beta">Beta</span></div></a></li>
+<li><a href="#52-glass-over-bluetooth"><span>52</span><div>Glass over Bluetooth <span class="m-beta">Beta</span></div></a></li>
 <li><a href="#quick-reference"><span></span>Quick reference</a></li>
 <li><a href="#about"><span></span>About</a></li>
 <li><a href="#changelog"><span></span>Changelog</a></li>
@@ -246,6 +247,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
 <li><span class="m-beta">Beta</span> <strong><a href="#49-palm">PALM</a>:</strong> A palm mute for synths, 303s included: one control that makes notes short and dark, like the side of a hand on guitar strings. Lock it per step to chug, or ride it on a gold knob. Off until you turn it on.</li>
 <li><span class="m-beta">Beta</span> <strong><a href="#50-chord-follow">Chord Follow</a>:</strong> One track plays the chords, and clips on other synth, MIDI and CV tracks move their notes to fit. Set each clip to SHAPE, SNAP or off. The notes you wrote don't change.</li>
 <li><span class="m-beta">Beta</span> <strong><a href="#51-synth-limiter">Synth limiter</a>:</strong> Every synth track has its own peak limiter, so a loud patch doesn't clip by itself. Always on, with nothing to set.</li>
+<li><span class="m-beta">Beta</span> <strong><a href="#52-glass-over-bluetooth">Glass over Bluetooth</a>:</strong> With an FM-1 on the Deluge's USB port, Glass connects through the FM-1's Bluetooth while the FM-1 plays your tracks.</li>
 </ol>
 <p><strong>On the web:</strong> <a href="/bribeluge/">feature overview</a> and this <a href="/bribeluge/manual/">manual</a> at thisisbribery.com.</p>
 <p><strong>Support:</strong> find it useful? <a href="https://ko-fi.com/thisisbribery" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a>.</p>
@@ -2922,7 +2924,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="27-bribeluge-glass"><a class="m-anchor" href="#27-bribeluge-glass" aria-hidden="true" tabindex="-1">#</a>27. BRIBELUGE GLASS</h2>
 <p><sub>Formerly known as Companion.</sub></p>
-<p>A second screen for the Deluge on a phone, tablet or computer, over USB, or <a href="#glass-over-bluetooth">over Bluetooth</a> when an FM-1 has the USB port <span class="m-beta">Beta</span>. It runs in the browser: <strong><a href="/bribeluge/glass/">thisisbribery.com/bribeluge/glass</a></strong> (source: <a href="https://github.com/thisisbribery/bribes-companion" target="_blank" rel="noopener">thisisbribery/bribes-companion</a>).</p>
+<p>A second screen for the Deluge on a phone, tablet or computer, over USB, or <a href="#52-glass-over-bluetooth">over Bluetooth</a> when an FM-1 has the USB port <span class="m-beta">Beta</span>. It runs in the browser: <strong><a href="/bribeluge/glass/">thisisbribery.com/bribeluge/glass</a></strong> (source: <a href="https://github.com/thisisbribery/bribes-companion" target="_blank" rel="noopener">thisisbribery/bribes-companion</a>).</p>
 <p>It talks plain USB MIDI. The display mirror is the Deluge Community firmware's screen-over-SysEx feature (started by bfredl), and Bribeluge adds its own SysEx messages under the same header. Credits and the full message list are on the <a href="/bribeluge/glass/#credits">Glass page</a>.</p>
 <h3 id="what-it-shows"><a class="m-anchor" href="#what-it-shows" aria-hidden="true" tabindex="-1">#</a>What it shows</h3>
 <ul>
@@ -3033,20 +3035,6 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li>Open the page in Chrome and allow MIDI when asked. It finds the Deluge by itself.</li>
 <li>Optional: Chrome's menu &gt; <strong>Add to Home screen</strong>. It then opens fullscreen from its icon, works offline, keeps the screen awake and reconnects on its own.</li>
 </ol>
-<h3 id="glass-over-bluetooth"><a class="m-anchor" href="#glass-over-bluetooth" aria-hidden="true" tabindex="-1">#</a>Glass over Bluetooth <span class="m-beta">Beta</span></h3>
-<p>The Deluge has one USB port. When an <a href="#48-fm-1-satellite">FM-1</a> is on it, the FM-1 passes Glass on over its own Bluetooth, so you can have both.</p>
-<p><strong>What you need:</strong> beta 1.81.8 or later on the Deluge and on the FM-1, and a browser with Web Bluetooth. I've used it with Chrome on one Mac. Chrome on Android, Windows and other Macs should work, but I haven't tried them. Browsers on iPhone and iPad can't do it.</p>
-<ol>
-<li>Connect the FM-1 to the Deluge and turn both on, with <strong>FM-1 satellite</strong> on in Community Features. The FM-1 shows <strong>BLUETOOTH</strong> at the top of its <strong>HOME</strong> and <strong>GLO</strong> screens.</li>
-<li>Open <a href="/bribeluge/glass/">Glass</a> in Chrome and press <strong>BLUETOOTH</strong> at the top.</li>
-<li>Pick <strong>BribeFM1</strong> and its number from Chrome's list. The FM-1 now shows <strong>GLASS</strong>.</li>
-</ol>
-<ul>
-<li><strong>If the connection drops,</strong> Glass tries again by itself. After a few minutes it stops, and you press <strong>BLUETOOTH</strong> again.</li>
-<li><strong>The FM-1 keeps playing.</strong> With 26 voices going and Glass busy, I measured no late audio and no lost messages.</li>
-<li><strong>MIDI clock and MIDI Follow</strong> don't go over Bluetooth. Everything else on Glass does.</li>
-<li><strong>There's no password.</strong> Anyone in range with the page open can connect, one at a time.</li>
-</ul>
 <h3 id="good-to-know-14"><a class="m-anchor" href="#good-to-know-14" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
 <ul>
 <li>Over USB it needs a browser with Web MIDI: Chrome or Edge on Android, Windows, macOS or Linux. Safari, and every browser on iPhone and iPad, doesn't have it.</li>
@@ -3057,7 +3045,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <details>
 <summary>Changelog</summary>
 <ul>
-<li><span class="m-beta">Beta</span> <strong>v1.81:</strong> <a href="#glass-over-bluetooth">over Bluetooth</a>, through an FM-1. The <a href="#mixer">mixer</a>, the <a href="#lock">lock</a>, <a href="#the-deluges-buttons">the Deluge's buttons</a> and <a href="#gold-knobs-on-midi-tracks">gold knobs on MIDI tracks</a>. In song view and the arranger you can open a clip by tapping it (hold it in grid view). MIDI and CV tracks are named by their channel. A line across the top says when your firmware is out of date. <em>Removed:</em> the CLASSIC style, and STOCK mode, so Glass no longer works with the plain community firmware.</li>
+<li><span class="m-beta">Beta</span> <strong>v1.81:</strong> <a href="#52-glass-over-bluetooth">over Bluetooth</a>, through an FM-1. The <a href="#mixer">mixer</a>, the <a href="#lock">lock</a>, <a href="#the-deluges-buttons">the Deluge's buttons</a> and <a href="#gold-knobs-on-midi-tracks">gold knobs on MIDI tracks</a>. In song view and the arranger you can open a clip by tapping it (hold it in grid view). MIDI and CV tracks are named by their channel. A line across the top says when your firmware is out of date. <em>Removed:</em> the CLASSIC style, and STOCK mode, so Glass no longer works with the plain community firmware.</li>
 <li><strong>v1.77:</strong> the USB block follows the community firmware's buses: one tap picks a track's bus.</li>
 <li><strong>v1.76:</strong> on an <a href="#46-autoslice">AUTOSLICE</a> row the gold knobs read the slice, the slice start in ms and the pitch in semitones; <em>fixed:</em> dragging them overshot.</li>
 <li><strong>v1.72:</strong> <em>Fixed:</em> after dragging the <a href="#44-brash101">BRASH101</a> ENV sliders or graph, the amp envelope stopped following the Deluge. The delay Time knobs on the 303, BRIBERSAW and CHIP panels now go up for a longer delay, like BRASH101's. Glass learns from the Deluge how it numbers its filter and oscillator lists, so older firmware gets the right filter when you pick one (on v1.65 and older it works this out by itself). The BRIBELUGE CONNECTED animation waits for Bribeluge to answer, so a Deluge on other firmware doesn't get it, and it's skipped when your device asks for reduced motion.</li>
@@ -4357,7 +4345,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <h2 id="48-fm-1-satellite"><a class="m-anchor" href="#48-fm-1-satellite" aria-hidden="true" tabindex="-1">#</a>48. FM-1 satellite <span class="m-beta">Beta</span></h2>
 <p>An M-VAVE FM-1 running my BribeFM1 firmware plays synth and kit tracks for the Deluge. The Deluge sends the notes and settings over USB, the FM-1 makes the sound and sends it back into the Deluge's mix. They're ordinary Deluge tracks: pads, shortcuts, gold knobs, automation and songs all work as usual.</p>
 <p><strong>Jump to:</strong> <a href="#setting-up-the-satellite">Setting it up</a> · <a href="#what-goes-across">What goes across</a> · <a href="#when-its-full">When it's full</a> · <a href="#satellite-timing">Timing</a> · <a href="#the-fm-1s-screen">Its screen</a></p>
-<p>The FM-1 firmware and the installer are at <a href="/bribeluge/fm1/">thisisbribery.com/bribeluge/fm1</a>, which can also put M-VAVE's own firmware back. While BribeFM1 is on, the FM-1 is a satellite only. The two have the same number: BribeFM1 beta 1.81.8 goes with Bribeluge beta 1.81.8. An older BribeFM1, from 1.81.2, still plays tracks with this Deluge firmware, but <a href="#glass-over-bluetooth">Glass over Bluetooth</a> needs 1.81.8 on both, and a track with <a href="#49-palm">PALM</a> on needs 1.81.6 on the FM-1 or it plays on the Deluge. An FM-1 that's too old to talk to shows <strong>OLD</strong>, and the Deluge plays everything itself.</p>
+<p>The FM-1 firmware and the installer are at <a href="/bribeluge/fm1/">thisisbribery.com/bribeluge/fm1</a>, which can also put M-VAVE's own firmware back. While BribeFM1 is on, the FM-1 is a satellite only. The two have the same number: BribeFM1 beta 1.81.8 goes with Bribeluge beta 1.81.8. An older BribeFM1, from 1.81.2, still plays tracks with this Deluge firmware, but <a href="#52-glass-over-bluetooth">Glass over Bluetooth</a> needs 1.81.8 on both, and a track with <a href="#49-palm">PALM</a> on needs 1.81.6 on the FM-1 or it plays on the Deluge. If the FM-1's firmware is too old for the Deluge to use, the Deluge says <strong>FM-1 firmware doesn't match</strong> (<strong>OLD</strong> on 7SEG) and plays everything itself.</p>
 <h3 id="setting-up-the-satellite"><a class="m-anchor" href="#setting-up-the-satellite" aria-hidden="true" tabindex="-1">#</a>Setting up the satellite</h3>
 <ol>
 <li><strong>SHIFT + press SELECT</strong> to open Settings, go to <strong>Community Features</strong> (<strong>FEAT</strong>) and turn <strong>FM-1 satellite</strong> (<strong>SATL</strong>) on. It's off by default, and while it's off none of the settings below are there.</li>
@@ -4425,7 +4413,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 </ul>
 <h3 id="good-to-know-31"><a class="m-anchor" href="#good-to-know-31" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
 <ul>
-<li>The FM-1 takes the Deluge's USB port, so there's no USB audio at the same time. Glass connects <a href="#glass-over-bluetooth">over the FM-1's Bluetooth</a> instead.</li>
+<li>The FM-1 takes the Deluge's USB port, so there's no USB audio at the same time. Glass connects <a href="#52-glass-over-bluetooth">over the FM-1's Bluetooth</a> instead.</li>
 <li>I've tested it on one FM-1 and one 7-segment Deluge.</li>
 </ul>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
@@ -4580,6 +4568,79 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <li><strong>The mix isn't limited.</strong> Several loud tracks can still clip when they add up. Turn the song down, or use the <a href="#28-master-clip">master clip</a>.</li>
 <li><strong>Kit rows</strong> don't have it.</li>
 <li><strong>CPU:</strong> 0.2 to 0.4 points for a whole song of one to five synths, measured on my Deluge.</li>
+</ul>
+<p class="m-top"><a href="#top">Back to top &#8593;</a></p>
+<h2 id="52-glass-over-bluetooth"><a class="m-anchor" href="#52-glass-over-bluetooth" aria-hidden="true" tabindex="-1">#</a>52. Glass over Bluetooth <span class="m-beta">Beta</span></h2>
+<p><a href="#27-bribeluge-glass">Glass</a> normally connects to the Deluge's USB port. The Deluge only has one, and an <a href="#48-fm-1-satellite">FM-1</a> needs it. So the FM-1 passes Glass on over its own Bluetooth, and you can use both at once.</p>
+<p><strong>Jump to:</strong> <a href="#bluetooth-what-you-need">What you need</a> · <a href="#bluetooth-connecting">Connecting</a> · <a href="#bluetooth-what-works">What works</a> · <a href="#bluetooth-wont-connect">If it won't connect</a> · <a href="#bluetooth-good-to-know">Good to know</a></p>
+<p><a id="bluetooth-what-you-need"></a></p>
+<h3 id="what-you-need"><a class="m-anchor" href="#what-you-need" aria-hidden="true" tabindex="-1">#</a>What you need</h3>
+<ul>
+<li>An M-VAVE FM-1 with BribeFM1 beta 1.81.8 or later, from <a href="/bribeluge/fm1/">the installer</a>.</li>
+<li>Bribeluge beta 1.81.8 or later on the Deluge.</li>
+<li>A browser with Web Bluetooth:</li>
+</ul>
+<markdown-accessiblity-table><div class="m-table"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Does it work?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mac</strong>, Chrome</td>
+<td>Yes. I've used it on one Mac</td>
+</tr>
+<tr>
+<td><strong>Android</strong>, Chrome</td>
+<td>It should, but I haven't tried it</td>
+</tr>
+<tr>
+<td><strong>Windows</strong>, Chrome or Edge</td>
+<td>It should, but I haven't tried it</td>
+</tr>
+<tr>
+<td><strong>iPhone and iPad</strong></td>
+<td>No, their browsers don't have Web Bluetooth</td>
+</tr>
+<tr>
+<td><strong>Safari and Firefox</strong></td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p><a id="bluetooth-connecting"></a></p>
+<h3 id="connecting"><a class="m-anchor" href="#connecting" aria-hidden="true" tabindex="-1">#</a>Connecting</h3>
+<ol>
+<li>Connect the FM-1 to the Deluge's USB port and turn both on.</li>
+<li>On the Deluge, <strong>SHIFT + press SELECT</strong>, go to <strong>Community Features</strong> (<strong>FEAT</strong>) and turn <strong>FM-1 satellite</strong> (<strong>SATL</strong>) on. You only do this once.</li>
+<li>The FM-1 shows <strong>BLUETOOTH</strong> at the top of its <strong>HOME</strong> and <strong>GLO</strong> screens. It's ready.</li>
+<li>Open <a href="/bribeluge/glass/">Glass</a> and press <strong>BLUETOOTH</strong> at the top.</li>
+<li>Pick <strong>BribeFM1</strong> from the browser's list. It has a few characters after the name.</li>
+</ol>
+<p>The FM-1 now shows <strong>GLASS</strong>. You don't need to pair it in your computer's own Bluetooth settings, and no track has to be playing on the FM-1.</p>
+<p><a id="bluetooth-what-works"></a></p>
+<h3 id="what-works"><a class="m-anchor" href="#what-works" aria-hidden="true" tabindex="-1">#</a>What works</h3>
+<ul>
+<li><strong>Everything you see and touch on Glass</strong> works as it does over USB: panels, knobs, menus, song view, the mixer, lock and the Deluge's buttons.</li>
+<li><strong>MIDI clock and MIDI Follow</strong> don't go over Bluetooth.</li>
+<li><strong>If the connection drops,</strong> Glass tries again by itself for about five minutes. After that, press <strong>BLUETOOTH</strong> again.</li>
+</ul>
+<p><a id="bluetooth-wont-connect"></a></p>
+<h3 id="if-it-wont-connect"><a class="m-anchor" href="#if-it-wont-connect" aria-hidden="true" tabindex="-1">#</a>If it won't connect</h3>
+<ul>
+<li><strong>The FM-1 doesn't say BLUETOOTH:</strong> check that both are on beta 1.81.8 or later, and that <strong>FM-1 satellite</strong> is on. If the Deluge says <strong>FM-1 firmware doesn't match</strong> (<strong>OLD</strong> on 7SEG), update the FM-1.</li>
+<li><strong>There's no BLUETOOTH button on Glass:</strong> that browser doesn't have Web Bluetooth. Use Chrome.</li>
+<li><strong>BribeFM1 isn't in the list:</strong> make sure Bluetooth is on and allowed for the browser, and that nobody else is connected to the FM-1. It takes one Glass at a time.</li>
+</ul>
+<p><a id="bluetooth-good-to-know"></a></p>
+<h3 id="good-to-know-34"><a class="m-anchor" href="#good-to-know-34" aria-hidden="true" tabindex="-1">#</a>Good to know</h3>
+<ul>
+<li><strong>There's no password.</strong> Anyone in range with Glass open can connect and use your Deluge. Bluetooth is off until a Deluge with this firmware connects to the FM-1.</li>
+<li><strong>It doesn't get in the way of the sound.</strong> With 26 voices playing on the FM-1 and Glass busy, I measured no late audio and no lost messages. Notes always go before Glass.</li>
+<li><strong>On the FM-1,</strong> the radio took about 2% of one of its two cores while Glass was busy.</li>
+<li>The Bluetooth code is Henri David's, from <a href="https://github.com/w0ts/optimist" target="_blank" rel="noopener">Optimist</a>. See <a href="#design-and-credit">Design and credit</a>.</li>
 </ul>
 <p class="m-top"><a href="#top">Back to top &#8593;</a></p>
 <h2 id="quick-reference"><a class="m-anchor" href="#quick-reference" aria-hidden="true" tabindex="-1">#</a>Quick reference</h2>
@@ -4908,6 +4969,10 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <td>Open the mixer on Glass, or go back to the song (Glass)</td>
 </tr>
 <tr>
+<td><span class="m-beta">Beta</span> <strong>BLUETOOTH</strong> on Glass</td>
+<td>Connect through an FM-1 on the Deluge's USB port (Glass over Bluetooth)</td>
+</tr>
+<tr>
 <td><strong>In a kit clip: hold LEVEL/PAN + press KEYBOARD</strong></td>
 <td>Kit mixer: each row's pads show and set its level, left at the bottom of the knob, right at the top. The same again goes back to the steps (Kit mixer)</td>
 </tr>
@@ -5066,7 +5131,7 @@ python3 tools/sort_synth_presets.py /Volumes/DELUGE</pre></div>
 <p><span class="m-beta">Beta</span> <strong>v1.81: Chord Follow.</strong> One track plays the chords and clips on others <a href="#50-chord-follow">move their notes to fit</a>, with SHAPE or SNAP on each clip. <em>Why:</em> changing a song's chords meant rewriting the bassline, the arp and the lead as well. <em>Learned:</em> the leader has to play before every other track in each step, or the first note after a change is still on the old chord.</p>
 </li>
 <li>
-<p><span class="m-beta">Beta</span> <strong>v1.81: Glass over the FM-1's Bluetooth.</strong> With an FM-1 on the Deluge's USB port, <a href="#glass-over-bluetooth">Glass connects through it</a>. <em>Why:</em> the Deluge has one USB port, so it was Glass or the FM-1. <em>Learned:</em> the radio is slower than the cable, so the FM-1 counts what it has passed on and the Deluge never sends more than it has room for.</p>
+<p><span class="m-beta">Beta</span> <strong>v1.81: Glass over the FM-1's Bluetooth.</strong> With an FM-1 on the Deluge's USB port, <a href="#52-glass-over-bluetooth">Glass connects through it</a>. <em>Why:</em> the Deluge has one USB port, so it was Glass or the FM-1. <em>Learned:</em> the radio is slower than the cable, so the FM-1 counts what it has passed on and the Deluge never sends more than it has room for.</p>
 </li>
 <li>
 <p><span class="m-beta">Beta</span> <strong>v1.81: Synth limiter.</strong> <a href="#51-synth-limiter">Every synth track</a> has a limiter, where only four engines had one. <em>Why:</em> 56 of the Deluge's own 257 synth presets clipped on an eight note chord.</p>

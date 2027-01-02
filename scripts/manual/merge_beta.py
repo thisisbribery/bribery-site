@@ -45,7 +45,7 @@ LINES = [
     # Instrument picker, Glass, panels, USB audio
     ("| **Synth Instrument** | **SYNT** |", "| **Synth Instrument** | **SYNT** |", ("**303 V2**,", "**303 V2** @,")),
     ("A second screen for the Deluge on a phone", "A second screen for the Deluge on a phone",
-     ("or [over Bluetooth](#glass-over-bluetooth) when an FM-1 has the USB port.", "or [over Bluetooth](#glass-over-bluetooth) when an FM-1 has the USB port @.")),
+     ("or [over Bluetooth](#52-glass-over-bluetooth) when an FM-1 has the USB port.", "or [over Bluetooth](#52-glass-over-bluetooth) when an FM-1 has the USB port @.")),
     ("It talks plain USB MIDI. The display mirror", "It talks plain USB MIDI. The display mirror", BETA),
     ("- **Top bar:** Play, Record", "- **Top bar:** Play, Record", ("Under it, **MIRROR**", "@ Under it, **MIRROR**")),
     ("- **Song:** rows view and grid view", "- **Song:** rows view and grid view",
