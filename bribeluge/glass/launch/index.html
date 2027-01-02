@@ -1725,6 +1725,7 @@ setTimeout(function () { var h = document.getElementById("hello"); if (h && !h.c
       <span class="dot" id="dot" title="Connection"></span>
       <select id="port" aria-label="Deluge port"></select>
       <button id="connect">Connect</button>
+      <button id="bluetooth" hidden title="Glass through a BribeFM1's Bluetooth">Bluetooth</button>
     </div>
   </div>
   <div class="row2">
@@ -7358,11 +7359,113 @@ function onMessage(ev) {
   render();
 }
 
+// ---- Bluetooth, by way of an FM-1 running BribeFM1 that's on the Deluge's USB port: it passes our messages on both ways.
+// Here it's one more MIDI port beside the browser's own, so the rest of the page doesn't know the difference. SysEx only.
+var BLE_SERVICE = "03b80e5a-ede8-4b33-a751-6ce34ec4c700", BLE_IO = "7772e5db-3868-4112-a1a9-f2669d106bf3";
+var ble = null; // { device, io, output, input }, once connected
+function ports(kind) {
+  var all = [];
+  if (midi) midi[kind + "s"].forEach(function (p) { all.push(p); });
+  if (ble && ble[kind]) all.push(ble[kind]);
+  return all;
+}
+function isDeluge(p) { return /deluge|bribefm1/i.test(p.name); }
+
+// MIDI over Bluetooth: a header byte, then a time byte before each byte with its top bit up (F0 and F7 are all we get)
+function bleReader(emit) {
+  var msg = null;
+  return function (v) {
+    for (var i = 1; i < v.byteLength; i++) {
+      var b = v.getUint8(i);
+      if (b < 0x80) { if (msg) msg.push(b); continue; }
+      if (++i >= v.byteLength) return;
+      b = v.getUint8(i);
+      if (b === 0xF0) msg = [b];
+      else if (b === 0xF7 && msg) { msg.push(b); emit(new Uint8Array(msg)); msg = null; }
+      else if (b < 0x80) { if (msg) msg.push(b); } // (a time byte where none was needed)
+      else if (b < 0xF8) msg = null;
+    }
+  };
+}
+// Messages to packets of at most most bytes, as many to a packet as fit
+function blePackets(queue, most) {
+  var t = Date.now() & 0x1FFF, hi = 0x80 | (t >> 7), lo = 0x80 | (t & 127), out = [], p = [hi];
+  queue.forEach(function (m) {
+    Array.prototype.forEach.call(m, function (b) {
+      var need = b & 0x80 ? 2 : 1;
+      if (p.length + need > most) { out.push(p); p = [hi]; }
+      if (b & 0x80) p.push(lo);
+      p.push(b);
+    });
+  });
+  if (p.length > 1) out.push(p);
+  return out;
+}
+function bleSender(io) {
+  var queue = [], busy = false, most = 180;
+  function pump() {
+    if (busy || !queue.length) return;
+    busy = true;
+    var now = queue; queue = [];
+    blePackets(now, most).reduce(function (before, p) {
+      return before.then(function () { return io.writeValueWithoutResponse(new Uint8Array(p)); });
+    }, Promise.resolve()).then(function () { busy = false; pump(); }, function () {
+      busy = false;
+      most = 20; // (a link that only takes short ones. What was lost is asked for again within the second)
+      if (queue.length) setTimeout(pump, 50);
+    });
+  }
+  return function (m) { if (queue.length < 200) queue.push(m); pump(); };
+}
+function bleOpen(device) {
+  setStatus("Connecting to " + device.name + " over Bluetooth...", "warn");
+  return device.gatt.connect().then(function (g) { return g.getPrimaryService(BLE_SERVICE); })
+    .then(function (s) { return s.getCharacteristic(BLE_IO); })
+    .then(function (io) {
+      var name = device.name + " (Bluetooth)", inp = { id: "ble", name: name, type: "input", onmidimessage: null };
+      var read = bleReader(function (d) { if (inp.onmidimessage) inp.onmidimessage({ data: d, timeStamp: performance.now() }); });
+      io.addEventListener("characteristicvaluechanged", function (e) { read(e.target.value); });
+      return io.startNotifications().then(function () {
+        ble = { device: device, io: io, input: inp, output: { id: "ble", name: name, type: "output", send: bleSender(io) } };
+        lastMessageAt = 0;
+        begin();
+        $("port").value = "ble";
+        usePort();
+      });
+    });
+}
+var bleTries = 0, bleAgain = null, bleAway = ""; // (what to say while it's lost)
+function bleLost(device) {
+  if (ble && ble.device === device) {
+    var was = ble.output;
+    ble = null;
+    helloPortChange({ port: { type: "output", state: "disconnected", id: was.id } });
+    if (output === was) { output = null; input = null; }
+    listPorts();
+    bleTries = 0;
+  }
+  // Out of range, or the FM-1 was off: it's asked again, more slowly as time goes by
+  clearTimeout(bleAgain); // (a link lost while connecting says so twice)
+  if (bleTries < 40) bleAgain = setTimeout(function () {
+    if (ble) return;
+    bleTries++;
+    bleOpen(device).catch(function () { bleLost(device); });
+  }, Math.min(1000 + 500 * bleTries, 8000));
+  bleAway = bleTries < 40 ? "Bluetooth lost. Trying " + device.name + " again..." : "Bluetooth lost. Tap Bluetooth to connect again.";
+  if (!output) setStatus(bleAway, "bad");
+}
+function connectBluetooth() {
+  navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "BribeFM1" }], optionalServices: [BLE_SERVICE] }).then(function (device) {
+    device.addEventListener("gattserverdisconnected", function () { bleLost(device); });
+    bleTries = 0;
+    return bleOpen(device).catch(function (err) { setStatus("Bluetooth: " + err.message, "bad"); });
+  }, function (err) { if (err.name !== "NotFoundError") setStatus("Bluetooth: " + err.message, "bad"); });
+}
+
 function listPorts() {
   var sel = $("port"), prev = sel.value;
   sel.innerHTML = "";
-  var outs = [];
-  midi.outputs.forEach(function (o) { outs.push(o); });
+  var outs = ports("output");
   outs.forEach(function (o) {
     var opt = document.createElement("option");
     opt.value = o.id; opt.textContent = o.name;
@@ -7370,7 +7473,7 @@ function listPorts() {
   });
   if (prev && outs.some(function (o) { return o.id === prev; })) sel.value = prev;
   else {
-    var d = outs.filter(function (o) { return /deluge/i.test(o.name); });
+    var d = outs.filter(isDeluge);
     if (d.length) sel.value = d[0].id;
   }
   if (!outs.length) setStatus(noDelugeText(), "bad");
@@ -7378,20 +7481,21 @@ function listPorts() {
 
 // Say what Chrome can see when there is no Deluge port, so a missing USB link isn't read as a firmware problem
 function noDelugeText() {
+  if (bleAway && !ble) return bleAway;
   var names = [];
-  if (midi) midi.outputs.forEach(function (o) { names.push(o.name); });
+  ports("output").forEach(function (o) { names.push(o.name); });
   if (!names.length) return "No MIDI devices: the Deluge isn't reaching this computer over USB. Check the cable and port, then reload.";
   return "No Deluge port. MIDI ports here: " + names.join(", ") + ". Check the Deluge's USB link, then reload.";
 }
 
 function usePort() {
-  midi.inputs.forEach(function (i) { i.onmidimessage = null; });
-  output = midi.outputs.get($("port").value) || null;
+  ports("input").forEach(function (i) { i.onmidimessage = null; });
+  output = ports("output").filter(function (o) { return o.id === $("port").value; })[0] || null;
   input = null;
   if (output) {
     // The Deluge replies on the cable the request came in on: match the input by name
-    midi.inputs.forEach(function (i) { if (!input && i.name === output.name) input = i; });
-    if (!input) midi.inputs.forEach(function (i) { if (!input && /deluge/i.test(i.name)) input = i; });
+    ports("input").forEach(function (i) { if (!input && i.name === output.name) input = i; });
+    if (!input) ports("input").forEach(function (i) { if (!input && isDeluge(i)) input = i; });
   }
   if (!output || !input) {
     setStatus(output ? "Pick the Deluge port" : noDelugeText(), "bad");
@@ -7401,7 +7505,7 @@ function usePort() {
   resetLayout();
   input.onmidimessage = onMessage;
   // Clock and MIDI Follow feedback can come out of any Deluge port
-  midi.inputs.forEach(function (i) {
+  ports("input").forEach(function (i) {
     if (i !== input && /deluge/i.test(i.name)) i.onmidimessage = function (ev) { if (ev.data[0] !== 0xF0) onChannelMessage(ev, i.id); };
   });
   lastSeq = -1; dropped = 0;
@@ -7746,7 +7850,7 @@ function helloGrains(G, cv, t) {
 // answers (helloAnswered), as any port named Deluge shows up here, Bribes or not. Else just lift the black cover.
 var helloPending = null;
 function helloFound(port) {
-  var deluge = port && /deluge/i.test(port.name);
+  var deluge = port && isDeluge(port);
   if (deluge && port.id !== helloFor) { helloFor = null; helloPending = port.id; helloWaiting(true); }
   else if (!deluge) { helloFor = null; helloPending = null; helloWaiting(true); }
   if (!helloRaf) helloHide();
@@ -7785,8 +7889,13 @@ function connect() {
       if (!output) usePort();
       else if (e && e.port && e.port.id === output.id && e.port.state === "connected" && helloFor !== output.id) usePort();
     };
-    listPorts();
+    begin();
     usePort();
+  }, function (err) { setStatus("MIDI access refused: " + err, "bad"); helloHide(); });
+}
+// The list of ports, and asking once a second from here on
+function begin() {
+    listPorts();
     if (keepAlive) clearInterval(keepAlive);
     keepAlive = setInterval(function () {
       if (!output || !input) { setStatus(noDelugeText(), "bad"); return; }
@@ -7801,11 +7910,11 @@ function connect() {
         ". No reply yet: is this Bribeluge v1.32 or later?", "warn");
       else setStatus("Live on " + output.name + " (last message " + Math.round(age / 1000) + " s ago)", "ok");
     }, 1000);
-    $("connect").textContent = "Resend";
+    if (midi) $("connect").textContent = "Resend";
     keepAwake();
-  }, function (err) { setStatus("MIDI access refused: " + err, "bad"); helloHide(); });
 }
 $("connect").onclick = connect;
+if (navigator.bluetooth) { $("bluetooth").hidden = false; $("bluetooth").onclick = connectBluetooth; }
 $("bLoad").onclick = function () { tx([0x03, 0x04]); };
 $("bBack").onclick = function () { tx([0x03, 0x05]); };
 // Top bar: transport and the select knob, as the Deluge's own buttons
@@ -7844,7 +7953,7 @@ setFw("bribes");
 $("heroArt").innerHTML = art("none");
 $("mode7").onclick = function () { wantScreen("7seg"); };
 $("modeOled").onclick = function () { wantScreen("oled"); };
-$("port").onchange = function () { if (midi) usePort(); };
+$("port").onchange = function () { if (midi || ble) usePort(); };
 updateStage();
 if (typeof module !== "undefined") module.exports = { parse: parse, art: art, ART: ART };
 </script>
