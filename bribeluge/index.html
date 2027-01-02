@@ -61,7 +61,7 @@
       <div>
         <p class="bx-lede">Bribeluge is an unofficial modified firmware for the Synthstrom Deluge, rebased on the latest official community firmware release (CFW v1.3.1) from <a href="https://delugecommunity.com/" target="_blank" rel="noopener">delugecommunity.com</a>, with thanks to <a href="https://github.com/SynthstromAudible/DelugeFirmware/graphs/contributors" target="_blank" rel="noopener">everyone who has contributed to it</a>.</p>
         <p class="bx-lede" style="margin-top:.75em">I build Bribeluge for those who want <b>more wonk, more destruction options, more speed, and a &ldquo;studio in a box&rdquo; mentality.</b> I could not have done any of this without the incredible work of the original Deluge creators, Rohan Hill and <a href="https://synthstrom.com/" target="_blank" rel="noopener">Synthstrom Audible</a>, and the tireless work of the community firmware team ever since the Deluge was open sourced.</p>
-        <p class="cx-fm1"><a href="/bribeluge/fm1/">BribeFM1</a> is firmware for an M-VAVE FM-1. Plug the FM-1 into your Deluge and it plays some of the Deluge's tracks for it.</p>
+        <p class="cx-fm1"><a href="/bribeluge/fm1/">BribeFM1</a> is firmware for an M-VAVE FM-1. Plug the FM-1 into your Deluge and it plays some of the Deluge's tracks for it, and passes Glass on over its Bluetooth.</p>
         <div class="bx-ctas">
           <a class="bx-btn bx-solid" href="#download" data-bx-download>Official <span data-bx-bin-version>v1.80</span> &#8595;</a>
           <a class="bx-btn" href="#download" data-bx-download data-bx-channel="beta" data-bx-beta-slot hidden>Beta <span data-bx-beta-version></span> &#8595;</a>
@@ -250,13 +250,17 @@
       </details>
 
       <details class="bx-panel" id="groove">
-        <summary><span class="bx-num">03</span><div><h3>Sequencing &amp; groove</h3><span class="bx-pv">Stumble swing · Mono sequencer · AUTOSLICE · Sample start offset · P-locks · CV2 lock</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <summary><span class="bx-num">03</span><div><h3>Sequencing &amp; groove</h3><span class="bx-pv">Chord Follow · Stumble swing · Mono sequencer · AUTOSLICE · Sample start offset · P-locks · CV2 lock</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
         <div class="bx-panel-body">
           <p class="bx-panel-intro">Timing that leans, basslines that slide and per-step control that stays where you put it.</p>
           <ul class="bx-feats">
+            <li class="bx-feat"><h4>Chord Follow<small>LEAD + FOLO</small><small class="bx-beta">In the beta</small></h4>
+              <div><p>One synth, MIDI or CV track plays the chords, and clips on the others move their notes to fit. SHAPE moves the whole line with the chord. SNAP moves each note to the nearest chord note. Each clip has its own setting, and the notes you wrote don't change.</p>
+              <div class="bx-chips"><span class="bx-seg">LEAD</span><span class="bx-seg">SHAP <i>Shape</i></span><span class="bx-seg">SNAP <i>Nearest chord note</i></span></div></div>
+              <a class="bx-more" href="/bribeluge/manual/beta/#50-chord-follow">Manual &#8594;</a></li>
             <li class="bx-feat"><h4>Stumble swing<small>SHIFT + TEMPO</small></h4>
-              <div><p>Four extra swing styles, seven levels each. New songs start on Stumble SQEZ, straight until you turn the swing up.</p>
-              <div class="bx-chips"><span class="bx-seg">HOPP <i>MPC / Linn 16ths</i></span><span class="bx-seg">DEEP <i>Two-level</i></span><span class="bx-seg">SQEZ <i>Squeeze</i></span><span class="bx-seg">FOLD <i>Fold in</i></span></div></div>
+              <div><p>Four extra swing styles, seven levels each. The beta adds two more, TRIP and CLSTR. New songs start on Stumble SQEZ, straight until you turn the swing up.</p>
+              <div class="bx-chips"><span class="bx-seg">SQEZ <i>Squeeze</i></span><span class="bx-seg">TRIP <i>Beta</i></span><span class="bx-seg">HOPP <i>MPC / Linn 16ths</i></span><span class="bx-seg">DEEP <i>Two-level</i></span><span class="bx-seg">FOLD <i>Fold in</i></span><span class="bx-seg">CLSTR <i>Beta</i></span></div></div>
               <a class="bx-more" href="/bribeluge/manual/#1-stumble-swing">Manual &#8594;</a></li>
             <li class="bx-feat"><h4>Mono sequencer</h4><p>A bassline step sequencer for synth, MIDI and CV tracks: octave per note, slide and accent steps, lines that follow you from synth to synth, gate control and a voltage per row on CV.</p>
               <a class="bx-more" href="/bribeluge/manual/#4-mono-sequencer">Manual &#8594;</a></li>
@@ -275,10 +279,12 @@
       </details>
 
       <details class="bx-panel" id="fx">
-        <summary><span class="bx-num">04</span><div><h3>FX &amp; destruction</h3><span class="bx-pv">BR-OTT · VOID reverb · Stutter modes · CHOP · Saturation · Crush types · Master clip · SHIFT · Delay feedback &amp; tone · BRUNO CHORUS</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
+        <summary><span class="bx-num">04</span><div><h3>FX &amp; destruction</h3><span class="bx-pv">PALM · BR-OTT · VOID reverb · Stutter modes · CHOP · Saturation · Crush types · Master clip · SHIFT · Synth limiter · Delay feedback &amp; tone · BRUNO CHORUS</span></div><span class="bx-plus" aria-hidden="true"></span></summary>
         <div class="bx-panel-body">
           <p class="bx-panel-intro">Ways to make it louder, denser, dirtier and more broken, all learnable to a gold knob.</p>
           <ul class="bx-feats">
+            <li class="bx-feat"><h4>PALM<small>SHIFT + LPF DRIVE TWICE</small><small class="bx-beta">In the beta</small></h4><p>A palm mute for synth tracks, 303s included: one control that makes notes shorter and darker. Lock it per step or put it on a gold knob. Off until you turn it on.</p>
+              <a class="bx-more" href="/bribeluge/manual/beta/#49-palm">Manual &#8594;</a></li>
             <li class="bx-feat"><h4>BR-OTT<small>BOTT</small></h4>
               <div><p>A compressor mode that smashes on purpose: three bands crushed flat on the hits and dragged back up between them, so everything pumps hard and tails, room and noise come right up. On every compressor, from a kit row to the song. Threshold is the amount.</p>
               <div class="bx-chips"><span class="bx-seg">CLAS</span><span class="bx-seg">BOTT</span></div></div>
@@ -303,6 +309,8 @@
               <div><p>A clipper or limiter at the very end of the song, with drive and a ceiling, so the output never hits the Deluge's harsh digital clip.</p>
               <div class="bx-chips"><span class="bx-seg">SOFT</span><span class="bx-seg">TANH</span><span class="bx-seg">HARD</span><span class="bx-seg">TAPE</span><span class="bx-seg">FOLD</span><span class="bx-seg">LIMT</span></div></div>
               <a class="bx-more" href="/bribeluge/manual/#28-master-clip">Manual &#8594;</a></li>
+            <li class="bx-feat"><h4>Synth limiter<small class="bx-beta">In the beta</small></h4><p>Every synth track has its own peak limiter, so one loud patch or a big chord doesn't clip by itself. It only touches the last 1.4 dB before clipping. Always on, with nothing to set.</p>
+              <a class="bx-more" href="/bribeluge/manual/beta/#51-synth-limiter">Manual &#8594;</a></li>
             <li class="bx-feat"><h4>SHIFT</h4><p>A three-band frequency shifter as a Mod FX type on any track: harmonics come apart, and feedback shifts them again on every pass.</p>
               <a class="bx-more" href="/bribeluge/manual/#29-shift">Manual &#8594;</a></li>
             <li class="bx-feat"><h4>Delay feedback &amp; tone</h4><p>Delay amount and feedback on separate controls, plus a DJ filter in the loop, one SHIFT layer down.</p>
@@ -359,7 +367,7 @@
               <div><p>A pink acid smiley forms on the pads and blows apart when the Deluge starts, and comes back slow and dim as a screensaver while it sits stopped, on 7-segment Deluges too.</p>
               <div class="bx-chips"><span class="bx-seg">BOOT</span><span class="bx-seg">SAVR</span><span class="bx-seg">SMLY</span></div></div>
               <a class="bx-more" href="/bribeluge/manual/#38-boot-smiley">Manual &#8594;</a></li>
-            <li class="bx-feat"><h4>Bribeluge Glass<small>formerly Companion</small></h4><p>A phone or tablet screen for the Deluge over USB: the display spelled out in full, engine drawings, knobs you can turn from the screen (they follow the Deluge too), waveforms with draggable markers, picture pickers (engines, oscillator types, crush, saturation and master clip types), a song view you can tap, the Deluge's menus whole page by touch, every setting of the sound laid out below the panels, and a hardware-style panel for every engine: BRUNO106 (Juno-style sliders), BROPHET (Prophet-style knobs), wavetable synths (a 3D view of the table with every note moving through it), the drum machines and drum voices, BRIBERING, the 303, DX7, BROOG (with rocker switches, in walnut or black), BRIBERSAW (a rave flyer with a scope of the saw stack) and the Deluge's own synth modes, all working both ways. Touch a control and the Deluge lights the gold knobs that turn it. And every track's USB audio routing, with a map of the eight channels.</p>
+            <li class="bx-feat"><h4>Bribeluge Glass<small>formerly Companion</small></h4><p>A phone, tablet or computer screen for the Deluge over USB, or with the beta through an FM-1's Bluetooth: the display spelled out in full, engine drawings, knobs you can turn from the screen (they follow the Deluge too), waveforms with draggable markers, picture pickers (engines, oscillator types, crush, saturation and master clip types), a song view you can tap, the Deluge's menus whole page by touch, every setting of the sound laid out below the panels, and a hardware-style panel for every engine: BRUNO106 (Juno-style sliders), BROPHET (Prophet-style knobs), wavetable synths (a 3D view of the table with every note moving through it), the drum machines and drum voices, BRIBERING, the 303, DX7, BROOG (with rocker switches, in walnut or black), BRIBERSAW (a rave flyer with a scope of the saw stack) and the Deluge's own synth modes, all working both ways. Touch a control and the Deluge lights the gold knobs that turn it. And every track's USB audio routing, with a map of the eight channels.</p>
               <a class="bx-more" href="/bribeluge/glass/">Open &#8599;</a></li>
           </ul>
         </div>
@@ -539,6 +547,7 @@
           <div class="bx-news-body">
         <p class="bx-news-lead">What beta <span data-bx-beta-version></span> adds to the latest official, and the beta each part arrived in. It goes official once the bugs are out.</p>
         <ul class="bx-news-list" data-bx-beta-notes></ul>
+        <p class="bx-news-more"><a href="/bribeluge/manual/beta/">The beta's manual &#8594;</a></p>
         <p class="bx-news-more"><a data-bx-beta-release href="https://github.com/thisisbribery/deluge-bribes-v1/releases" target="_blank" rel="noopener">The beta on GitHub &#8599;</a></p>
         <p class="bx-news-more"><a href="#fm1">Got an M-VAVE FM-1? Its firmware is a separate download &darr;</a></p>
           </div>
@@ -551,7 +560,7 @@
       <div>
         <p class="bx-other-tag">Different box, separate download</p>
         <h3 id="fm1Title">For the M-VAVE <span style="white-space:nowrap">FM-1</span></h3>
-        <p>BribeFM1 goes on an FM-1, not on the Deluge. Plug the FM-1 into your Deluge and it plays some of the Deluge's tracks for it.</p>
+        <p>BribeFM1 goes on an FM-1, not on the Deluge. Plug the FM-1 into your Deluge and it plays some of the Deluge's tracks for it. Glass can connect through its Bluetooth at the same time.</p>
         <p><b>No FM-1? You don't need this.</b> Bribeluge works on its own.</p>
         <div class="bx-ctas"><a class="bx-btn" href="/bribeluge/fm1/">See the FM-1 firmware &rarr;</a></div>
         <p class="bx-other-ver">BribeFM1 beta <span data-bx-beta-version></span>. Needs Bribeluge beta <span data-bx-beta-version></span> on the Deluge.</p>

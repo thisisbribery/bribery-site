@@ -18,6 +18,10 @@
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 .m-hero{padding:clamp(28px,6vw,64px) var(--bx-gutter) clamp(28px,4vw,48px);border-bottom:2px solid var(--bx-pink)}
 .m-hero .bx-mega{font-size:19vw}
+.m-which{margin:22px 0 0;max-width:72ch;font-size:16px;line-height:1.55;color:#d8d1d5}
+.m-which a{color:var(--bx-pink)}
+.m-toc li i{font-style:normal;font:700 9.5px var(--bx-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bx-pink);margin-left:.5em}
+.m-toc a.on i{color:inherit}
 .m-hero .bx-ctas{margin-top:clamp(18px,3vw,28px)}
 .m-wrap{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:0 var(--bx-gutter)}
 
@@ -103,6 +107,7 @@ mark.m-hit{background:var(--bx-pink);color:var(--bx-black)}
     <a class="bx-btn" href="#quick-reference">Quick reference</a>
     <a class="bx-btn" href="/bribeluge/">Feature overview</a>
   </div>
+  <p class="m-which" data-bx-beta-slot hidden>This is the manual for the latest official version, v1.80. Got the beta? <a href="/bribeluge/manual/beta/">Manual for beta <span data-bx-beta-version></span></a></p>
 </header>
 
 <div class="m-wrap">

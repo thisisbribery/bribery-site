@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BribeFM1 · FM-1 satellite for Bribeluge · BRIBERY</title>
-<meta name="description" content="Firmware that lets an M-VAVE FM-1 play some of the Deluge's tracks for it, over one USB cable. Install it, or put the factory firmware back, from your browser.">
+<meta name="description" content="Firmware that lets an M-VAVE FM-1 play some of the Deluge's tracks for it over one USB cable, and connects Bribeluge Glass over Bluetooth. Install it, or put the factory firmware back, from your browser.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
@@ -116,9 +116,10 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
     <h1 class="bx-mega bx-glitch" data-text="BRIBEFM1" data-fit><span class="bx-fit">BRIBEFM1</span></h1>
     <div class="bx-hero-grid">
       <div>
-        <p class="bx-lede">Plug an M-VAVE FM-1 into your Deluge and it plays some of the Deluge's tracks for it.</p>
+        <p class="bx-lede">Plug an M-VAVE FM-1 into your Deluge and it plays some of the Deluge's tracks for it. It also connects <a href="/bribeluge/glass/" style="color:var(--bx-pink)">Glass</a> over Bluetooth.</p>
         <div class="bx-ctas">
           <a class="bx-btn bx-solid" href="#install">Installer</a>
+          <a class="bx-btn" href="#glass">Glass over Bluetooth</a>
           <a class="bx-btn" href="#first">Read first</a>
           <a class="bx-btn" href="#factory">Back to factory</a>
         </div>
@@ -138,9 +139,9 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
       <div><dt>About 40 voices</dt><dd>That's around 30 synth notes, with a kit or two on top. It can take up to about 40% of the Deluge's CPU off it. One of my test songs went from 85% (just hosted on the Deluge) to 44% with the satellite engaged. A huge saving, that allows way more tracks and voices on the Deluge. How much you get back depends on the song and the patches</dd></div>
       <div><dt>About 70% of a synth patch</dt><dd>Voices, oscillators, envelopes, most LFOs, filters, saturation, crush, compression and EQ. The time-based and mod effects stay on the Deluge: delay, reverb, chorus and so on</dd></div>
       <div><dt>Every synth without samples</dt><dd>All the Deluge's and Bribeluge's synths and drum engines go across. Samples and wavetables can't. The sound is very close: almost all of the 1,440 presets I measured are within 1 dB of the Deluge, and I haven't been able to hear a difference so far</dd></div>
-      <div><dt>The whole USB port</dt><dd>Satellite mode uses all of it to send notes and audio back and forth</dd></div>
+      <div><dt>The whole USB port</dt><dd>Satellite mode uses all of it to send notes and audio back and forth, so Glass connects over Bluetooth instead</dd></div>
       <div><dt>Four outputs</dt><dd>You can send any synth or kit on the FM-1 to the FM-1's own output, in stereo or on one side, while everything else comes out of the Deluge. As far as I know, that's the first true four output setup for the Deluge. Tracks sent there go without the Deluge's delay, reverb and mod effects</dd></div>
-      <div><dt>The FM-1's screen</dt><dd><b>HOME</b> is a load meter: the Bribery smile, with how busy the FM-1 is. <b>SEL</b> lists the tracks it's playing. <b>GLO</b> mirrors the Deluge's screen as an OLED, which is perfect if yours is a 7SEG</dd></div>
+      <div><dt>The FM-1's screen</dt><dd><b>HOME</b> is a load meter: the Bribery smile, with how busy the FM-1 is. <b>SEL</b> lists the tracks it's playing. <b>GLO</b> mirrors the Deluge's screen as an OLED, which is perfect if yours is a 7SEG. <b>BLUETOOTH</b> at the top of HOME and GLO means Glass can connect, and <b>GLASS</b> that it has</dd></div>
     </dl>
 
     <div class="lb-step" id="synths">
@@ -188,10 +189,27 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
       <h3>Cost</h3>
       <dl class="bx-rows">
         <div><dt>Deluge CPU</dt><dd>About 3 to 5% with the satellite on. About 0.03% with it switched off</dd></div>
-        <div><dt>Latency</dt><dd>About 11 ms there and back. Sequenced notes are sent early, so they stay in time. Notes you play by hand, arpeggios and notes with a probability come about 11 ms late, and so does everything on the FM-1 while the Deluge follows an external clock</dd></div>
+        <div><dt>Latency</dt><dd>About 11 ms there and back. Sequenced notes are sent early, so they stay in time. Notes you play by hand, arpeggios, notes with a probability and clips on Chord Follow come about 11 ms late, and so does everything on the FM-1 while the Deluge follows an external clock</dd></div>
         <div><dt>Money</dt><dd>The cost of an FM-1!</dd></div>
       </dl>
     </div>
+  </section>
+
+  <section class="bx-section" id="glass" style="padding-top:0">
+    <div class="bx-sec-head"><h2>Glass over Bluetooth</h2></div>
+    <div class="lb-prose">
+      <p><a href="/bribeluge/glass/" style="color:var(--bx-pink)">Glass</a> is Bribeluge's second screen in a browser. It normally uses the Deluge's USB port, which the FM-1 takes. So the FM-1 passes it on over its own Bluetooth while it plays your tracks.</p>
+    </div>
+    <ol class="bx-steps">
+      <li><div>Put beta 1.81.8 or later on both, connect the FM-1 to the Deluge and turn them on. The FM-1 says <b>BLUETOOTH</b> at the top of its screen.</div></li>
+      <li><div>Open <a href="/bribeluge/glass/launch/">Glass</a> in Chrome and press <b>BLUETOOTH</b> at the top.</div></li>
+      <li><div>Pick <b>BribeFM1</b> from the list. The FM-1 now says <b>GLASS</b>.</div></li>
+    </ol>
+    <dl class="bx-rows">
+      <div><dt>What works</dt><dd>Everything on Glass except MIDI clock and MIDI Follow. If the connection drops, Glass tries again by itself</dd></div>
+      <div><dt>What it does to the sound</dt><dd>Nothing I could measure. With 26 voices playing and Glass busy, no audio came late and no messages were lost</dd></div>
+      <div><dt>Which devices</dt><dd>I've used it with Chrome on one Mac. Android and Windows should work in Chrome, but I haven't tried them. Browsers on iPhone and iPad can't do it</dd></div>
+    </dl>
   </section>
 
   <section class="bx-section" id="first" style="padding-top:0">
@@ -200,8 +218,9 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
       <div><dt>It's a beta</dt><dd>I've tested it on one FM-1 and one Deluge, both mine. Use it at your own risk</dd></div>
       <div><dt>The FM-1 is only a satellite</dt><dd>With this on, it does nothing without the Deluge. Its own synths and sequencer come back when you put the factory firmware back</dd></div>
       <div><dt>Save your FM-1 sounds and patterns</dt><dd>This page can't back them up, and I haven't checked that they survive the trip. Assume they won't</dd></div>
-      <div><dt>Both need the right version</dt><dd>The Deluge needs Bribeluge <b data-deluge>beta 1.81.7</b>. The two are made as a pair and have the same number, so match them. BribeFM1 beta 1.81.7 is the same file as 1.81.6 with the new number: if you have 1.81.6, only the Deluge needs updating. With 1.81.2 to 1.81.5 still on your FM-1 nothing breaks, but tracks with PALM on play on the Deluge</dd></div>
-      <div><dt>It takes the Deluge's USB port</dt><dd>So no Glass and no USB audio while the FM-1 is plugged in</dd></div>
+      <div><dt>Both need the right version</dt><dd>The Deluge needs Bribeluge <b data-deluge>beta 1.81.8</b>. The two are made as a pair and have the same number, so match them. An older BribeFM1, from 1.81.2, still plays tracks, but Glass over Bluetooth needs 1.81.8 on both, and tracks with PALM on play on the Deluge with anything before 1.81.6</dd></div>
+      <div><dt>It takes the Deluge's USB port</dt><dd>So there's no USB audio while the FM-1 is plugged in. Glass connects through <a href="#glass" style="color:var(--bx-pink)">the FM-1's Bluetooth</a></dd></div>
+      <div><dt>Bluetooth has no password</dt><dd>It comes on when a Deluge with beta 1.81.8 or later connects to the FM-1. Anyone in range with Glass open can connect and use your Deluge, one at a time</dd></div>
       <div><dt>What you need here</dt><dd>Chrome or Edge on a computer, and a USB cable that carries data. Phones, Safari and Firefox won't work</dd></div>
     </dl>
   </section>
@@ -233,7 +252,7 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
     <div class="lb-step">
       <h3><i>3</i>Plug it into the Deluge</h3>
       <ol class="bx-steps" style="margin-top:0">
-        <li><div>Put Bribeluge <b data-deluge>beta 1.81.7</b> on the Deluge, from <a href="/bribeluge/#download">the Bribeluge page</a>.</div></li>
+        <li><div>Put Bribeluge <b data-deluge>beta 1.81.8</b> on the Deluge, from <a href="/bribeluge/#download">the Bribeluge page</a>.</div></li>
         <li><div>With the Deluge off, run a USB cable from its USB port to the FM-1. Then turn the Deluge on.</div></li>
         <li><div>On the Deluge, hold <b>SHIFT</b> and press <b>SELECT</b>, go to <b>FEAT</b>, then <b>SATL</b>, and turn it on. You only do this once. On an OLED it's <b>FM-1 satellite</b>, in Community Features.</div></li>
         <li><div>Pick the tracks to send. Open the track's clip, press <b>SELECT</b>, turn right to <b>SATL</b>, just after <b>MASTER</b>, and turn it on. It's saved with the song. Tracks that use samples can't go across.</div></li>
@@ -282,7 +301,7 @@ dialog.risk::backdrop{background:rgba(0,0,0,.82)}
   </section>
 
   <section class="bx-section" style="padding-top:0">
-    <p class="bx-fine">The FM-1 is made by M-VAVE and the Deluge by Synthstrom Audible. This is an unofficial modification. It isn't affiliated with, endorsed by or supported by either of them, and it may affect your warranty. If you have a problem, put the factory firmware back on before you contact them. BribeFM1 and this installer are built on <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a> by Leo Kuroshita (Hügelton Instruments) and <a href="https://github.com/ruppert/fmini-1" target="_blank" rel="noopener">FMini-1</a> by Guilherme Ruppert, and shared under <a href="LICENSE.txt">GPL-3.0</a>. The source, with everyone it builds on, is at <a href="https://github.com/thisisbribery/bribefm1" target="_blank" rel="noopener">thisisbribery/bribefm1</a>.</p>
+    <p class="bx-fine">The FM-1 is made by M-VAVE and the Deluge by Synthstrom Audible. This is an unofficial modification. It isn't affiliated with, endorsed by or supported by either of them, and it may affect your warranty. If you have a problem, put the factory firmware back on before you contact them. BribeFM1 and this installer are built on <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a> by Leo Kuroshita (Hügelton Instruments) and <a href="https://github.com/ruppert/fmini-1" target="_blank" rel="noopener">FMini-1</a> by Guilherme Ruppert, with Henri David's Bluetooth stack from <a href="https://github.com/w0ts/optimist" target="_blank" rel="noopener">Optimist</a>, and shared under <a href="LICENSE.txt">GPL-3.0</a>. The source, with everyone it builds on, is at <a href="https://github.com/thisisbribery/bribefm1" target="_blank" rel="noopener">thisisbribery/bribefm1</a>.</p>
   </section>
 </main>
 

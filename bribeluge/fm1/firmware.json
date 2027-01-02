@@ -1,8 +1,8 @@
 {
-  "version": "beta 1.81.7",
-  "file": "BribeFM1-beta-1.81.7.fwsc",
+  "version": "beta 1.81.8",
+  "file": "BribeFM1-beta-1.81.8.fwsc",
   "size": 610239,
-  "sha256": "ea4b03c55532182c97d61e4ba4c96610566baaeb0a1242780841e81cdd2c49c9",
+  "sha256": "fdb49609ab29f3e978e7962662b7b99ad9edc4b8faec47ac9382b7e0faaf4a95",
   "product": "FM-1_900",
-  "deluge": "beta 1.81.7"
+  "deluge": "beta 1.81.8"
 }
